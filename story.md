@@ -41,6 +41,7 @@ Items picked up early and used much later.
   - **(suggestion)** A running gag: he refuses to throw it away, and looking at it always gets a fond line ("Still a very good stick.").
   - Possible uses later (suggestions): fishing a key out of somewhere on the ship, propping open a window or jamming a door during the Rouen museum break-in, or reaching something high in an old monastery.
 - **A bunch of US dollars.** Payment for the rare bottle from the Norwegian professor, on the cruise. Kept for a future puzzle.
+  - Likely to end up burned at some point. **(suggestion)** The money nobody in Europe accepts finally becomes useful as kindling: to light a fire, make smoke for a distraction, or send a signal.
 
 ## Story outline
 
@@ -162,7 +163,12 @@ Suggestions to build on these:
 - They meet her in a wine bar, where the main character and the professor are plotting how to get into the attraction.
 - The professor tries to hit on her.
 - **(suggestion)** She and the professor bicker all through the break-in. Great comedy.
-- **(suggestion)** She dreams of retiring to Florida and will only work for US dollars. That pays off the wad of dollars from the cruise.
+- We don't pay her. Getting her on our side is a puzzle in the wine bar.
+  - Puzzle ideas (suggestions):
+    - **A blind tasting.** She's a wine connoisseur and doesn't take amateurs seriously. The main character names a wine she pours him, thanks to his years at the liquor store. His job pays off.
+    - **Her pride.** She hasn't done a job in years and pretends she's past it. Convince her this one is worth coming out of retirement for: one last job, and one nobody else could pull off.
+    - **The professor's flirting backfires,** and the main character has to smooth things over before she walks out.
+    - Two or three of these together, solvable in any order.
 
 **The night break-in**
 - A classic adventure set piece: three unlikely burglars in a dark immersive show, with projections and sound effects going off around them.

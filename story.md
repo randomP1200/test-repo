@@ -135,7 +135,7 @@ Suggestions to build on these:
 - He sells the rare bottle from his luggage to the professor, who loves fine wine, and gets paid in US dollars.
 - **Inventory: a bunch of US dollars.** Kept for a future puzzle.
   - Puzzle ideas (suggestions): nobody in France will take them, so he has to find a way to exchange them; someone later on wants dollars specifically and will help in return; or they buy back something from one of the American tourists.
-- The professor tells him about something in Rouen that's linked to the pendant: not a person but a place, a museum with a piece linked to the pendant somehow.
+- The professor tells him about something in Rouen that's linked to the pendant: not a person but a place. A genuine Viking piece linked to the pendant, which the professor himself hid in Rouen.
 - Stowaway puzzle ideas (suggestions): find a Viking costume to blend in with the theme cruise, get a cabin or a place to sleep, avoid the crew.
 - **(suggestion)** The eavesdropper may be aboard too, keeping the tension up until Rouen.
 - Cruise ships really do sail up the Seine to Rouen, so the ship can arrive right in the city.
@@ -149,12 +149,26 @@ Suggestions to build on these:
 
 ### Act 5: Rouen
 
-- The professor has a feud with the museum's director, so they aren't allowed to use the museum piece the way they need to.
-- They have to break into the museum at night. A classic adventure set piece.
-- Real places to consider (suggestions):
-  - **The Musée des Antiquités** in Rouen has archaeological and medieval collections, a natural home for the piece.
-  - **Rouen Cathedral** has a tomb of Rollo. A great location in its own right, maybe for what the museum piece leads to next.
-- **(suggestion)** Use a real museum but make the director and the piece fictional, or invent the museum outright. Breaking into a real museum is fine in fiction, but a made-up director avoids pinning a villainous role on a real person's job.
+**The hiding place: Cité Immersive Viking**
+- A real Viking attraction in Rouen, Rollo's city: an immersive show with projections and sound.
+- The professor hid the genuine piece there, among the exhibition's props. Hidden in plain sight: the attraction is full of Hawaiian-shirt tourists who would never tell a real Viking artefact from a prop.
+- **(suggestion)** When the pendant is held up in the right spot, the projection reveals something.
+- The professor has been banned from the place, so they have to break in at night.
+- Why not a real museum: real museums have far too much security for these two. An immersive attraction is a believable target.
+- **(suggestion)** Keep the attraction's staff fictional, since it's a real business. Banned for what? Something very on-brand for the professor.
+
+**The burglar: a retired French cat burglar**
+- An elegant old lady who now runs a crêperie and used to steal jewels on the Riviera.
+- They meet her in a wine bar, where the main character and the professor are plotting how to get into the attraction.
+- The professor tries to hit on her.
+- **(suggestion)** She and the professor bicker all through the break-in. Great comedy.
+- **(suggestion)** She dreams of retiring to Florida and will only work for US dollars. That pays off the wad of dollars from the cruise.
+
+**The night break-in**
+- A classic adventure set piece: three unlikely burglars in a dark immersive show, with projections and sound effects going off around them.
+
+**Other places in Rouen (suggestion)**
+- **Rouen Cathedral** has a tomb of Rollo. A great location in its own right, maybe for what the hidden piece leads to next.
 
 ### Act 6: Onward through Europe, following the Vikings
 

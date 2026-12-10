@@ -14,10 +14,10 @@ The story starts in Malmi, moves around Helsinki and the surrounding areas, then
 
 ## Characters
 
-- **The main character.** Loosely me. Broke, lives in Malmi. Name not decided.
-- **The friend (suggestion).** Runs a small bar in Kallio and needs the band to play tonight. Gives the main character a reason to go downtown.
-- **The metal band.** Lost in Sipoonkorpi while shooting an album cover.
-- **The bassist.** Eats a mushroom in the forest and zooms off into a swamp.
+- **The main character.** Loosely me. Lives in Malmi, short of money, gets by with odd jobs (no drugs, nothing stolen). Rides a mountain bike. Name not decided.
+- **The friend.** Plays in a band. His band has landed a gig as the warm-up act for a bigger band, and record company people are supposed to be in the crowd.
+- **The bigger band.** A metal band, the headliners. Missing: nobody has heard from them in a day. Lost in Sipoonkorpi while shooting an album cover.
+- **The bassist.** The bigger band's bassist. Eats a mushroom in the forest and zooms off into a swamp.
 - **The professor.** An archaeologist with a stetson and a whip. She is murdered and dies in the main character's arms after telling him something important.
   - Keep the stetson and whip as a wink, not a copy: give her her own personality, background and quirks **(suggestion)**. Maybe she has never actually used the whip.
 - **The mysterious figure.** Eavesdrops on the main character and the professor at the bar. Probably linked to the murder.
@@ -32,28 +32,39 @@ A Viking pendant found in the Sipoonkorpi swamp. It has some power or meaning th
 
 ## Story outline
 
-### Act 1: Malmi, broke
+The first part of the game runs over three days, Wednesday to Friday.
 
-- The main character needs a bus pass to move around, but he has no money.
-- He needs a reason to go to the city centre. **(suggestion)** A friend's call: the band booked for tonight's gig in Kallio hasn't shown up. If the main character gets them on stage, he gets paid, and rent is due.
+### Act 1, Wednesday: Malmi, short of money
 
-Puzzle ideas (suggestions):
-- Collect empty bottles and cans around Malmi and return them for the deposit. Complications: the machine is broken, someone takes the cans first, or the last can has no deposit mark.
-- His phone has no credit or battery when the friend calls.
-- Possible locations: his flat, Malmi station, the shopping centre, the old Malmi airport.
+- The main character is short of money and gets by with odd jobs. Not so broke that he digs cans out of the trash, and no drugs or stolen goods.
+- A friend calls him out for a beer on Vaasankatu in Kallio.
+- It's raining heavily, so he can't cycle there as usual. He needs a bus ticket, and he needs some money for it.
 
-### Act 2: Helsinki and Sipoonkorpi
+Hustle ideas (suggestions, pick one or mix):
+- **Odd jobs for neighbours in Malmi:** assemble someone's flat-pack furniture, walk a dog, help carry a sofa down the stairs. Each pays a little. Two or three small jobs that can be done in any order make a good first puzzle.
+- **Flea-market flipping:** he buys cheap things and sells them on. Today he has to sell something to pay for the ticket.
+- **Bike courier on the side:** the rain gives him a flat tyre or a broken chain, which is another reason he can't cycle today. Fixing the bike could be a side puzzle on Wednesday, so it's ready for Thursday's ride.
 
-- The band is needed to play a gig somewhere, and something gets unlocked if the gig happens.
-- **(suggestion)** At the bar he finds out the band went to Sipoonkorpi to shoot their album cover and stopped answering their phones.
-- In Sipoonkorpi: find the lost band. Atmosphere ideas: fog, swamp, a band in corpse paint looking lost and harmless.
+Possible locations: his flat, the stairwell and neighbours, Malmi station, the shopping centre, the old Malmi airport.
+
+### Act 1, Wednesday evening: beers on Vaasankatu
+
+- At the bar the friend tells him his band has landed a gig on Friday as the warm-up act for a bigger band, and record company people are supposed to be in the crowd.
+- The problem: nobody has heard from the bigger band in a day, and nobody knows where they are. No headliner, no gig, no record company people.
+- **(suggestion)** Clues at the bar point to Sipoonkorpi: a photo on social media, the band's van seen heading out of town, or a bartender who heard them talk about an album cover shoot in the woods.
+
+### Act 2, Thursday: Sipoonkorpi
+
+- The rain has stopped. He goes on a mountain bike ride in Sipoonkorpi and finds the lost band. Atmosphere ideas: fog, swamp, a band in corpse paint looking lost and harmless.
 - The bassist eats a mushroom and zooms off into a swamp. The main character has to get him back.
   - Puzzle ideas (suggestions): a way to cross the swamp, something to lure the bassist, something to bring him down from the trip.
 - While in the swamp, the main character finds the Viking pendant. **(suggestion)** The bassist's trip leads him to it, so the comic detour starts the real story.
 
-### Act 3: The gig and the professor
+### Act 3, Friday: The gig and the professor
 
+- The gig happens: the friend's band warms up, the bigger band headlines.
 - The main character meets the professor in a bar. A mysterious figure eavesdrops on them.
+  - **(suggestion)** The eavesdropper poses as one of the record company people.
   - **(suggestion)** Make it the same bar where the band plays: the professor is in the audience and notices the pendant during the gig. The eavesdropper is there too, so an observant player can spot them early.
 - He gives the pendant to the professor.
 - Some time later, he witnesses her murder. He gets the pendant back. She tells him something important and dies in his arms.
@@ -126,7 +137,8 @@ So the monks link the wine regions, the Templars and the Trappist breweries. I l
 1. ~~Tone~~ Decided: mostly a dark historical mystery with glimpses of comedy.
 2. What is the pendant's secret? (See the suggested core mystery above.)
 3. The main character's name, and how much of me is in him.
-4. What exactly gets unlocked when the gig is played?
+4. Partly answered: the gig is the friend's band's big chance in front of record company people. What does the main character himself get out of it?
 5. Who is the mysterious figure, and what do they want?
 6. Which countries and places abroad?
 7. How does it end?
+8. What exactly is the main character's hustle?

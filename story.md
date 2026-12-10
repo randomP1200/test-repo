@@ -31,7 +31,11 @@ The story starts in Malmi, moves around Helsinki and the surrounding areas, then
 A Viking pendant found in the Sipoonkorpi swamp. It has some power or meaning that the main character starts to figure out.
 
 - Bogs really do preserve old objects; many archaeological finds come from them, so finding it in the swamp is believable.
-- **Still open:** what is its secret? A key, a map, one part of something bigger, or something supernatural?
+- **The look: a Thor's hammer (Mjölnir).** Inspired by a real Viking-age Thor's hammer amulet found in Ödeshög, Östergötland, Sweden: silver with gold filigree, a staring face with two big round eyes at the top, interlaced knotwork on the hammer head, hanging from a twisted silver ring. In the swamp it's black with grime; cleaned up, the gold shows through. Our art should be our own drawing inspired by it, not a copy of the photo.
+- **Its purpose: a key.** It fits into a keyhole in an orb of some kind.
+- **(suggestion) The orb is Christian.** A royal orb with a cross on top (a *globus cruciger*), the symbol of a Christian ruler. A pagan Thor's hammer as the key to a Christian orb would stand for the peace between Rollo's Vikings and the Franks: Rollo was baptised when he received Normandy in 911. It fits the idea of the pendant as one half of a pair.
+- **(suggestion) The eyes.** The face's two round eyes could matter too: line them up with something, or let light through them in the Cité Immersive Viking projection.
+- **Still open:** where is the orb, and what does it do or open when the hammer is turned in it? The piece hidden in Rouen could be the orb itself, or a clue to where it is.
 
 ## Inventory items to remember
 

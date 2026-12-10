@@ -8,6 +8,10 @@ A broke guy from Malmi, loosely based on me, gets dragged from his everyday life
 
 The story starts in Malmi, moves around Helsinki and the surrounding areas, then goes abroad.
 
+## Tone (decided)
+
+**Mostly a dark historical mystery, with glimpses of comedy.** The lost metal band and the bassist on shrooms are the comic moments; the professor's murder and the mystery around the pendant are the core.
+
 ## Characters
 
 - **The main character.** Loosely me. Broke, lives in Malmi. Name not decided.
@@ -66,15 +70,61 @@ Real history to build on (suggestions):
 - **The eastern route.** Finland was on the Vikings' route through Russia to Constantinople, where Vikings served in the emperor's guard. There's Viking-age runic graffiti carved into the Hagia Sophia in Istanbul, which could be a great late-game location.
 - **Possible route:** Helsinki → Gotland or Sweden → Belgian monasteries → Normandy → Istanbul. Pick two or three of these, not all.
 
+## Real ancestry to build on
+
+My family tree reaches back to Viking-age and medieval nobility. All of these are real historical figures, some half legend the further back you go, which suits a mystery about where history ends and legend begins.
+
+**Vikings**
+- **Rollo** (died before 933). The Viking who founded Normandy.
+- **Harald Hardrada** (died 1066), King of Norway. Before becoming king he served in the Varangian Guard of the emperors in Constantinople.
+- **Yaroslav the Wise** (died 1054), Grand Prince of Kyiv, on the eastern Viking route that passes Finland.
+- **Ragnar Lodbrok**, half legend.
+
+**Champagne**
+- **Counts of Troyes**, the city where the Knights Templar were officially recognised at a church council in 1129.
+- **Counts of Bar-sur-Aube.** Clairvaux Abbey, founded by Bernard of Clairvaux, who wrote the Templars' rule, is right next to Bar-sur-Aube.
+- **Renaud, count of Reims.** Reims and Épernay have kilometres of chalk cellars under the champagne houses.
+
+**Burgundy**
+- **Manasses, lord of Vergy.** Vergy is a hill in the Côte de Nuits, in the heart of Burgundy's red wine country.
+- **Richard the Justiciar, Duke of Burgundy** (died 921). He fought the Vikings, including Rollo at Chartres in 911.
+- **Dukes, counts and kings of Burgundy**, with roots in Dijon, Autun and Mâcon.
+
+**The hook:** the main character descends from *both sides* of the same battle, the Viking Rollo and the Burgundian duke who fought him. His bloodline is why the pendant matters, and why the secret society cares about him.
+
+### The monks connect everything
+
+- Cistercian monks founded Cîteaux Abbey in Burgundy and planted the famous Clos de Vougeot vineyard.
+- Bernard of Clairvaux, a Cistercian, championed the Knights Templar in Champagne.
+- The Trappists are a later branch of the Cistercians, which links the Trappist breweries to the same story.
+- Monks were also early pioneers of champagne.
+
+So the monks link the wine regions, the Templars and the Trappist breweries. I like wine, so Burgundy and Champagne are good settings.
+
+### A possible core mystery (suggestion)
+
+- The pendant is one half of a pair, made when Rollo's Vikings and the Burgundians made peace.
+- The other half went to Burgundy with a marriage and ended up in the care of Cistercian monks. They hid it, and the secret passed on to the Templars and later to the Trappists.
+- The secret society are the guardians. The eavesdropper's group wants to bring the two halves together for their own ends.
+- The main character, descended from both sides, is the one person both groups are watching.
+
+### Locations abroad (suggestions)
+
+- **Normandy:** Rouen and Fécamp, Rollo's lands.
+- **Champagne:** Troyes and the Templars, Clairvaux Abbey, the chalk cellars of Reims or Épernay (dark and atmospheric: puzzles with riddling racks and wine labels as codes).
+- **Burgundy:** the hill of Vergy, Cîteaux Abbey, the Clos de Vougeot vineyard.
+- **Belgium:** Trappist abbeys such as Orval.
+- **Istanbul:** the Hagia Sophia and its Viking runes, following Harald Hardrada's trail. A possible finale.
+
 ## Design notes
 
 - **Puzzle structure (suggestion).** Avoid strict chains where you must do A, then B, then C. Give each area two or three puzzles that can be solved in any order, all needed for the area's main goal, so a stuck player can work on something else.
-- **Tone.** The mushroom bassist is pure comedy and the professor's death is serious. Mixing the two works, but decide the balance early.
+- **Tone.** Dark mystery first. Comic scenes like the band and the bassist give the player a breather, but shouldn't undercut the serious moments.
 
 ## Open questions
 
-1. Tone: mostly comedy with a serious mystery underneath, or mostly mystery with comic moments?
-2. What is the pendant's secret?
+1. ~~Tone~~ Decided: mostly a dark historical mystery with glimpses of comedy.
+2. What is the pendant's secret? (See the suggested core mystery above.)
 3. The main character's name, and how much of me is in him.
 4. What exactly gets unlocked when the gig is played?
 5. Who is the mysterious figure, and what do they want?

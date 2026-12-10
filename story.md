@@ -22,6 +22,7 @@ The story starts in Malmi, moves around Helsinki and the surrounding areas, then
 - **The bassist.** The bigger band's bassist. Eats a mushroom in the forest and zooms off into a swamp.
 - **The professor.** An archaeologist with a stetson and a whip. She is murdered and dies in the main character's arms after telling him something important.
   - Keep the stetson and whip as a wink, not a copy: give her her own personality, background and quirks **(suggestion)**. Maybe she has never actually used the whip.
+- **The barkeep at Harry's.** Looks like a young, slightly chubby Eddy Merckx in a bowling shirt. An original character inspired by that look, with his own name.
 - **The mysterious figure.** Eavesdrops on the main character and the professor at Harry's Bar. Probably linked to the murder.
 - **The secret society.** A brotherhood in the spirit of the Templars or The Da Vinci Code, linked to old monasteries. Our own invention, not a real group.
 
@@ -76,6 +77,10 @@ Possible locations: Veijon Viini ja Kalja, his flat, the stairwell and neighbour
 
 - He calls the university and gets hold of the professor.
 - After his work day he meets her at Harry's Bar in Kruununhaka.
+  - Harry's is a real, quite legendary bar on Liisankatu, and it keeps its real name.
+  - What it looks like from the street: an old stone building with tall arched windows and a rough granite ground floor. The bar sits at street level behind low windows with "Harry's" in orange script and red geraniums in window boxes. A round orange sign hangs over the pavement, and aluminium chairs and small round tables stand on the terrace by a cobbled street.
+  - The barkeep looks like a young, slightly chubby Eddy Merckx in a bowling shirt.
+  - **(suggestion)** Harry's is a real business, so keep the murder somewhere else. The meeting and the eavesdropping happen here; the murder happens later, at another place.
 - A mysterious figure eavesdrops on them. **(suggestion)** The same stranger from the gig, so an observant player recognises him.
 - He gives the pendant to the professor.
 - Some time later, he witnesses her murder. He gets the pendant back. She tells him something important and dies in his arms.
@@ -153,4 +158,4 @@ So the monks link the wine regions, the Templars and the Trappist breweries. I l
 6. Which countries and places abroad?
 7. How does it end?
 8. ~~What is the main character's hustle?~~ Decided: he works at Veijon Viini ja Kalja, and payday is Friday.
-9. Harry's Bar: if it's a real bar, keep the real name or make up one, like the liquor store?
+9. ~~Harry's Bar: real name or made up?~~ Decided: Harry's on Liisankatu, a real bar, keeps its real name.

@@ -4,7 +4,7 @@ Working notes for the adventure game. Nothing here is final. Ideas marked **(sug
 
 ## The premise
 
-A broke guy from Malmi, loosely based on me, gets dragged from his everyday life into a centuries-old mystery. It starts with trying to scrape together bus fare, goes through a lost metal band in the woods, and ends up following the Vikings' trail across Europe.
+A 20-year-old liquor store worker from Malmi, loosely based on me, living from paycheck to paycheck, gets dragged from his everyday life into a centuries-old mystery. It starts with scraping together bus fare two days before payday, goes through a lost metal band in the woods, and ends up following the Vikings' trail across Europe.
 
 The story starts in Malmi, moves around Helsinki and the surrounding areas, then goes abroad.
 
@@ -14,13 +14,15 @@ The story starts in Malmi, moves around Helsinki and the surrounding areas, then
 
 ## Characters
 
-- **The main character.** Loosely me. Lives in Malmi, short of money, gets by with odd jobs (no drugs, nothing stolen). Rides a mountain bike. Name not decided.
+- **The main character.** Loosely me. 20 years old, lives in Malmi, works at a liquor store and lives from paycheck to paycheck. Payday is Friday. Rides a mountain bike. Name not decided.
+  - His job is why he knows about beer and wine, which comes in handy later (Trappist beers, Champagne, Burgundy). I worked at a liquor store for about ten years, so this part is true to life.
+- **Veijon Viini ja Kalja.** The liquor store in Malmi where he works. In the game's world, alcohol is sold on a free market, not by a state monopoly. **(suggestion)** The owner, Veijo, is a character too.
 - **The friend.** Plays in a band. His band has landed a gig as the warm-up act for a bigger band, and record company people are supposed to be in the crowd.
 - **The bigger band.** A metal band, the headliners. Missing: nobody has heard from them in a day. Lost in Sipoonkorpi while shooting an album cover.
 - **The bassist.** The bigger band's bassist. Eats a mushroom in the forest and zooms off into a swamp.
 - **The professor.** An archaeologist with a stetson and a whip. She is murdered and dies in the main character's arms after telling him something important.
   - Keep the stetson and whip as a wink, not a copy: give her her own personality, background and quirks **(suggestion)**. Maybe she has never actually used the whip.
-- **The mysterious figure.** Eavesdrops on the main character and the professor at the bar. Probably linked to the murder.
+- **The mysterious figure.** Eavesdrops on the main character and the professor at Harry's Bar. Probably linked to the murder.
 - **The secret society.** A brotherhood in the spirit of the Templars or The Da Vinci Code, linked to old monasteries. Our own invention, not a real group.
 
 ## The pendant
@@ -32,20 +34,22 @@ A Viking pendant found in the Sipoonkorpi swamp. It has some power or meaning th
 
 ## Story outline
 
-The first part of the game runs over three days, Wednesday to Friday.
+The opening runs over one week: Wednesday to Friday, then the following Monday.
 
-### Act 1, Wednesday: Malmi, short of money
+### Act 1, Wednesday: Malmi, two days before payday
 
-- The main character is short of money and gets by with odd jobs. Not so broke that he digs cans out of the trash, and no drugs or stolen goods.
+- The main character works at Veijon Viini ja Kalja and lives from paycheck to paycheck. Payday is Friday, so on Wednesday his money is gone.
 - A friend calls him out for a beer on Vaasankatu in Kallio.
-- It's raining heavily, so he can't cycle there as usual. He needs a bus ticket, and he needs some money for it.
+- It's raining heavily, so he can't cycle there as usual. He needs a bus ticket, and he needs a little money for it.
 
-Hustle ideas (suggestions, pick one or mix):
-- **Odd jobs for neighbours in Malmi:** assemble someone's flat-pack furniture, walk a dog, help carry a sofa down the stairs. Each pays a little. Two or three small jobs that can be done in any order make a good first puzzle.
-- **Flea-market flipping:** he buys cheap things and sells them on. Today he has to sell something to pay for the ticket.
-- **Bike courier on the side:** the rain gives him a flat tyre or a broken chain, which is another reason he can't cycle today. Fixing the bike could be a side puzzle on Wednesday, so it's ready for Thursday's ride.
+Puzzle ideas for getting the bus fare (suggestions):
+- **Ask Veijo for a small advance.** Veijo agrees only if he does something first: sort out a delivery, deal with a difficult customer, or recommend the right wine for someone's dinner. The wine recommendation would introduce his beer and wine knowledge, which matters later in the game.
+- **Borrow from a coworker or a neighbour**, who wants a favour in return.
+- **Return his own empties** at the store's bottle machine, which of course is jammed.
+- Two or three of these, solvable in any order, make a good first puzzle.
+- **His bike:** the rain gives it a flat tyre, another reason he takes the bus. Fixing it can be a small side task, so it's ready for Thursday's ride.
 
-Possible locations: his flat, the stairwell and neighbours, Malmi station, the shopping centre, the old Malmi airport.
+Possible locations: Veijon Viini ja Kalja, his flat, the stairwell and neighbours, Malmi station, the shopping centre, the old Malmi airport.
 
 ### Act 1, Wednesday evening: beers on Vaasankatu
 
@@ -60,12 +64,19 @@ Possible locations: his flat, the stairwell and neighbours, Malmi station, the s
   - Puzzle ideas (suggestions): a way to cross the swamp, something to lure the bassist, something to bring him down from the trip.
 - While in the swamp, the main character finds the Viking pendant. **(suggestion)** The bassist's trip leads him to it, so the comic detour starts the real story.
 
-### Act 3, Friday: The gig and the professor
+### Interlude, Friday: payday and the gig
 
-- The gig happens: the friend's band warms up, the bigger band headlines.
-- The main character meets the professor in a bar. A mysterious figure eavesdrops on them.
-  - **(suggestion)** The eavesdropper poses as one of the record company people.
-  - **(suggestion)** Make it the same bar where the band plays: the professor is in the audience and notices the pendant during the gig. The eavesdropper is there too, so an observant player can spot them early.
+- Payday.
+- The gig happens: the friend's band warms up, the bigger band headlines, and the record company people are there.
+- Played as a short video-style interlude, not a full chapter.
+- **(suggestion)** During the gig, a stranger shows a little too much interest in the pendant, a first hint of danger. He could be one of the "record company people".
+- **(suggestion)** Over the weekend the main character looks up the pendant online and finds the professor's name at the university.
+
+### Act 3, Monday: the professor
+
+- He calls the university and gets hold of the professor.
+- After his work day he meets her at Harry's Bar in Kruununhaka.
+- A mysterious figure eavesdrops on them. **(suggestion)** The same stranger from the gig, so an observant player recognises him.
 - He gives the pendant to the professor.
 - Some time later, he witnesses her murder. He gets the pendant back. She tells him something important and dies in his arms.
 - He searches her office and finds clues that send him abroad.
@@ -136,9 +147,10 @@ So the monks link the wine regions, the Templars and the Trappist breweries. I l
 
 1. ~~Tone~~ Decided: mostly a dark historical mystery with glimpses of comedy.
 2. What is the pendant's secret? (See the suggested core mystery above.)
-3. The main character's name, and how much of me is in him.
+3. The main character's name. (Decided so far: 20 years old, works at a liquor store, lives in Malmi.)
 4. Partly answered: the gig is the friend's band's big chance in front of record company people. What does the main character himself get out of it?
 5. Who is the mysterious figure, and what do they want?
 6. Which countries and places abroad?
 7. How does it end?
-8. What exactly is the main character's hustle?
+8. ~~What is the main character's hustle?~~ Decided: he works at Veijon Viini ja Kalja, and payday is Friday.
+9. Harry's Bar: if it's a real bar, keep the real name or make up one, like the liquor store?

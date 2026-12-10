@@ -33,6 +33,15 @@ A Viking pendant found in the Sipoonkorpi swamp. It has some power or meaning th
 - Bogs really do preserve old objects; many archaeological finds come from them, so finding it in the swamp is believable.
 - **Still open:** what is its secret? A key, a map, one part of something bigger, or something supernatural?
 
+## Inventory items to remember
+
+Items picked up early and used much later.
+
+- **A very good stick.** Found in Sipoonkorpi. Becomes useful down the road.
+  - **(suggestion)** A running gag: he refuses to throw it away, and looking at it always gets a fond line ("Still a very good stick.").
+  - Possible uses later (suggestions): fishing a key out of somewhere on the ship, propping open a window or jamming a door during the Rouen museum break-in, or reaching something high in an old monastery.
+- **A bunch of US dollars.** Payment for the rare bottle from the Norwegian professor, on the cruise. Kept for a future puzzle.
+
 ## Story outline
 
 The opening runs over one week: Wednesday to Friday, then the following Monday.
@@ -64,6 +73,7 @@ Possible locations: Veijon Viini ja Kalja, his flat, the stairwell and neighbour
 - The bassist eats a mushroom and zooms off into a swamp. The main character has to get him back.
   - Puzzle ideas (suggestions): a way to cross the swamp, something to lure the bassist, something to bring him down from the trip.
 - While in the swamp, the main character finds the Viking pendant. **(suggestion)** The bassist's trip leads him to it, so the comic detour starts the real story.
+- He also finds **a very good stick** in Sipoonkorpi. He keeps it.
 - He takes the pendant home and cleans it up before Friday.
 
 ### Interlude, Friday: payday and the gig

@@ -110,13 +110,16 @@ Suggestions to build on these:
 
 ### Act 4: Trondheim, and the cruise to Rouen
 
-- At the university in Trondheim he finds out the professor isn't there: he's leaving on a Viking-themed cruise, with a Rollo theme, from Trondheim to Rouen. He never meets him at the office.
+- At the university in Trondheim he finds out the professor isn't there. He's on unpaid leave because of his behaviour, and to make money he's working on a Viking-themed cruise, with a Rollo theme, from Trondheim to Rouen. He never meets him at the office.
 - In the city centre, an old man throws a fit and yells that Rollo is back.
   - **(suggestion)** Make him an eccentric old local rather than a mentally unstable homeless man: a former sailor who knows the sagas by heart and whom everyone thinks is mad. Maybe he isn't. He could secretly be one of the guardians, a good reveal later.
 - The outburst draws attention, and the shady eavesdropper is on his trail again. He has to run.
 - He reaches the port and gets on board the cruise ship. **(suggestion)** With the eavesdropper watching the gangway, he hides in a container that's being loaded aboard and becomes a stowaway.
 
 **On the ship**
+- The cruise is full of American tourists in Hawaiian shirts, talking about their Viking heritage, which doesn't actually exist.
+  - **(suggestion)** The irony: they boast about Viking ancestors they don't have, while the quiet Finnish stowaway really does descend from Rollo. The professor is the one who notices.
+  - **(suggestion)** Give one or two tourists their own twist so they aren't only a joke: one who's useful for a puzzle (a costume, a cabin key, a distraction), or one who knows more than they let on.
 - All the conversation about the pendant with the Norwegian professor happens on board.
 - The professor sees something of Rollo in him.
 - He sells the rare bottle from his luggage to the professor, who loves fine wine.
@@ -127,6 +130,8 @@ Suggestions to build on these:
 
 **The Norwegian professor**
 - A stinky, drunk loudmouth who makes enemies everywhere, in the spirit of Jackson Lamb from the *Slow Horses* TV series.
+- On unpaid leave from the university because of his behaviour. He works on the Viking cruise purely for the money, and hates every minute of it.
+- **(suggestion)** He's broke, yet he still can't resist the rare bottle. He scrapes together the money for it anyway, or trades his help for it.
 - Keep it a nod, not a copy **(suggestion)**: give him his own name, look and backstory, so he's clearly our own character.
 
 ### Act 5: Rouen

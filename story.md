@@ -100,9 +100,9 @@ Ideas so far (mine):
 
 Suggestions to build on these:
 - **The fire is arson.** The people after the pendant burn the shop down while searching for him or the pendant. It raises the stakes, costs him his job, and shows he isn't safe in Helsinki.
-- **Money without stealing.** Taking a dead woman's gold, or selling ancient finds (which belong to the state in Finland), would clash with a main character who doesn't deal in stolen goods. Alternatives:
-  - The secret compartment holds the professor's research and an envelope addressed to whoever comes for it: travel money, or tickets for a trip she was about to take herself. He takes her place.
-  - A rare bottle survives the fire at Veijo's shop. Veijo lets him keep it as his last wages, and he sells it to a collector. That uses his wine knowledge, and the rare bottle could be a Burgundy or a Champagne, an early nod to where he's headed.
+- **The money (leaning, to be refined later).** The secret room in the professor's office holds gold bars. She had some shady dealings of her own, so it isn't museum property. He sells the gold to a shady rich local at Malmintori. It's far-fetched, but this isn't reality, so the gold's origins don't need to add up.
+  - **(suggestion)** The professor having a shady side adds to the mystery. Who was she really working for?
+  - Alternative, if needed: a rare bottle survives the fire at Veijo's shop, and he sells it to a collector.
 - **The contact.** Candidate cities, all linked to ancestors in the tree:
   - **Uppsala**, the old royal seat of the Swedish kings (Emund the Old). Uppsala University is the oldest in the Nordics. Easy to reach: the overnight ferry from Helsinki to Stockholm.
   - **Rouen**, Rollo's capital in Normandy. A natural first stop before Champagne and Burgundy.

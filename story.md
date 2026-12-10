@@ -22,7 +22,7 @@ The story starts in Malmi, moves around Helsinki and the surrounding areas, then
 - **The bassist.** The bigger band's bassist. Eats a mushroom in the forest and zooms off into a swamp.
 - **The professor.** An archaeologist with a stetson and a whip. She is murdered and dies in the main character's arms after telling him something important.
   - Keep the stetson and whip as a wink, not a copy: give her her own personality, background and quirks **(suggestion)**. Maybe she has never actually used the whip.
-- **The barkeep at Harry's.** Looks like a young, slightly chubby Eddy Merckx in a bowling shirt. An original character inspired by that look, with his own name.
+- **The barkeep at Harry's.** No name. Looks like a young, slightly chubby Eddy Merckx: dark combed-back hair with sideburns, and a bowling shirt.
 - **The mysterious figure.** Eavesdrops on the main character and the professor at Harry's Bar. Probably linked to the murder.
 - **The secret society.** A brotherhood in the spirit of the Templars or The Da Vinci Code, linked to old monasteries. Our own invention, not a real group.
 
@@ -64,10 +64,12 @@ Possible locations: Veijon Viini ja Kalja, his flat, the stairwell and neighbour
 - The bassist eats a mushroom and zooms off into a swamp. The main character has to get him back.
   - Puzzle ideas (suggestions): a way to cross the swamp, something to lure the bassist, something to bring him down from the trip.
 - While in the swamp, the main character finds the Viking pendant. **(suggestion)** The bassist's trip leads him to it, so the comic detour starts the real story.
+- He takes the pendant home and cleans it up before Friday.
 
 ### Interlude, Friday: payday and the gig
 
 - Payday.
+- He wears the cleaned pendant at the gig.
 - The gig happens: the friend's band warms up, the bigger band headlines, and the record company people are there.
 - Played as a short video-style interlude, not a full chapter.
 - **(suggestion)** During the gig, a stranger shows a little too much interest in the pendant, a first hint of danger. He could be one of the "record company people".
@@ -79,12 +81,33 @@ Possible locations: Veijon Viini ja Kalja, his flat, the stairwell and neighbour
 - After his work day he meets her at Harry's Bar in Kruununhaka.
   - Harry's is a real, quite legendary bar on Liisankatu, and it keeps its real name.
   - What it looks like from the street: an old stone building with tall arched windows and a rough granite ground floor. The bar sits at street level behind low windows with "Harry's" in orange script and red geraniums in window boxes. A round orange sign hangs over the pavement, and aluminium chairs and small round tables stand on the terrace by a cobbled street.
-  - The barkeep looks like a young, slightly chubby Eddy Merckx in a bowling shirt.
+  - The barkeep: no name, a young and slightly chubby Eddy Merckx look, dark combed-back hair with sideburns, a bowling shirt.
   - **(suggestion)** Harry's is a real business, so keep the murder somewhere else. The meeting and the eavesdropping happen here; the murder happens later, at another place.
 - A mysterious figure eavesdrops on them. **(suggestion)** The same stranger from the gig, so an observant player recognises him.
 - He gives the pendant to the professor.
-- Some time later, he witnesses her murder. He gets the pendant back. She tells him something important and dies in his arms.
-- He searches her office and finds clues that send him abroad.
+- Some time later, he witnesses her murder at her home: in her apartment building, maybe in the porttikongi (the arched gateway through the building into the courtyard).
+- He gets the pendant back. Dying in his arms, she manages to say something like: "Go to my office and take the book and..." and dies before finishing.
+- He goes to her office at the university, finds the book, and searches for clues that send him abroad.
+
+### Act 3, continued: leaving Helsinki
+
+Two things are still needed: a reason to go abroad, and the money for it.
+
+Ideas so far (mine):
+- A secret door in the professor's office, with gold bars or something similar behind it, which he sells on in Malmi.
+- Veijon Viini ja Kalja burns down, so he loses his job and has nothing keeping him in Helsinki.
+- A contact the professor mentioned earlier, at a university in a Viking city where some of my ancestors lived.
+
+Suggestions to build on these:
+- **The fire is arson.** The people after the pendant burn the shop down while searching for him or the pendant. It raises the stakes, costs him his job, and shows he isn't safe in Helsinki.
+- **Money without stealing.** Taking a dead woman's gold, or selling ancient finds (which belong to the state in Finland), would clash with a main character who doesn't deal in stolen goods. Alternatives:
+  - The secret compartment holds the professor's research and an envelope addressed to whoever comes for it: travel money, or tickets for a trip she was about to take herself. He takes her place.
+  - A rare bottle survives the fire at Veijo's shop. Veijo lets him keep it as his last wages, and he sells it to a collector. That uses his wine knowledge, and the rare bottle could be a Burgundy or a Champagne, an early nod to where he's headed.
+- **The contact.** Candidate cities, all linked to ancestors in the tree:
+  - **Uppsala**, the old royal seat of the Swedish kings (Emund the Old). Uppsala University is the oldest in the Nordics. Easy to reach: the overnight ferry from Helsinki to Stockholm.
+  - **Rouen**, Rollo's capital in Normandy. A natural first stop before Champagne and Burgundy.
+  - **Trondheim**, Norway, home of the jarls of Trøndelag (Hrolf "Nose", Haakon Jarl).
+- **Getting there:** the overnight ferry to Stockholm is a very Finnish way to start a journey, and a good place for a scene or two.
 
 ### Act 4: Abroad, following the Vikings
 

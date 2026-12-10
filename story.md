@@ -102,12 +102,13 @@ Suggestions to build on these:
 - **The fire is arson.** The people after the pendant burn the shop down while searching for him or the pendant. It raises the stakes, costs him his job, and shows he isn't safe in Helsinki.
 - **The money (leaning, to be refined later).** The secret room in the professor's office holds gold bars. She had some shady dealings of her own, so it isn't museum property. He sells the gold to a shady rich local at Malmintori. It's far-fetched, but this isn't reality, so the gold's origins don't need to add up.
   - **(suggestion)** The professor having a shady side adds to the mystery. Who was she really working for?
-  - Alternative, if needed: a rare bottle survives the fire at Veijo's shop, and he sells it to a collector.
-- **The contact.** Candidate cities, all linked to ancestors in the tree:
-  - **Uppsala**, the old royal seat of the Swedish kings (Emund the Old). Uppsala University is the oldest in the Nordics. Easy to reach: the overnight ferry from Helsinki to Stockholm.
-  - **Rouen**, Rollo's capital in Normandy. A natural first stop before Champagne and Burgundy.
-  - **Trondheim**, Norway, home of the jarls of Trøndelag (Hrolf "Nose", Haakon Jarl).
-- **Getting there:** the overnight ferry to Stockholm is a very Finnish way to start a journey, and a good place for a scene or two.
+- **The contact: a professor in Trondheim (leaning).** Trondheim has a real university, NTNU, and its University Museum has an archaeology department, so it fits as it is.
+  - Trondheim is in the heart of the old jarls' lands, and my tree has Hrolf "Nose" of Trondheim and Haakon Jarl.
+  - **The link to Rollo.** According to the sagas, Rollo was the son of Ragnvald, Earl of Møre, just down the coast from Trondheim. Ragnvald is in my tree too. So Trondheim is where Rollo's story starts, and following his trail leads on to Normandy, then Champagne and Burgundy.
+  - **The rare bottle.** He has a rare bottle stashed in his luggage and sells it to the Trondheim professor, who appreciates fine wine. A good trade, or the price of the professor's help.
+  - **(suggestion)** Wine is famously expensive in Norway, which makes the professor extra keen on the bottle.
+  - Other candidates, if needed later: Uppsala (old Swedish royal seat) or Rouen (Rollo's capital in Normandy).
+- **Getting there (suggestion):** the overnight ferry from Helsinki to Stockholm, a very Finnish way to start a journey and a good place for a scene or two, then the train from Stockholm to Trondheim through the mountains.
 
 ### Act 4: Abroad, following the Vikings
 

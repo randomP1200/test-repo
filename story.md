@@ -105,12 +105,40 @@ Suggestions to build on these:
 - **The contact: a professor in Trondheim (leaning).** Trondheim has a real university, NTNU, and its University Museum has an archaeology department, so it fits as it is.
   - Trondheim is in the heart of the old jarls' lands, and my tree has Hrolf "Nose" of Trondheim and Haakon Jarl.
   - **The link to Rollo.** According to the sagas, Rollo was the son of Ragnvald, Earl of Møre, just down the coast from Trondheim. Ragnvald is in my tree too. So Trondheim is where Rollo's story starts, and following his trail leads on to Normandy, then Champagne and Burgundy.
-  - **The rare bottle.** He has a rare bottle stashed in his luggage and sells it to the Trondheim professor, who appreciates fine wine. A good trade, or the price of the professor's help.
-  - **(suggestion)** Wine is famously expensive in Norway, which makes the professor extra keen on the bottle.
   - Other candidates, if needed later: Uppsala (old Swedish royal seat) or Rouen (Rollo's capital in Normandy).
 - **Getting there (suggestion):** the overnight ferry from Helsinki to Stockholm, a very Finnish way to start a journey and a good place for a scene or two, then the train from Stockholm to Trondheim through the mountains.
 
-### Act 4: Abroad, following the Vikings
+### Act 4: Trondheim, and the cruise to Rouen
+
+- At the university in Trondheim he finds out the professor isn't there: he's leaving on a Viking-themed cruise, with a Rollo theme, from Trondheim to Rouen. He never meets him at the office.
+- In the city centre, an old man throws a fit and yells that Rollo is back.
+  - **(suggestion)** Make him an eccentric old local rather than a mentally unstable homeless man: a former sailor who knows the sagas by heart and whom everyone thinks is mad. Maybe he isn't. He could secretly be one of the guardians, a good reveal later.
+- The outburst draws attention, and the shady eavesdropper is on his trail again. He has to run.
+- He reaches the port and gets on board the cruise ship. **(suggestion)** With the eavesdropper watching the gangway, he hides in a container that's being loaded aboard and becomes a stowaway.
+
+**On the ship**
+- All the conversation about the pendant with the Norwegian professor happens on board.
+- The professor sees something of Rollo in him.
+- He sells the rare bottle from his luggage to the professor, who loves fine wine.
+- The professor tells him about something in Rouen that's linked to the pendant: not a person but a place, a museum with a piece linked to the pendant somehow.
+- Stowaway puzzle ideas (suggestions): find a Viking costume to blend in with the theme cruise, get a cabin or a place to sleep, avoid the crew.
+- **(suggestion)** The eavesdropper may be aboard too, keeping the tension up until Rouen.
+- Cruise ships really do sail up the Seine to Rouen, so the ship can arrive right in the city.
+
+**The Norwegian professor**
+- A stinky, drunk loudmouth who makes enemies everywhere, in the spirit of Jackson Lamb from the *Slow Horses* TV series.
+- Keep it a nod, not a copy **(suggestion)**: give him his own name, look and backstory, so he's clearly our own character.
+
+### Act 5: Rouen
+
+- The professor has a feud with the museum's director, so they aren't allowed to use the museum piece the way they need to.
+- They have to break into the museum at night. A classic adventure set piece.
+- Real places to consider (suggestions):
+  - **The Musée des Antiquités** in Rouen has archaeological and medieval collections, a natural home for the piece.
+  - **Rouen Cathedral** has a tomb of Rollo. A great location in its own right, maybe for what the museum piece leads to next.
+- **(suggestion)** Use a real museum but make the director and the piece fictional, or invent the museum outright. Breaking into a real museum is fine in fiction, but a made-up director avoids pinning a villainous role on a real person's job.
+
+### Act 6: Onward through Europe, following the Vikings
 
 - Off to somewhere in Europe where the Vikings travelled.
 - The Trappist breweries may be linked. Snoop around old monasteries. A brotherhood/Templar/Da Vinci Code style historical mystery.

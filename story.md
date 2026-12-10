@@ -122,7 +122,9 @@ Suggestions to build on these:
   - **(suggestion)** Give one or two tourists their own twist so they aren't only a joke: one who's useful for a puzzle (a costume, a cabin key, a distraction), or one who knows more than they let on.
 - All the conversation about the pendant with the Norwegian professor happens on board.
 - The professor sees something of Rollo in him.
-- He sells the rare bottle from his luggage to the professor, who loves fine wine.
+- He sells the rare bottle from his luggage to the professor, who loves fine wine, and gets paid in US dollars.
+- **Inventory: a bunch of US dollars.** Kept for a future puzzle.
+  - Puzzle ideas (suggestions): nobody in France will take them, so he has to find a way to exchange them; someone later on wants dollars specifically and will help in return; or they buy back something from one of the American tourists.
 - The professor tells him about something in Rouen that's linked to the pendant: not a person but a place, a museum with a piece linked to the pendant somehow.
 - Stowaway puzzle ideas (suggestions): find a Viking costume to blend in with the theme cruise, get a cabin or a place to sleep, avoid the crew.
 - **(suggestion)** The eavesdropper may be aboard too, keeping the tension up until Rouen.
@@ -131,7 +133,8 @@ Suggestions to build on these:
 **The Norwegian professor**
 - A stinky, drunk loudmouth who makes enemies everywhere, in the spirit of Jackson Lamb from the *Slow Horses* TV series.
 - On unpaid leave from the university because of his behaviour. He works on the Viking cruise purely for the money, and hates every minute of it.
-- **(suggestion)** He's broke, yet he still can't resist the rare bottle. He scrapes together the money for it anyway, or trades his help for it.
+- He's broke, so he hustles the tourists for money. They pay in US dollars, because they don't know European countries don't use them (this really happens, I know from experience).
+- He pays for the rare bottle with that wad of dollars.
 - Keep it a nod, not a copy **(suggestion)**: give him his own name, look and backstory, so he's clearly our own character.
 
 ### Act 5: Rouen

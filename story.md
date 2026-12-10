@@ -35,7 +35,8 @@ A Viking pendant found in the Sipoonkorpi swamp. It has some power or meaning th
 - **Its purpose: a key.** It fits into a keyhole in an orb of some kind.
 - **(suggestion) The orb is Christian.** A royal orb with a cross on top (a *globus cruciger*), the symbol of a Christian ruler. A pagan Thor's hammer as the key to a Christian orb would stand for the peace between Rollo's Vikings and the Franks: Rollo was baptised when he received Normandy in 911. It fits the idea of the pendant as one half of a pair.
 - **(suggestion) The eyes.** The face's two round eyes could matter too: line them up with something, or let light through them in the Cité Immersive Viking projection.
-- **Still open:** where is the orb, and what does it do or open when the hammer is turned in it? The piece hidden in Rouen could be the orb itself, or a clue to where it is.
+- **The orb is the piece the professor hid in the Cité Immersive Viking.** They steal it during the break-in.
+- **Still open:** where do they take it to use the key, and what does it open or reveal?
 
 ## Inventory items to remember
 
@@ -176,6 +177,9 @@ Suggestions to build on these:
 
 **The night break-in**
 - A classic adventure set piece: three unlikely burglars in a dark immersive show, with projections and sound effects going off around them.
+- They steal the orb, the piece the professor hid there.
+- They take it somewhere to use the pendant as its key. Where is still open.
+- The eavesdropper attacks again.
 
 **Other places in Rouen (suggestion)**
 - **Rouen Cathedral** has a tomb of Rollo. A great location in its own right, maybe for what the hidden piece leads to next.

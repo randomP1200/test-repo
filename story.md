@@ -26,6 +26,8 @@ The story starts in Malmi, moves around Helsinki and the surrounding areas, then
   - **(suggestion)** Rules for the gag: he's never seen standing up or walking, he says one word at most, and he's somehow always there first.
   - **(suggestion)** The reveal at the gold deal: squatting outside Malmintori, he was the gangster's lookout all along.
   - **(suggestion)** More cameos: in the crowd at Friday's gig, or on the deck of the Stockholm ferry. Abroad, one unexplained appearance, squatting on the cobbles outside Rouen Cathedral or on the steps of the Hagia Sophia. Saved for the very end: the one time he stands up.
+- **The beanie guy.** One of the three guys outside Malmintori. Skinny as a skeleton and very pale, almost grey: you can count his ribs. Shirtless and barefoot in the rain (he sold his shoes), in a black flame-pattern beanie, early-2000s sport sunglasses and sweatpants. Jittery, can't keep still, keeps checking over his shoulder. Friendly, quick, and a shoplifter by trade. He does the shop run in the courier's ankle chain.
+- **The roadie.** The greasy-haired guy in the green bomber jacket, the second of the three. A roadie for an old local metal band until they split up, out of work ever since. **(suggestion)** The band: Kiskopora ("rail drill", a nod to Malmi's railway; name not decided, and our own invention, not a real band). Long greasy hair, scuff marks on his face, a scar on his forehead, MOTÖRHEAD and NUCLEAR ASSAULT patches on the bomber's chest, ripped jeans and boots. Already well drunk, and running out of juice. He causes the scene in the liquor store.
 - **The barkeep at Harry's.** No name. Looks like a young, slightly chubby Eddy Merckx: dark combed-back hair with sideburns, and a bowling shirt.
 - **The mysterious figure.** Eavesdrops on the main character and the professor at Harry's Bar. Probably linked to the murder.
 - **The secret society.** A brotherhood in the spirit of the Templars or The Da Vinci Code, linked to old monasteries. Our own invention, not a real group.
@@ -72,7 +74,7 @@ Puzzle ideas for getting the bus fare (suggestions):
   - How it plays: after hearing about the ankle, the order and the insurance, the main character offers to do the delivery. The courier thinks it over, then agrees to split the pay fifty-fifty and hands over his phone (logged into the Mol7 app), his bag and the keys to his e-bike, which stands outside Malmin Nova. The main character unlocks it and rides it across Ala-Malmintori and round the corner to Makalu; the ride plays by itself.
   - Makalu's door starts the run, once the bike is there (four deliveries on foot in the rain is out of the question): the order is picked up there. The deliveries play out on the phone, in the Mol7 app, since the delivery addresses don't have rooms: four orders from Makalu (Pihlajamäki, Tapanila, Ala-Malmi, Pukinmäki), 15 € in all, no tips. Then the app asks for a selfie to check that the account holder is the one doing the deliveries. The face doesn't match, and the account is paused.
   - Then the game cuts straight back to the passage: the bike is locked up outside Nova again, he hands back the phone, the bag and the keys, and they split the 15 €: 7,50 € each. That's enough for the bus to Kallio and back, and the friend he meets there buys the beer. The courier is left with a paused account and a call to Partner Support, on a busted ankle.
-  - The courier still can't walk home on the ankle. The main character finds a shopping trolley, loads him into it and sets off to wheel him home, but the trolley breaks down right outside Malmintori's entrance, by the three guys, and the courier is stuck there. That starts the next puzzle chain: **helping the courier home (the shop run)**, below.
+  - The courier still can't walk home on the ankle. The main character finds a shopping trolley, loads him into it and sets off to wheel him home, but the trolley breaks down in the area between the two tubes, by the three guys outside Malmintori's entrance, and the courier is stuck there. That starts the next puzzle chain: **helping the courier home (the shop run)**, below.
 - Two or three of these, solvable in any order, make a good first puzzle.
 - **His bike:** the rain gives it a flat tyre, another reason he takes the bus. Fixing it can be a small side task, so it's ready for Thursday's ride.
 
@@ -84,13 +86,13 @@ Malmi station as built so far in the test game, and what's planned:
 - **Ravintola Makalu** on Pekanraitti, by Malmitalo: a decent, cared-for little Nepalese place (warm light, white tablecloths, prayer flags) on the ground floor of a grimy block of flats, next to an empty shop. The courier's pickup.
 - **The passage towards Malmintori**, at the tube's near end: the Mol7 courier, rocking back and forth holding his ankle. A jab at the authorities in the knitted things left on the windowsills: the old ladies who sold socks and mittens there were kicked out for not having a permit.
 - **Malmintori's front entrance**, at the end of the passage. Three guys hang around the doors in the rain, smoking and drinking beer: a gopnik in a full three-stripe tracksuit and white sneakers with a buzz cut, in a slav squat; a guy with long greasy hair, a green bomber jacket, ripped jeans and boots; and a skinny guy with no shirt, a black flame-pattern beanie, early-2000s sport sunglasses and sweatpants, barefoot because he sold his shoes. The gopnik smokes, the bomber-jacket guy sips from a can, and the shirtless one can't keep still and keeps checking over his shoulder like someone's after him. Talking to them unlocks only after the Makalu deliveries. In the courier's ankle chain below, the shirtless guy does the shop run and the bomber-jacket guy causes the scene in the liquor store. The gopnik doesn't help with the puzzles: he's the game's recurring statue character (see Characters).
-- **Planned:** the area between the two tubes, with a kiosk, a pub and a fruit and veg stand; and the inside of Malmintori.
+- **Planned:** the area between the two tubes, with a kiosk, a pub and a fruit and veg stand. The broken trolley with the courier in it stays parked here for the whole shop run. Not findable online; the user is taking a photo. Also planned: the inside of Malmintori.
 - **Planned: inside Malmin Nova.** One spot where the liquor store, the public restrooms and the stairwell up to the roof are all close together, as they really are. Photo coming. A mall security guard keeps an eye on the stairwell door.
 - **Planned: Malmin Nova's roof.** Not a public space and nobody has seen it, so it doesn't need to match reality. Wet roofing, vents and a big exhaust fan blowing warm air out of the building. A maintenance tool box with cable ties and pliers.
 
 ### Act 1, Wednesday: helping the courier home (the shop run)
 
-After the Makalu deliveries and the 7,50 € split, the courier still can't walk. The main character gets a shopping trolley, puts him in it and starts wheeling him home, but outside Malmintori's entrance a wheel comes off and the trolley breaks down, right by the three guys. The courier is stuck in it, the ankle swelling. The main character has his bus fare, but he won't leave him there. **(suggestion)** He feels responsible: it was his face that got the account paused.
+After the Makalu deliveries and the 7,50 € split, the courier still can't walk. The main character gets a shopping trolley, puts him in it and starts wheeling him home, but in the area between the two tubes a wheel comes off and the trolley breaks down, right by the three guys outside Malmintori's entrance. The courier is stuck in it, the ankle swelling. The main character has his bus fare, but he won't leave him there. **(suggestion)** He feels responsible: it was his face that got the account paused.
 
 How it plays:
 
@@ -99,8 +101,13 @@ How it plays:
 3. **The cardigan.** The clothes on the hooks in the passage (the lost-and-found nobody runs) have a cardigan that fits him. He won't take it: it's dirty and smells of the station.
 4. **Washing it.** In the public restroom inside Malmin Nova: hand soap from the dispenser, and the sink. Now it's clean but soaking wet, and he won't take it wet either. The hand dryer is broken.
 5. **The roof.** There's a big warm-air exhaust fan on Malmin Nova's roof, and a stairwell up to it right by the restrooms. The first time the player tries the stairwell door, a mall security guard stops him.
-6. **The distraction.** Being stopped by the guard unlocks the conversation with the greasy-haired guy in the bomber jacket. He goes into the liquor store and causes a scene, the guard runs over, and the stairwell is free.
-   - **(suggestion)** How to set him off: the main character knows from work exactly what gets a drunk going at the counter. He tells him the liquor store is running a free tasting. The guy storms in demanding his free sample.
+6. **The distraction.** The roadie is running out of juice and wants something stronger, but 7,50 € is bus fare, and wouldn't buy him much anyway. The main character knows from work that no shop may sell alcohol to a visibly drunk customer (it's the law in Finland, and the shop is fined if it does), so if the roadie goes in, he'll be refused, and he won't take it quietly. The guard runs over, and the stairwell is free.
+   - **(suggestion)** The trigger takes two things, not just timing. Being stopped by the guard gives the main character the reason, and the roadie needs a reason of his own to go in without money:
+     - Talking to the roadie, he goes on about his twelve years humping amps for Kiskopora.
+     - In the liquor store's window in Malmin Nova there's a poster: *Kiskopora 30 years: reunion lager.* Looking at it after hearing about the band: "Kiskopora. That's the bomber guy's band."
+     - Tell the roadie, and he finds out his old band has reformed without him and has its own beer. He decides he's owed a crate ("royalties") and storms in to collect.
+     - Both clues work in either order; the new dialogue choice shows only once the guard has stopped the main character and he has seen the poster.
+   - **(simpler alternative)** If the poster is too much: the main character tells him the liquor store is running a free tasting. Timing alone then gates it.
 7. **Drying.** On the roof, a maintenance tool box has cable ties and pliers. Cable-tie the cardigan to the fan's grille, and five minutes of warm air dries it. Cut it loose with the pliers.
 8. **The shop run.** He puts on the warm, dry cardigan and goes in. A "5 minutes later" card. He comes back with a whole beef tenderloin, and a sirloin for himself as his fee.
 9. **The ankle.** The tenderloin goes round the courier's ankle and the cold takes the swelling down enough for him to hobble home from Malmintori. The bike stays outside Nova until tomorrow, if it's still there. The main character heads for the bus stop.
@@ -170,6 +177,57 @@ Back at the broken trolley, with the courier:
 > **Courier:** *(climbs out of the trolley, tests the ankle)* Better. I can make it home from here. Slowly.  
 > **Courier:** The bike can wait till tomorrow. If it's still there.  
 > **Courier:** Thanks. Really. And tomorrow I eat the tenderloin. Best dinner I'll have had all month.
+
+#### Draft dialogue: the roadie
+
+Looking at him:
+
+> **Hero:** Visibly drunk. No shop in Finland can sell to him; it's the law. I'd refuse him myself.
+
+Talking to him, any time after the deliveries:
+
+> **Hero:** How's it going?  
+> **Roadie:** *(shakes the can, listens to it)* Running out of juice. That's how it's going.  
+> **Roadie:** This stuff's water anyway. I need something with a bit of a kick. You buying?  
+> **Hero:** Seven fifty, and it's my bus fare.  
+> **Roadie:** Bus fare. *(laughs, coughs)* Twelve years on the road with Kiskopora, and I never once paid for a bus.  
+> **Hero:** Kiskopora?  
+> **Roadie:** Best band Malmi ever had. I humped their amps from ninety-one till they split. Every gig.
+
+> **Hero:** What happened to your forehead?  
+> **Roadie:** Kuopio, ninety-four. Monitor wedge. The wedge won.  
+> **Hero:** And your face?  
+> **Roadie:** That's from Tuesday. Shorter story.
+
+> **Hero:** Nice patches.  
+> **Roadie:** *(taps the Motörhead one)* Lemmy shook my hand once. Helsinki. I didn't wash it for a week. *(taps the other)* These ones I just like.
+
+The poster in the liquor store's window, after hearing about the band:
+
+> **Hero:** "Kiskopora 30 years: reunion lager." That's the bomber guy's band.
+
+Telling him, once the guard has stopped the main character:
+
+> **Hero:** Your old band's got its own beer now. There's a poster in the liquor store in Nova.  
+> **Roadie:** *(lowers the can)* They what?  
+> **Hero:** Thirty years. A reunion. Their faces on the can.  
+> **Roadie:** Reunion. Nobody called me. So who's humping their amps?  
+> **Roadie:** Twelve years I carried that band. Every one of those cans has got my back in it. I'm owed a crate. Royalties.  
+> **Hero:** You should tell them that.  
+> **Roadie:** *(crushes the can, drops it)* I will.
+
+Inside Malmin Nova, heard from by the restrooms:
+
+> **Roadie:** *(off)* I want my crate! I was in the band!  
+> **Cashier:** *(off)* Sir, I can't serve you. You've had enough.  
+> **Roadie:** *(off)* I've had enough? I'll tell you who's had enough!  
+> **Guard:** *(leaves the stairwell door, sighs)* Not again.
+
+**(suggestion)** Back outside Malmintori afterwards:
+
+> **Roadie:** They said I've had enough. In a liquor store. What's a liquor store for?  
+> **Hero:** It's the law. You can't sell to someone who's had too much.  
+> **Roadie:** Then where am I supposed to get more?
 
 ### Act 1, Wednesday evening: beers on Vaasankatu
 
@@ -360,6 +418,8 @@ So the monks link the wine regions, the Templars and the Trappist breweries. I l
   - `malmintori-front.jpg`: the Malmintori shopping centre's front entrance on a rainy evening. The three guys by the doors were added to the game as separate pictures.
   - `ala-malmintori.jpg`: Ala-Malmintori from the corner of Makalu's building on a rainy evening, with Malmin Nova at the far end, the hooded ghost on a granite bench, and CIN-CIN's terrace.
   - `makalu.jpg`: Ravintola Makalu's front on Pekanraitti.
+  - `malmintori-beanie-guy.jpg`: sketch of the beanie guy outside Malmintori in the rain: skeleton-thin, pale, shirtless, flame beanie and sport sunglasses.
+  - `malmintori-roadie.jpg`: sketch of the roadie: greasy hair, scuffed face, scar on the forehead, green bomber with the Motörhead and Nuclear Assault patches, a can in his hand.
 
 ## Design notes
 

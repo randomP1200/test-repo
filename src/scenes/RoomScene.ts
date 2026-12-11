@@ -44,6 +44,8 @@ interface SceneData {
   spawn?: Point;
   message?: string;
   fresh?: boolean;
+  /** Arrived by a triple tap: fade in quickly too. */
+  quick?: boolean;
 }
 
 export class RoomScene extends Phaser.Scene {
@@ -64,7 +66,8 @@ export class RoomScene extends Phaser.Scene {
   private leaving = false;
 
   private hovered: Hotspot | null = null;
-  private lastTap: { hotspot: Hotspot; at: number } | null = null;
+  /** The last tapped hotspot, and how many quick taps in a row it has had. */
+  private lastTap: { hotspot: Hotspot; at: number; count: number } | null = null;
   private dragItem: string | null = null;
   private ghost: Phaser.GameObjects.Text | null = null;
   private hintUntil = 0;
@@ -172,7 +175,7 @@ export class RoomScene extends Phaser.Scene {
       this.updateSentence();
     });
 
-    cam.fadeIn(250, 0, 0, 0);
+    cam.fadeIn(this.initData.quick ? 120 : 250, 0, 0, 0);
 
     if (this.initData.message) this.say(this.initData.message);
     else if (this.room.intro && (this.initData.fresh || (!hadSave && !this.initData.spawn))) {
@@ -193,16 +196,25 @@ export class RoomScene extends Phaser.Scene {
       this.pending = null;
       this.lastTap = null;
       this.walkTo(p.worldX, p.worldY);
-    } else if (h.exit) {
-      // Exits work on a single tap: it's just walking somewhere.
-      this.pending = { hotspot: h, action: 'use', readyAt: 0 };
-      this.walkTo(h.stand[0], h.stand[1]);
     } else {
-      const double = this.lastTap?.hotspot === h && now - this.lastTap.at < DOUBLE_TAP_MS;
-      this.pending = double
-        ? { hotspot: h, action: 'use', readyAt: 0 }
-        : { hotspot: h, action: 'look', readyAt: now + DOUBLE_TAP_MS };
-      this.lastTap = double ? null : { hotspot: h, at: now };
+      const quick = this.lastTap?.hotspot === h && now - this.lastTap.at < DOUBLE_TAP_MS;
+      const count = quick ? this.lastTap!.count + 1 : 1;
+      this.lastTap = { hotspot: h, at: now, count };
+      if (h.exit && count >= 3) {
+        // Triple tap on a way out: skip the walk and cut straight to the next room.
+        this.pending = null;
+        this.goToRoom(h.exit.to, h.exit.at, true);
+        return;
+      }
+      if (h.exit) {
+        // A single tap on a way out walks there and leaves: it's just walking somewhere.
+        this.pending = { hotspot: h, action: 'use', readyAt: 0 };
+      } else {
+        this.pending =
+          count >= 2
+            ? { hotspot: h, action: 'use', readyAt: 0 }
+            : { hotspot: h, action: 'look', readyAt: now + DOUBLE_TAP_MS };
+      }
       this.walkTo(h.stand[0], h.stand[1]);
     }
     this.updateSentence();
@@ -289,14 +301,14 @@ export class RoomScene extends Phaser.Scene {
     this.say(line);
   }
 
-  private goToRoom(to: string, at: Point): void {
+  private goToRoom(to: string, at: Point, quick = false): void {
     this.leaving = true;
     const cam = this.cameras.main;
-    cam.fadeOut(250, 0, 0, 0);
+    cam.fadeOut(quick ? 100 : 250, 0, 0, 0);
     cam.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       state.room = to;
       save();
-      this.scene.restart({ spawn: at } satisfies SceneData);
+      this.scene.restart({ spawn: at, quick } satisfies SceneData);
     });
   }
 

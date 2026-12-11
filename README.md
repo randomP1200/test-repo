@@ -7,7 +7,7 @@ Works with mouse and touch. Best played in landscape on phones.
 
 ## How to play
 
-- **Tap** the floor to walk. Tap something to walk over and look at it. Tap a way out to leave.
+- **Tap** the floor to walk. Tap something to walk over and look at it. Tap a way out to leave. **Triple-tap** a way out to skip the walk and go straight through.
 - **Double-tap** something to use it: pick it up, open it, talk to it, whatever makes sense.
 - The inventory is hidden behind the **Inventory** tab at the bottom centre (or the I key). Tap it to slide the inventory up.
 - **Drag** an item from the inventory onto something in the room to use it there; the inventory slides away as you drag. Tap an item to look at it.

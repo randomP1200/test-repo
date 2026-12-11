@@ -51,9 +51,9 @@ const tube: Room = {
       use: "It's well out of reach. And fixing lights isn't in my job description.",
     },
     {
-      id: 'farEnd', name: 'stairs to Malmin Nova', area: [308, 104, 42, 24], stand: [318, 171],
-      exit: { to: 'square', at: [216, 164] },
-      look: 'The other end of the tube. Stairs down to Ala-Malmintori and Malmin Nova.',
+      id: 'farEnd', name: 'towards Malmin Nova', area: [308, 104, 42, 24], stand: [318, 171],
+      exit: { to: 'square', at: [258, 164] },
+      look: 'The other end of the tube: down the stairs and out through Malmin Nova.',
     },
     {
       id: 'rightWindows', name: 'windows', area: [428, 36, 212, 97], stand: [405, 205],
@@ -72,7 +72,7 @@ const tube: Room = {
     },
     {
       // Behind the camera: the near end of the tube turns into the passage to Malmintori.
-      id: 'toPassage', name: 'Malmintori passage', area: [0, 228, 46, 42], stand: [58, 230],
+      id: 'toPassage', name: 'towards Malmintori', area: [0, 228, 46, 42], stand: [58, 230],
       exit: { to: 'passage', at: [40, 256] },
       look: 'Back that way: the passage to Malmintori.',
     },
@@ -155,7 +155,8 @@ const stairs: Room = {
 };
 
 // The passage at the near end of the tube, towards Malmintori, painted from a photo.
-// The courier and his bag are separate pictures so a puzzle can change them.
+// The courier and his bag are separate pictures so a puzzle can change them. The courier
+// rocks back and forth holding his ankle; his shadow is its own picture and keeps still.
 const passage: Room = {
   id: 'passage',
   name: 'Malmintori passage',
@@ -169,7 +170,14 @@ const passage: Room = {
   props: [
     // The bag goes with the player while they do his deliveries.
     { key: 'passage-bag', x: 68.5, y: 159, baseline: 226, visible: bagHere },
-    { key: 'passage-courier', x: 127.5, y: 144, baseline: 211 },
+    { key: 'passage-courier-shadow', x: 127.5, y: 144.1 },
+    {
+      key: 'passage-courier', x: 127.5, y: 144.1, baseline: 211,
+      life: {
+        kind: 'rock',
+        lean: ['passage-courier-pain-b1', 'passage-courier-pain', 'passage-courier-pain-f1', 'passage-courier-pain-f2', 'passage-courier-pain-f3'],
+      },
+    },
   ],
 
   hotspots: [
@@ -205,7 +213,7 @@ const passage: Room = {
     },
     {
       id: 'farEnd', name: 'Malmintori', area: [336, 92, 62, 30], stand: [370, 152],
-      exit: { to: 'malmintori', at: [24, 240] },
+      exit: { to: 'malmintori', at: [370, 210] },
       look: 'Down there: Malmintori. Shops, buses, and the kebab place.',
     },
     {
@@ -216,7 +224,7 @@ const passage: Room = {
     },
     {
       id: 'courier', name: 'courier', area: [138, 150, 98, 70], stand: [252, 226],
-      look: 'A Mol7 courier, sitting on the wet floor like the floor owes him money.',
+      look: 'A Mol7 courier on the wet floor, holding his ankle and rocking. Whatever he did to it, it hurts.',
       talk: 'courier',
       useItem: {
         phone: () =>
@@ -234,15 +242,16 @@ const passage: Room = {
   ],
 };
 
-// The front of the Malmintori shopping centre, at the end of the passage, painted from a photo.
-// The three guys by the doors are separate pictures, shrunk to match the doors.
+// The front of the Malmintori shopping centre, painted from a photo. The way back to the
+// station is through the entrance. The three guys by the doors are separate pictures, shrunk
+// to match the doors: one smokes, one drinks, one can't keep still.
 const malmintori: Room = {
   id: 'malmintori',
   name: 'Malmintori',
   background: 'malmintori',
   walk: { left: 8, right: 632, top: 206, bottom: 262 },
   perspective: { horizon: 175, scale: 1.2 },
-  spawn: [24, 240],
+  spawn: [370, 210],
   obstacles: [
     [28, 206, 30, 16], // the free-standing pillar on the left
     [172, 206, 26, 6], // the entrance's white columns
@@ -250,10 +259,17 @@ const malmintori: Room = {
     [222, 214, 96, 15], // the three guys
   ],
   props: [
-    { key: 'tori-gopnik', x: 223.5, y: 184.5, baseline: 227 },
-    { key: 'tori-bomber', x: 260.5, y: 163, baseline: 227 },
-    { key: 'tori-flames', x: 292, y: 162.5, baseline: 227 },
+    {
+      key: 'tori-gopnik', x: 224.1, y: 185.7, baseline: 230.5,
+      life: { kind: 'smoke', drag: 'tori-gopnik-smoke', tip: [241.9, 214.5], mouth: [242.6, 196.6] },
+    },
+    { key: 'tori-bomber', x: 259.4, y: 164.9, baseline: 230.5, life: { kind: 'sip', sip: 'tori-bomber-sip' } },
+    {
+      key: 'tori-flames', x: 292.7, y: 165.4, baseline: 230.5,
+      life: { kind: 'fidget', glances: ['tori-flames-l', 'tori-flames-r'] },
+    },
   ],
+  rain: { ground: [[0, 205, 640, 65]] },
 
   hotspots: [
     {
@@ -262,9 +278,10 @@ const malmintori: Room = {
       use: "The letters are bigger than me. And they're bolted on. I checked once. Don't ask.",
     },
     {
-      id: 'doors', name: 'entrance', area: [196, 140, 244, 64], stand: [370, 210],
-      look: 'Warm, dry, and full of things I can\'t afford.',
-      use: 'Not tonight. Nothing in there for a guy with zero euros.',
+      // Through the shopping centre and up the passage: the way back to the station.
+      id: 'doors', name: 'Malmintori entrance', area: [196, 140, 244, 64], stand: [370, 210],
+      exit: { to: 'passage', at: [370, 156] },
+      look: 'Through Malmintori and up the passage to the station.',
     },
     {
       id: 'shopList', name: 'shop sign', area: [530, 0, 44, 110], stand: [520, 230],
@@ -278,32 +295,28 @@ const malmintori: Room = {
     },
     {
       id: 'gopnik', name: 'guy in a tracksuit', area: [224, 188, 34, 40], stand: [208, 232],
-      look: "Full tracksuit, white sneakers, buzz cut, and a perfect squat. He's been in that squat since 2004.",
+      look: "Full tracksuit, white sneakers, buzz cut, a cigarette cupped against the rain, and a perfect squat. He's been in that squat since 2004.",
       use: '"Evening." He looks at me like I\'m the problem with this country.',
     },
     {
       id: 'bomber', name: 'guy in a bomber jacket', area: [262, 164, 26, 64], stand: [258, 248],
-      look: 'Long greasy hair, green bomber jacket, ripped jeans. Smells like a Tuesday that never ended.',
+      look: 'Long greasy hair, green bomber jacket, ripped jeans, and a can of the cheapest stuff there is. Smells like a Tuesday that never ended.',
       use: '"Alright?" He nods once. That\'s all I\'m getting.',
     },
     {
       id: 'flames', name: 'shirtless guy', area: [293, 162, 26, 66], stand: [334, 232],
-      look: 'No shirt, no shoes, flaming beanie and sport sunglasses. In this rain.',
+      look: "No shirt, no shoes, flaming beanie and sport sunglasses. In this rain. And he keeps checking over his shoulder, like someone's after him.",
       use: '"Where are your shoes?" "Sold \'em." He says it like it was a great deal.',
-    },
-    {
-      id: 'toPassage', name: 'station', area: [0, 120, 64, 100], stand: [12, 232],
-      exit: { to: 'passage', at: [370, 156] },
-      look: 'Back through the arcade to the station.',
     },
   ],
 };
 
 // Ala-Malmintori, looking from the corner of Makalu's building towards Malmin Nova.
-// Painted from a photo (concept-art/ala-malmintori.jpg). One of the square's ghosts, a
-// hooded junkie, sits on a granite bench, and CIN-CIN, a dive bar, has its regulars out
-// on the terrace: scenery with a line each, not people to talk to. The hooded guy is
-// his own layer, so the player can pass behind him.
+// Painted from a photo (concept-art/ala-malmintori.jpg). The way back to the station is
+// through Malmin Nova. One of the square's ghosts, a hooded junkie, sits on a granite bench
+// and follows the player with his eyes, and CIN-CIN, a dive bar, has its regulars out on the
+// terrace: scenery with a line each, not people to talk to. The hooded guy is his own
+// layer, so the player can pass behind him.
 const square: Room = {
   id: 'square',
   name: 'Ala-Malmintori',
@@ -312,7 +325,7 @@ const square: Room = {
   // Keep out of the arcade behind its pillars, and of the big planter in the left corner.
   bounds: (y) => [y < 190 ? 105 + (190 - y) * 2.6 : y > 232 ? 176 : 4, 540],
   perspective: { horizon: 134, scale: 1.125 },
-  spawn: [216, 164],
+  spawn: [258, 164],
   obstacles: [
     [316, 178, 229, 58], // the granite benches, and the hooded guy on one
     [160, 215, 67, 36], // the smaller planter (round, so its front reaches lower)
@@ -322,12 +335,23 @@ const square: Room = {
     { key: 'square-pillar1', x: 54.5, y: 88, baseline: 190 },
     { key: 'square-pillar2', x: 143, y: 110.5, baseline: 166 },
     { key: 'square-pillar3', x: 173.5, y: 118.5, baseline: 157 },
-    { key: 'square-hood', x: 426, y: 158, baseline: 218 },
+    {
+      key: 'square-hood', x: 425.5, y: 158, baseline: 236.5, // sits on the long bench, in front of it
+      life: {
+        kind: 'watch',
+        turn: ['square-hood-l', 'square-hood', 'square-hood-c', 'square-hood-r', 'square-hood-rr'],
+        // The player can't get round behind him, so the head turns hard right sooner.
+        angles: [-80, -40, 0, 30, 60],
+        at: [442, 222],
+      },
+    },
     { key: 'square-longbench', x: 408.5, y: 183.5, baseline: 236 },
     { key: 'square-planter2', x: 158, y: 198, baseline: 245 },
     { key: 'square-planter1', x: 88.5, y: 219.5, baseline: 275 },
     { key: 'square-right', x: 540, y: 0, baseline: 275 },
   ],
+  // Not under the arcade on the left: that's dry.
+  rain: { ground: [[205, 150, 335, 30], [100, 180, 540, 90], [0, 190, 100, 80]] },
 
   hotspots: [
     {
@@ -336,12 +360,10 @@ const square: Room = {
       use: "I could go and stand inside where it's dry. Then the guard would come and stand next to me.",
     },
     {
+      // Through Malmin Nova and up the stairs: the way back to the station.
       id: 'novaDoors', name: 'Malmin Nova entrance', area: [234, 122, 49, 24], stand: [258, 164],
-      look: 'Glass doors, warm light, the smell of a bakery that closed an hour ago.',
-      use: () =>
-        flag('paid')
-          ? "Seven fifty and a beer waiting in Kallio. I'm not spending it in there."
-          : 'Not tonight. Nothing in there for a guy with zero euros.',
+      exit: { to: 'tube', at: [318, 171] },
+      look: 'Through Malmin Nova and up the stairs to the station.',
     },
     {
       id: 'supermarket', name: 'supermarket', area: [315, 82, 75, 42], stand: [300, 168],
@@ -389,7 +411,7 @@ const square: Room = {
     // The square's ghost. Not someone to talk to: a line or two.
     {
       id: 'hood', name: 'hooded guy', area: [426, 158, 30, 60], stand: [398, 244],
-      look: 'Thin as a rake, hood up, staring at nothing. One of the ghosts of this square: always here, never quite here.',
+      look: "Thin as a rake, hood up. Nothing on him moves but his eyes, and they follow me wherever I go. One of the ghosts of this square: always here, never quite here.",
       use: "I'll leave him be. Whatever he's on, it's taking him somewhere warmer than this.",
     },
     {
@@ -406,11 +428,6 @@ const square: Room = {
       id: 'bin', name: 'rubbish bin', area: [543, 189, 43, 65], stand: [530, 250],
       look: 'A bin with forty years of stickers on it. Overflowing, like everything else here.',
       use: 'Nothing in there I want. Nothing in there anyone wants.',
-    },
-    {
-      id: 'toStation', name: 'way to the station', area: [204, 128, 26, 34], stand: [216, 164],
-      exit: { to: 'tube', at: [318, 171] },
-      look: 'Past Malmin Nova, back up the stairs to the station.',
     },
     {
       id: 'toMakalu', name: 'Pekanraitti', area: [0, 190, 40, 80], stand: [14, 224],
@@ -435,6 +452,10 @@ const makalu: Room = {
   spawn: [600, 240],
   obstacles: [[16, 222, 18, 10]], // the sign pole
   props: [{ key: 'makalu-pole', x: 16.5, y: 58.5, baseline: 231 }],
+  rain: {
+    ground: [[0, 212, 640, 58]],
+    drips: [{ x1: 94, x2: 251, y: 145, floor: 220 }], // off the front of the awning
+  },
 
   hotspots: [
     {

@@ -63,7 +63,16 @@ export interface Room {
   obstacles?: Rect[];
   /** Said when the game starts in this room. */
   intro?: string;
+  /** Outdoors: animated rain over the room, and splashes on its wet ground. */
+  rain?: Rain;
   hotspots: Hotspot[];
+}
+
+export interface Rain {
+  /** Open, wet ground where raindrops and the player's steps splash. */
+  ground: Rect[];
+  /** Edges that drip, like an awning: drops fall from x1..x2 at height y down to the floor. */
+  drips?: { x1: number; x2: number; y: number; floor: number }[];
 }
 
 export interface Prop {
@@ -78,7 +87,30 @@ export interface Prop {
    */
   baseline?: number;
   visible?: () => boolean;
+  /** Brings the picture to life by switching between more pictures of the same size (src/scenes/life.ts). */
+  life?: Life;
 }
+
+/** Ways a prop moves. The other pictures are image files in public/assets/ like the prop's own. */
+export type Life =
+  /**
+   * Follows the player with his eyes, turning his head like an owl. `turn` lists the head
+   * pictures from looking left to looking right (the prop's own picture is one of them), and
+   * `angles` which way each one looks: 0 is straight at the camera, -90 and 90 hard left and
+   * right of the picture. `at` is where he is, on the floor.
+   */
+  | { kind: 'watch'; turn: string[]; angles: number[]; at: Point }
+  /** Smokes: now and then takes a drag (`drag`), then breathes out at `mouth`. `tip` is the cigarette's end in his hand. */
+  | { kind: 'smoke'; drag: string; tip: Point; mouth: Point }
+  /** Takes a sip (`sip`) now and then. */
+  | { kind: 'sip'; sip: string }
+  /** Can't keep still: bounces on his toes and keeps glancing over his shoulders. */
+  | { kind: 'fidget'; glances: [left: string, right: string] }
+  /**
+   * Rocks back and forth holding his ankle, with `lean` going from leaning back to leaning forward,
+   * and every now and then leans back on the wall (the prop's own picture) for a breather.
+   */
+  | { kind: 'rock'; lean: string[] };
 
 /**
  * A conversation. The other person's lines are shown under their portrait;

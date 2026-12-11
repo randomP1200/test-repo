@@ -1,7 +1,7 @@
 # Adventure test
 
 A small point-and-click adventure engine test: TypeScript + [Phaser 4](https://phaser.io), built with [Vite](https://vite.dev).
-Six places painted from photos of Malmi (the station walkway, the stairwell behind its staff door, the passage towards Malmintori, the front of the Malmintori shopping centre, Ala-Malmintori outside Malmin Nova, and Ravintola Makalu), an animated character, an umbrella to pick up, and a first quest: help the injured Mol7 courier in the passage by doing his deliveries, and split the pay.
+Six places painted from photos of Malmi (the station walkway, the stairwell behind its staff door, the passage towards Malmintori, the front of the Malmintori shopping centre, Ala-Malmintori outside Malmin Nova, and Ravintola Makalu), an animated character, rain that falls and splashes under your boots outdoors, people who move (a courier rocking with his hurt ankle, a smoker, a drinker, a twitchy guy who keeps looking over his shoulder, and a hooded ghost whose eyes follow you), an umbrella to pick up, and a first quest: help the injured Mol7 courier in the passage by doing his deliveries, and split the pay.
 
 Works with mouse and touch. Best played in landscape on phones.
 
@@ -38,7 +38,9 @@ Add `?debug` to the address to see the clickable areas (green), the walkable flo
 | `src/scenes/RoomScene.ts` | The engine: walking, taps and double-taps, drag-and-drop inventory, hints, speech, room changes. |
 | `src/scenes/DialogueScene.ts` | The conversation screen. |
 | `src/scenes/DeliveryScene.ts` | The delivery run on the courier's phone, in the Mol7 app. |
-| `public/assets/` | Painted backgrounds and the character's sprite sheet. |
+| `src/scenes/weather.ts` | Rain outdoors: falling streaks, ripples on the wet ground, drips off awnings, and splashes under the player's boots. |
+| `src/scenes/life.ts` | People who move: the courier rocking, the smoker, the drinker, the twitchy one, and the ghost's eyes. |
+| `public/assets/` | Painted backgrounds, props (with extra poses for the people who move) and the character's sprite sheet. |
 | `src/config.ts` | Screen size. The game is designed on a 640×270 stage (the shape of a phone held sideways), drawn at 2× for sharpness. |
 
 ## Next steps

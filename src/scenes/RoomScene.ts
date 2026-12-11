@@ -6,6 +6,8 @@ import { state, save, resetState, hadSave } from '../state';
 import type { Hotspot, Point, Prop, Reaction, Rect, Room } from '../types';
 import { COLORS, FONT } from '../ui';
 import { asset } from '../assets';
+import { Weather } from './weather';
+import { bringToLife, lifePictures, type Tick } from './life';
 
 const DEFAULT_LOOK = ['Nothing special about it.', "It's exactly what it looks like."];
 const DEFAULT_USE = ["I can't think of anything to do with that.", 'Nothing happens.', "I'd rather not."];
@@ -50,6 +52,9 @@ export class RoomScene extends Phaser.Scene {
   /** Waypoints still to walk after `target`, e.g. around a pillar. */
   private route: Point[] = [];
   private props: { prop: Prop; img: Phaser.GameObjects.Image }[] = [];
+  /** Props that move, run every frame. */
+  private lives: Tick[] = [];
+  private weather: Weather | null = null;
   private facing = 1;
   private moving = false;
   private pending: Pending | null = null;
@@ -99,7 +104,9 @@ export class RoomScene extends Phaser.Scene {
     this.load.spritesheet('hero', asset('hero.png'), { frameWidth: 146, frameHeight: 306 });
     for (const r of Object.values(ROOMS)) {
       if (r.background) this.load.image(`bg-${r.background}`, asset(`${r.background}.jpg`));
-      for (const p of r.props ?? []) this.load.image(`prop-${p.key}`, asset(`${p.key}.png`));
+      for (const p of r.props ?? []) {
+        for (const key of [p.key, ...lifePictures(p.life)]) this.load.image(`prop-${key}`, asset(`${key}.png`));
+      }
     }
   }
 
@@ -142,6 +149,18 @@ export class RoomScene extends Phaser.Scene {
     this.target = { x: sx, y: sy };
     this.route = [];
     this.facing = sx > STAGE_W / 2 ? -1 : 1;
+
+    this.lives = this.props.flatMap(({ prop, img }) => bringToLife(this, img, prop) ?? []);
+    this.weather = this.room.rain ? new Weather(this, this.room.rain, this.room.perspective) : null;
+    // Every other frame of the walk, a boot comes down: splash, out in the rain.
+    this.hero.on(
+      Phaser.Animations.Events.ANIMATION_UPDATE,
+      (_a: Phaser.Animations.Animation, frame: Phaser.Animations.AnimationFrame) => {
+        if (!this.weather || Number(frame.textureFrame) % 2 !== 0) return;
+        const h = this.heroHeight();
+        this.weather.step(this.pos.x + this.facing * h * 0.14, this.pos.y, h, this.facing, this.hero.depth);
+      },
+    );
 
     this.buildPanel();
     this.buildHelpButton();
@@ -580,7 +599,9 @@ export class RoomScene extends Phaser.Scene {
     if (this.dragItem) {
       s = `Use ${ITEMS[this.dragItem].name} on ${target ? target.name : '…'}`;
     } else if (target) {
-      s = target.exit ? `Go to ${target.name}` : target.name[0].toUpperCase() + target.name.slice(1);
+      // "Go to Malmintori", but "Go towards Malmin Nova".
+      const go = target.name.startsWith('towards ') ? 'Go' : 'Go to';
+      s = target.exit ? `${go} ${target.name}` : target.name[0].toUpperCase() + target.name.slice(1);
     } else if (!RoomScene.tappedOnce) {
       s = HINT;
     }
@@ -615,6 +636,7 @@ export class RoomScene extends Phaser.Scene {
     }
 
     for (const { prop, img } of this.props) img.setVisible(!prop.visible || prop.visible());
+    for (const tick of this.lives) tick(time, this.pos);
     this.bg.clear();
     this.room.draw?.(this.bg, time);
     this.drawPlayer();

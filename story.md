@@ -63,7 +63,7 @@ Puzzle ideas for getting the bus fare (suggestions):
 - **Ask Veijo for a small advance.** Veijo agrees only if he does something first: sort out a delivery, deal with a difficult customer, or recommend the right wine for someone's dinner. The wine recommendation would introduce his beer and wine knowledge, which matters later in the game.
 - **Borrow from a coworker or a neighbour**, who wants a favour in return.
 - **Return his own empties** at the store's bottle machine, which of course is jammed.
-- **The Mol7 courier (leaning, still stewing).** In the passage from Malmi station towards Malmintori, a food courier sits on the floor with a twisted ankle. He slipped on his way to pick up the day's last delivery from the main character's favourite Nepalese restaurant. The main character does the delivery for him and earns a few coins, enough for the bus ticket to Kallio.
+- **The Mol7 courier (leaning, still stewing).** In the passage from Malmi station towards Malmintori, a food courier sits on the floor with a twisted ankle. He's a young man from India; for realism, since most food couriers in Helsinki come from South Asia. He slipped on his way to pick up the day's last delivery from the main character's favourite Nepalese restaurant. The main character does the delivery for him and earns a few coins, enough for the bus ticket to Kallio.
   - The puzzle takes a stand on couriers' lousy pay and conditions. The courier has no work insurance because he "is not an employee", so he has to keep working on the busted ankle or lose his flat.
   - Later, the main character could put him in a shopping trolley and roll him back to his bike.
   - Probably one of the Malmi-side puzzles.

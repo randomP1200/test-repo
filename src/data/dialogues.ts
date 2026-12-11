@@ -83,7 +83,7 @@ const courier: Dialogue = {
     },
     insurance: {
       say: [
-        "Insurance? Mate. I'm not an employee.",
+        "Insurance? Ha. I'm not an employee.",
         "I'm a \"partner\". An independent entrepreneur. Says so in the app.",
         'Partners get no sick pay and no insurance. Partners get a rating.',
         "If I stop working, I can't pay the rent. If I can't pay the rent, I lose the flat.",

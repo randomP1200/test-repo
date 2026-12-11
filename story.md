@@ -163,7 +163,8 @@ Back at the broken trolley, with the courier:
 > **Courier:** I wasn't going to. *(the hero ties it round the ankle)* It's cold. That's actually... good.  
 > **Courier:** My mum used to put frozen peas on things like this.  
 > **Hero:** Don't ever say that to the guy outside.  
-> **Courier:** *(gets up, tests the ankle)* I can stand. I can get to the bike.  
+> **Courier:** *(tries to get up, sits back down)* Better. But I still can't walk. You'll have to help me home.  
+> **Courier:** The bike can wait till tomorrow. If it's still there.  
 > **Courier:** Thanks. Really. And tomorrow I eat the tenderloin. Best dinner I'll have had all month.
 
 ### Act 1, Wednesday evening: beers on Vaasankatu

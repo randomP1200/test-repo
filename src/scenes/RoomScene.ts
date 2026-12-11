@@ -49,6 +49,23 @@ interface SceneData {
   quick?: boolean;
   /** Arriving on the bike: ride in from `spawn` along `path`, then get off at `getOff`. */
   ride?: { path: Point[]; getOff: Point; arrived?: string };
+  /** Straight from the intro (IntroScene): down from the roof, and the phone buzzes. */
+  intro?: boolean;
+}
+
+/** Everything the rooms show. The intro queues it too, so it loads while the intro plays. */
+export function queueGameAssets(load: Phaser.Loader.LoaderPlugin): void {
+  load.spritesheet('hero', asset('hero.png'), { frameWidth: 146, frameHeight: 306 });
+  load.spritesheet('hero-ebike', asset('hero-ebike.png'), { frameWidth: BIKE_SIZE, frameHeight: BIKE_SIZE });
+  load.image('ebike', asset('ebike.png'));
+  // Looking at his phone: one picture at twice hero.png's resolution, for the close-up.
+  load.image('hero-phone', asset('hero-phone.png'));
+  for (const r of Object.values(ROOMS)) {
+    if (r.background) load.image(`bg-${r.background}`, asset(`${r.background}.jpg`));
+    for (const p of r.props ?? []) {
+      for (const key of [p.key, ...lifePictures(p.life)]) load.image(`prop-${key}`, asset(`${key}.png`));
+    }
+  }
 }
 
 /** On the bike, on the way somewhere. Nothing else can happen until it gets there. */
@@ -109,6 +126,10 @@ export class RoomScene extends Phaser.Scene {
   private tabLabel!: Phaser.GameObjects.Text;
   private invOpen = false;
   private static tappedOnce = false; // hide the controls hint after the first tap
+  private helpUi: Phaser.GameObjects.GameObject[] = [];
+  /** The hero with his phone out, in place of the usual picture (the intro). */
+  private phonePose: Phaser.GameObjects.Image | null = null;
+  private buzzing = false;
 
   private initData: SceneData = {};
 
@@ -133,18 +154,12 @@ export class RoomScene extends Phaser.Scene {
     this.riding = null;
     this.busy = false;
     this.nextSpray = 0;
+    this.phonePose = null;
+    this.buzzing = false;
   }
 
   preload(): void {
-    this.load.spritesheet('hero', asset('hero.png'), { frameWidth: 146, frameHeight: 306 });
-    this.load.spritesheet('hero-ebike', asset('hero-ebike.png'), { frameWidth: BIKE_SIZE, frameHeight: BIKE_SIZE });
-    this.load.image('ebike', asset('ebike.png'));
-    for (const r of Object.values(ROOMS)) {
-      if (r.background) this.load.image(`bg-${r.background}`, asset(`${r.background}.jpg`));
-      for (const p of r.props ?? []) {
-        for (const key of [p.key, ...lifePictures(p.life)]) this.load.image(`prop-${key}`, asset(`${key}.png`));
-      }
-    }
+    queueGameAssets(this.load); // skips whatever the intro already loaded
   }
 
   create(): void {
@@ -244,7 +259,7 @@ export class RoomScene extends Phaser.Scene {
       this.updateSentence();
     });
 
-    cam.fadeIn(this.initData.quick ? 120 : 250, 0, 0, 0);
+    cam.fadeIn(this.initData.intro ? 600 : this.initData.quick ? 120 : 250, 0, 0, 0);
 
     const ride = this.initData.ride;
     if (ride) {
@@ -254,7 +269,8 @@ export class RoomScene extends Phaser.Scene {
       this.riding = { path: [...ride.path], since: this.time.now, stop: true, done: () => this.getOff(ride.getOff, ride.arrived) };
     }
 
-    if (this.initData.message) this.say(this.initData.message);
+    if (this.initData.intro) this.playIntro();
+    else if (this.initData.message) this.say(this.initData.message);
     else if (this.room.intro && (this.initData.fresh || (!hadSave && !this.initData.spawn))) {
       this.say(this.room.intro);
     }
@@ -551,6 +567,85 @@ export class RoomScene extends Phaser.Scene {
     this.speechUntil = this.game.loop.time + 1800 + line.length * 55;
   }
 
+  // ---------------------------------------------------------------- the intro
+
+  /**
+   * In from the intro, through the roof: the camera comes down from under the ceiling, the
+   * phone buzzes, he takes it out, and the camera goes in on it: Jomppe's message (ChatScene).
+   * Then back out, and he says the room's intro line.
+   */
+  private playIntro(): void {
+    this.busy = true;
+    const ui = [this.panel, this.sentence, ...this.helpUi] as unknown as Phaser.GameObjects.Components.Alpha[];
+    ui.forEach((o) => o.setAlpha(0));
+    const cam = this.cameras.main;
+    const view = { zoom: RENDER_SCALE * 3, x: 205, y: 36 };
+    const apply = () => cam.setZoom(view.zoom).centerOn(view.x, view.y);
+    apply();
+    const s = this.heroHeight() / HERO_FIGURE_H;
+    // Where the phone is in hero-phone.png, in hero.png's units: (131.5, 82.5), feet at (73, 303).
+    const phone = { x: this.pos.x + (131.5 - 73) * s * this.facing, y: this.pos.y - (303 - 82.5) * s };
+
+    this.tweens.add({ targets: view, zoom: RENDER_SCALE, x: STAGE_W / 2, y: STAGE_H / 2, duration: 2600, ease: 'Sine.InOut', onUpdate: apply });
+    const bzz = this.text(this.pos.x + 12 * this.facing, this.pos.y - this.heroHeight() * 0.5, 'bzzz', 10, '#cfd6e6')
+      .setOrigin(0.5)
+      .setFontStyle('italic')
+      .setStroke('#000000', 3)
+      .setDepth(60)
+      .setAlpha(0);
+    const buzz = (at: number) =>
+      this.time.delayedCall(at, () => {
+        this.buzzing = true;
+        bzz.setAlpha(1);
+        this.time.delayedCall(450, () => {
+          this.buzzing = false;
+          bzz.setAlpha(0);
+        });
+      });
+    buzz(2900);
+    buzz(3700);
+    this.time.delayedCall(4500, () => {
+      bzz.destroy();
+      this.phonePose = this.add.image(0, 0, 'hero-phone').setOrigin(0.5, 1 - (HERO_FOOT_PAD * 2) / 612);
+      this.drawPlayer();
+    });
+    this.time.delayedCall(5000, () =>
+      this.tweens.add({
+        targets: view,
+        zoom: RENDER_SCALE * 3.2,
+        x: phone.x,
+        y: phone.y,
+        duration: 1100,
+        ease: 'Sine.InOut',
+        onUpdate: apply,
+        onComplete: () => {
+          this.openOverlay('chat', { chat: 'jomppe' });
+          this.scene.get('chat').events.once('overlay-closed', () => {
+            this.time.delayedCall(200, () => {
+              this.phonePose?.destroy();
+              this.phonePose = null;
+            });
+            this.tweens.add({
+              targets: view,
+              zoom: RENDER_SCALE,
+              x: STAGE_W / 2,
+              y: STAGE_H / 2,
+              duration: 900,
+              ease: 'Sine.InOut',
+              onUpdate: apply,
+              onComplete: () => {
+                this.busy = false;
+                this.tweens.add({ targets: ui, alpha: 1, duration: 400 });
+                if (this.room.intro) this.say(this.room.intro);
+                save();
+              },
+            });
+          });
+        },
+      }),
+    );
+  }
+
   // ---------------------------------------------------------------- panel
 
   private text(x: number, y: number, s: string, size: number, color: string): Phaser.GameObjects.Text {
@@ -586,9 +681,7 @@ export class RoomScene extends Phaser.Scene {
     this.restartLabel.on('pointerdown', () => {
       resetState();
       this.cameras.main.fadeOut(200, 0, 0, 0);
-      this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () =>
-        this.scene.restart({ fresh: true } satisfies SceneData),
-      );
+      this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.start('intro'));
     });
 
     this.panel.add([bg, edge, this.tab, this.tabLabel, this.restartLabel]);
@@ -707,7 +800,8 @@ export class RoomScene extends Phaser.Scene {
       .setStrokeStyle(1.5, COLORS.buttonOn, 0.9)
       .setDepth(95)
       .setInteractive({ useHandCursor: true });
-    this.text(HELP.x, HELP.y + 0.5, '?', 15, COLORS.speech).setOrigin(0.5).setDepth(96);
+    const label = this.text(HELP.x, HELP.y + 0.5, '?', 15, COLORS.speech).setOrigin(0.5).setDepth(96);
+    this.helpUi = [btn, label];
     btn.on('pointerdown', () => (this.time.now < this.hintUntil ? this.hideHints() : this.showHints()));
     this.hintG = this.add.graphics().setDepth(94);
   }
@@ -866,7 +960,7 @@ export class RoomScene extends Phaser.Scene {
     const h = this.heroHeight();
     const { x, y } = this.pos;
     const depth = 10 + y / 1000;
-    this.hero.setVisible(!this.mounted);
+    this.hero.setVisible(!this.mounted && !this.phonePose);
     this.rider.setVisible(this.mounted);
     if (this.mounted) {
       this.rider.setPosition(x, y).setScale(h / HERO_FIGURE_H).setFlipX(this.facing < 0).setDepth(depth);
@@ -878,7 +972,10 @@ export class RoomScene extends Phaser.Scene {
       }
       return;
     }
-    this.hero.setPosition(x, y).setScale(h / HERO_FIGURE_H).setFlipX(this.facing < 0).setDepth(depth);
+    // A buzzing phone in his pocket shakes him a little.
+    const jx = this.buzzing ? (Math.random() - 0.5) * 1.2 : 0;
+    this.hero.setPosition(x + jx, y).setScale(h / HERO_FIGURE_H).setFlipX(this.facing < 0).setDepth(depth);
+    this.phonePose?.setPosition(x, y).setScale(h / HERO_FIGURE_H / 2).setFlipX(this.facing < 0).setDepth(depth);
     this.shadow.setPosition(x, y).setSize(h * 0.42, h * 0.07).setDepth(depth - 0.0001);
     if (this.moving) {
       if (!this.hero.anims.isPlaying) this.hero.play('walk');

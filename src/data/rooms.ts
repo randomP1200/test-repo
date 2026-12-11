@@ -23,7 +23,7 @@ const tube: Room = {
   id: 'tube',
   name: 'Malmi station',
   background: 'tube',
-  intro: 'Wednesday evening at Malmi station. Pouring rain, two days to payday, and not a cent for the bus.',
+  intro: "I need to get to Kallio, but where am I supposed to get the bus fare? Can't ride my bike in this weather.",
   walk: { left: 41, right: 463, top: 170, bottom: 228 },
   bounds: (y) => [(242 - y) * (319 / 119) + 14, 343 + (y - 123) * (182 / 148) - 14],
   perspective: { horizon: 121, scale: 1.46 },

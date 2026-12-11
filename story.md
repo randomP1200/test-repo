@@ -17,7 +17,7 @@ The story starts in Malmi, moves around Helsinki and the surrounding areas, then
 - **The main character.** Loosely me. 20 years old, lives in Malmi, works at a liquor store and lives from paycheck to paycheck. Payday is Friday. Rides a mountain bike. Name not decided.
   - His job is why he knows about beer and wine, which comes in handy later (Trappist beers, Champagne, Burgundy). I worked at a liquor store for about ten years, so this part is true to life.
 - **Veijon Viini ja Kalja.** The liquor store in Malmi where he works. In the game's world, alcohol is sold on a free market, not by a state monopoly. **(suggestion)** The owner, Veijo, is a character too.
-- **The friend.** Plays in a band. His band has landed a gig as the warm-up act for a bigger band, and record company people are supposed to be in the crowd.
+- **The friend, Jomppe.** Plays in a band. His band has landed a gig as the warm-up act for a bigger band, and record company people are supposed to be in the crowd.
 - **The bigger band.** A metal band, the headliners. Missing: nobody has heard from them in a day. Lost in Sipoonkorpi while shooting an album cover.
 - **The bassist.** The bigger band's bassist. Eats a mushroom in the forest and zooms off into a swamp.
 - **The professor.** An archaeologist with a stetson and a whip. She is murdered and dies in the main character's arms after telling him something important.
@@ -60,7 +60,7 @@ The opening runs over one week: Wednesday to Friday, then the following Monday.
 ### Act 1, Wednesday: Malmi, two days before payday
 
 - The main character works at Veijon Viini ja Kalja and lives from paycheck to paycheck. Payday is Friday, so on Wednesday his money is gone.
-- A friend calls him out for a beer on Vaasankatu in Kallio.
+- Jomppe calls him out for a beer on Vaasankatu in Kallio. This is how the game opens: the intro dives from the Earth in space down through Europe, the Nordics, southern Finland, Helsinki and Malmi, through the rain clouds, into Malmi station's tube through its roof. His phone buzzes. It's Jomppe, on Wussup: "come down to vaasankatu", "i'll buy you a few beers", "i need to talk". Then the game begins with him saying: "I need to get to Kallio, but where am I supposed to get the bus fare? Can't ride my bike in this weather."
 - It's raining heavily, so he can't cycle there as usual. He needs a bus ticket, and he needs a little money for it.
 
 Puzzle ideas for getting the bus fare (suggestions):

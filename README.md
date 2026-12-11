@@ -7,12 +7,13 @@ Works with mouse and touch. Best played in landscape on phones.
 
 ## How to play
 
+- A new game opens with the intro: the Earth from space, a dive down through Europe, the Nordics, southern Finland, Helsinki and Malmi, through the rain clouds and in through the roof of the tube at Malmi station, where a message comes in on the phone. **Skip ›** in the top-right corner (or Esc) jumps to the tube.
 - **Tap** the floor to walk. Tap something to walk over and look at it. Tap a way out to leave. **Triple-tap** a way out to skip the walk and go straight through.
 - **Double-tap** something to use it: pick it up, open it, whatever makes sense. Double-tap a person to talk: their portrait fills the left of the screen, what they say appears under it, and you pick your answers on the right. Tap to skip ahead.
 - The inventory is hidden behind the **Inventory** tab at the bottom centre (or the I key). Tap it to slide the inventory up.
 - **Drag** an item from the inventory onto something in the room to use it there; the inventory slides away as you drag. Tap an item to look at it.
 - The **?** button in the top-right corner (or the space bar) lights up everything you can click, with names, for a few seconds.
-- Progress is saved automatically in the browser. **Restart** starts over.
+- Progress is saved automatically in the browser. **Restart** starts over, from the intro.
 
 ## Run it on your own computer
 
@@ -27,6 +28,8 @@ Then open the address it prints. `npm run dev` also prints a network address you
 
 Add `?debug` to the address to see the clickable areas (green), the walkable floor (pink and yellow) and obstacles (orange).
 
+Add `?intro` to play the intro even with a saved game, or `?intro=7.5` to stop it 7.5 seconds in (to look at one moment of the dive).
+
 ## Where things are
 
 | File | What it is |
@@ -36,6 +39,8 @@ Add `?debug` to the address to see the clickable areas (green), the walkable flo
 | `src/data/dialogues.ts` | Conversations: what people say and the answers you can pick. |
 | `src/state.ts` | Everything that changes during play (current room, flags, inventory), saved to the browser. |
 | `src/scenes/RoomScene.ts` | The engine: walking, taps and double-taps, drag-and-drop inventory, hints, speech, room changes, and riding the courier's e-bike from room to room. |
+| `src/scenes/IntroScene.ts` | The intro: the globe (a WebGL shader with day, night and city lights), then the painted zoom levels, the rain clouds and the dive through the tube's roof. |
+| `src/scenes/ChatScene.ts`, `src/data/chats.ts` | Messages on the player's phone, in the Wussup app: the lock screen, then the chat. |
 | `src/scenes/DialogueScene.ts` | The conversation screen. |
 | `src/scenes/DeliveryScene.ts` | The delivery run on the courier's phone, in the Mol7 app. |
 | `src/scenes/weather.ts` | Rain outdoors: falling streaks, ripples on the wet ground, drips off awnings, and splashes under the player's boots. |

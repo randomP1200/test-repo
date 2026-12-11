@@ -171,7 +171,7 @@ export class DialogueScene extends Phaser.Scene {
     this.timer?.remove();
     this.cameras.main.fadeOut(150, 0, 0, 0);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
-      this.events.emit('dialogue-closed');
+      this.events.emit('overlay-closed');
       this.scene.stop();
     });
   }

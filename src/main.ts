@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { STAGE_W, STAGE_H, RENDER_SCALE } from './config';
 import { RoomScene } from './scenes/RoomScene';
 import { DialogueScene } from './scenes/DialogueScene';
+import { DeliveryScene } from './scenes/DeliveryScene';
 
 new Phaser.Game({
   type: Phaser.AUTO,
@@ -14,5 +15,5 @@ new Phaser.Game({
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
   input: { activePointers: 2 },
-  scene: [RoomScene, DialogueScene],
+  scene: [RoomScene, DialogueScene, DeliveryScene],
 });

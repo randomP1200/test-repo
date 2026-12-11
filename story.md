@@ -63,18 +63,19 @@ Puzzle ideas for getting the bus fare (suggestions):
 - **Ask Veijo for a small advance.** Veijo agrees only if he does something first: sort out a delivery, deal with a difficult customer, or recommend the right wine for someone's dinner. The wine recommendation would introduce his beer and wine knowledge, which matters later in the game.
 - **Borrow from a coworker or a neighbour**, who wants a favour in return.
 - **Return his own empties** at the store's bottle machine, which of course is jammed.
-- **The Mol7 courier (leaning, still stewing).** In the passage from Malmi station towards Malmintori, a food courier sits on the floor with a twisted ankle. He's a young man from India; for realism, since most food couriers in Helsinki come from South Asia. He slipped on his way to pick up the day's last delivery from the main character's favourite Nepalese restaurant. The main character does the delivery for him and earns a few coins, enough for the bus ticket to Kallio.
+- **The Mol7 courier (in the test game).** In the passage from Malmi station towards Malmintori, a food courier sits on the floor with a twisted ankle. He's a young man from India; for realism, since most food couriers in Helsinki come from South Asia. He slipped on the stairs on his way to pick up the day's last delivery from the main character's favourite Nepalese restaurant, **Ravintola Makalu**. Makalu is outside Malmin Nova, right by Malmitalo: on the other side of the train tracks from Malmintori, so the way there is through the tube and down the stairs at its far end.
   - The puzzle takes a stand on couriers' lousy pay and conditions. The courier has no work insurance because he "is not an employee", so he has to keep working on the busted ankle or lose his flat.
+  - How it plays: after hearing about the ankle, the order and the insurance, the main character offers to do the delivery. The courier thinks it over, then agrees to split the pay fifty-fifty and hands over his phone (logged into the Mol7 app) and his bag; his bike is chained at the bottom of the stairs.
+  - The deliveries play out on the phone, in the Mol7 app, since the delivery addresses don't have rooms: four orders from Makalu (Pihlajamäki, Tapanila, Ala-Malmi, Pukinmäki), 15 € in all, no tips. Then the app asks for a selfie to check that the account holder is the one doing the deliveries. The face doesn't match, and the account is paused.
+  - Back in the passage, he hands back the phone and bag, and they split the 15 €: 7,50 € each. That's enough for the bus to Kallio and back, and the friend he meets there buys the beer. The courier is left with a paused account and a call to Partner Support, on a busted ankle.
   - Later, the main character could put him in a shopping trolley and roll him back to his bike.
-  - Probably one of the Malmi-side puzzles.
-  - Already in the test game: the passage room, with the courier and his Mol7 bag as separate pictures so the puzzle can change them.
 - Two or three of these, solvable in any order, make a good first puzzle.
 - **His bike:** the rain gives it a flat tyre, another reason he takes the bus. Fixing it can be a small side task, so it's ready for Thursday's ride.
 
 Possible locations: Veijon Viini ja Kalja, his flat, the stairwell and neighbours, Malmi station, the shopping centre, the old Malmi airport.
 
 Malmi station as built so far in the test game, and what's planned:
-- **The tube** (the overpass), leading to Malmin Nova at its far end. Its staff door goes down to the **stairwell** (umbrella in the bin).
+- **The tube** (the overpass), leading to Malmin Nova at its far end; Ravintola Makalu is down there, by Malmitalo. Its staff door goes down to the **stairwell** (umbrella in the bin).
 - **The passage towards Malmintori**, at the tube's near end: the Mol7 courier. A jab at the authorities in the knitted things left on the windowsills: the old ladies who sold socks and mittens there were kicked out for not having a permit.
 - **Malmintori's front entrance**, at the end of the passage. Three guys hang around the doors in the rain, smoking and drinking beer: a gopnik in a full three-stripe tracksuit and white sneakers with a buzz cut, in a slav squat; a guy with long greasy hair, a green bomber jacket, ripped jeans and boots; and a skinny guy with no shirt, a black flame-pattern beanie, early-2000s sport sunglasses and sweatpants, barefoot because he sold his shoes. Their part in the puzzles is still open.
 - **Planned:** the area between the two tubes, with a kiosk, a pub and a fruit and veg stand; and the inside of Malmintori.

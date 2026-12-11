@@ -1,5 +1,5 @@
 import type { Dialogue, DialogueChoice } from '../types';
-import { flag, setFlag } from '../state';
+import { flag, setFlag, give, remove } from '../state';
 
 // ---------------------------------------------------------------------------
 // Conversations. Each node is what the other person says, followed by what the
@@ -7,10 +7,14 @@ import { flag, setFlag } from '../state';
 // hides a choice until something has been learned.
 // ---------------------------------------------------------------------------
 
-// The Mol7 courier in the Malmintori passage. A first sketch of the puzzle in
-// story.md: he twisted his ankle on the way to the last pickup of the day, and as
-// a "partner", not an employee, he has no insurance. Doing the delivery for him
-// is left open for now.
+// The Mol7 courier in the Malmintori passage (story.md, act 1). He twisted his
+// ankle on the way to the last pickup of the day, and as a "partner", not an
+// employee, he has no insurance. The player offers to ride for him: he hands
+// over his phone and bag, the player does a few deliveries until the app wants
+// a selfie, and they split the 15 € fifty-fifty.
+//
+// Visits go: first/again (talk) -> deal (after the offer) -> working (while
+// riding) -> payout (after the deliveries) -> after.
 const courierTopics: DialogueChoice[] = [
   { text: 'Rough night?', once: true, next: 'ankle', then: () => setFlag('courierAnkle') },
   {
@@ -21,7 +25,7 @@ const courierTopics: DialogueChoice[] = [
     then: () => setFlag('courierOrder'),
   },
   {
-    text: 'Wait, the Nepalese place? Best momos in Malmi.',
+    text: 'Wait, Makalu? Best momos in Malmi.',
     once: true,
     show: () => flag('courierOrder'),
     next: 'momos',
@@ -49,6 +53,10 @@ const courier: Dialogue = {
   name: 'Courier',
   portrait: 'portrait-courier',
   start: () => {
+    if (flag('paid')) return 'after';
+    if (flag('deliveriesDone')) return 'payout';
+    if (flag('gotJob')) return 'working';
+    if (flag('courierOffer')) return 'deal';
     const first = !flag('metCourier');
     setFlag('metCourier');
     return first ? 'first' : 'again';
@@ -65,7 +73,8 @@ const courier: Dialogue = {
     },
     order: {
       say: [
-        'Last pickup of the day. The Nepalese place by Malmintori.',
+        'Last pickup of the day. Makalu, the Nepalese place by Malmitalo.',
+        'Other side of the tracks. I was on my way down the stairs when it happened.',
         "It's ready by now. Getting cold. And I'm sitting here.",
       ],
       choices: courierTopics,
@@ -99,6 +108,89 @@ const courier: Dialogue = {
       choices: [],
     },
     bag: { say: ["Don't touch the bag."], choices: courierTopics },
+
+    // ---- the deal
+    deal: {
+      say: [
+        'Okay. I thought about it.',
+        "You ride, we split whatever the app pays. Fifty-fifty.",
+        "Phone's logged in. My bike's chained at the bottom of the stairs, other end of the tube. Code's 0-7-0-7.",
+        'Makalu is right by Malmitalo, outside Malmin Nova. The app shows you the rest.',
+      ],
+      choices: [
+        {
+          text: 'Deal.',
+          next: 'handover',
+          then: () => {
+            give('phone');
+            give('mol7bag');
+            setFlag('gotJob');
+          },
+        },
+        { text: 'Let me think about it.', next: 'think' },
+      ],
+    },
+    think: { say: ["Don't think too long. The momos won't."], choices: [] },
+    handover: {
+      say: [
+        "Don't drop the phone. Don't eat the food.",
+        'And if the app asks for anything weird, just... keep riding.',
+      ],
+      choices: [],
+    },
+    working: {
+      say: ['Why are you still here? The momos are getting cold.'],
+      choices: [
+        { text: 'Where was Makalu again?', next: 'directions' },
+        { text: 'On my way.' },
+      ],
+    },
+    directions: {
+      say: [
+        'Other end of the tube, down the stairs, past Malmin Nova. Makalu is right by Malmitalo.',
+        'Bike code 0-7-0-7. Go.',
+      ],
+      choices: [],
+    },
+
+    // ---- back from the deliveries
+    payout: {
+      say: ["You're back. And?"],
+      choices: [{ text: 'Four deliveries. Then the app wanted a selfie.', next: 'selfie' }],
+    },
+    selfie: {
+      say: [
+        'A selfie. Of course it did.',
+        "They check now and then that it's really me riding. Nobody else is allowed on my account.",
+        "So now it's paused, and I get to call support and explain. They'll love that.",
+        'Still. Four deliveries. How much?',
+      ],
+      choices: [
+        {
+          text: 'Fifteen euros, before it froze.',
+          next: 'split',
+          then: () => {
+            remove('phone');
+            remove('mol7bag');
+            give('cash');
+            setFlag('paid');
+          },
+        },
+      ],
+    },
+    split: {
+      say: [
+        'Fifteen. Four runs in the rain, fifteen euros.',
+        'Here. Seven fifty, cash. The app pays me on Monday. Probably.',
+        'Thanks. Really. If they unpause me, I can ride tomorrow. On this ankle.',
+      ],
+      choices: [{ text: "That gets me to Kallio and back. My friend's buying the beer.", next: 'cheers' }],
+    },
+    cheers: { say: ['Lucky you. Drink one for me.'], choices: [] },
+    after: {
+      say: ['Go on. Kallio. Before your friend drinks your beer.'],
+      choices: [{ text: 'Look after that ankle.', next: 'bye' }],
+    },
     bye: { say: ["Yeah. I'll be here. Obviously."], choices: [] },
   },
 };

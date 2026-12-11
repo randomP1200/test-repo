@@ -7,6 +7,9 @@ import { rect } from './paint';
 // Adding a room means adding an entry here; the engine code doesn't change.
 // ---------------------------------------------------------------------------
 
+/** The courier's bag sits beside him, except while the player has it. */
+const bagHere = (): boolean => !flag('gotJob') || flag('paid');
+
 // The Malmi station overpass, painted from a photo (concept-art/malmi-station-walkway-rain.jpg).
 // Floor edges and the vanishing point were measured from the painting.
 const tube: Room = {
@@ -49,8 +52,16 @@ const tube: Room = {
     },
     {
       id: 'farEnd', name: 'far end', area: [308, 104, 42, 24], stand: [318, 171],
-      look: "The other end of the tube. Stairs down to the buses, and the long way home.",
-      use: "The long way home, on foot, in this rain? I'll find another way.",
+      look: () =>
+        flag('gotJob') && !flag('deliveriesDone')
+          ? "Down the stairs at the far end, past Malmin Nova. Makalu is right by Malmitalo. The momos won't wait."
+          : 'The other end of the tube. Stairs down to the buses, and the long way home.',
+      use: () =>
+        flag('deliveriesDone') && !flag('paid')
+          ? "I've done my rounds. Time to give the man his phone back."
+          : "The long way home, on foot, in this rain? I'll find another way.",
+      // With the courier's phone and bag: the delivery run, played out in the Mol7 app.
+      cutscene: { key: 'deliveries', when: () => flag('gotJob') && !flag('deliveriesDone') },
     },
     {
       id: 'rightWindows', name: 'windows', area: [428, 36, 212, 97], stand: [405, 205],
@@ -164,7 +175,8 @@ const passage: Room = {
   spawn: [40, 256],
   obstacles: [[72, 182, 180, 44]], // the courier's legs and his bag
   props: [
-    { key: 'passage-bag', x: 68.5, y: 159, baseline: 226 },
+    // The bag goes with the player while they do his deliveries.
+    { key: 'passage-bag', x: 68.5, y: 159, baseline: 226, visible: bagHere },
     { key: 'passage-courier', x: 133.5, y: 125, baseline: 212 },
   ],
 
@@ -206,6 +218,7 @@ const passage: Room = {
     },
     {
       id: 'bag', name: 'delivery bag', area: [76, 166, 64, 62], stand: [150, 238],
+      visible: bagHere,
       look: "A Mol7 delivery bag. Mustard yellow and black, and it smells of somebody's cold dinner.",
       use: '"Hands off the bag." He didn\'t even look up. Okay. Noted.',
     },
@@ -213,6 +226,13 @@ const passage: Room = {
       id: 'courier', name: 'courier', area: [138, 132, 112, 82], stand: [262, 226],
       look: 'A Mol7 courier, sitting on the wet floor like the floor owes him money.',
       talk: 'courier',
+      useItem: {
+        phone: () =>
+          flag('deliveriesDone') ? "I'd better tell him what happened first." : "He lent me that for a reason. Makalu's waiting.",
+        mol7bag: () =>
+          flag('deliveriesDone') ? "I'd better tell him what happened first." : "He lent me that for a reason. Makalu's waiting.",
+        cash: "He's broke too. Let him keep his own half.",
+      },
     },
     {
       id: 'toTube', name: 'tube', area: [0, 232, 64, 38], stand: [24, 258],

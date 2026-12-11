@@ -277,8 +277,11 @@ export class RoomScene extends Phaser.Scene {
       return;
     } else if (action === 'look') {
       reaction = h.look ?? Phaser.Utils.Array.GetRandom(DEFAULT_LOOK);
+    } else if (h.cutscene?.when()) {
+      this.openOverlay(h.cutscene.key);
+      return;
     } else if (h.talk) {
-      this.openDialogue(h.talk);
+      this.openOverlay('dialogue', { id: h.talk });
       return;
     } else {
       reaction = h.use ?? Phaser.Utils.Array.GetRandom(DEFAULT_USE);
@@ -293,16 +296,26 @@ export class RoomScene extends Phaser.Scene {
     this.say(line);
   }
 
-  /** Pause the room and open the conversation screen on top of it. */
-  private openDialogue(id: string): void {
+  /**
+   * Pause the room and open a full-screen scene on top of it: the conversation
+   * screen, or a cutscene. When it closes, the room carries on, and the player
+   * says the line the scene left, if any.
+   */
+  private openOverlay(key: string, data: object = {}): void {
     this.speechUntil = 0;
     this.hideHints();
     this.setInventory(false);
+    const had = [...state.inventory];
     this.scene.pause();
-    this.scene.launch('dialogue', { id });
-    this.scene.get('dialogue').events.once('dialogue-closed', () => {
+    this.scene.launch(key, data);
+    this.scene.get(key).events.once('overlay-closed', (line?: string) => {
       this.scene.resume();
       this.refreshPanel();
+      if (state.inventory.some((i) => !had.includes(i))) this.flashTab();
+      this.updateSentence();
+      // The room's clock stood still while it was paused; wait one tick so the
+      // line's timer counts from now rather than from when the overlay opened.
+      if (line) this.time.delayedCall(30, () => this.say(line));
     });
   }
 

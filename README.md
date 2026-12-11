@@ -1,7 +1,7 @@
 # Adventure test
 
 A small point-and-click adventure engine test: TypeScript + [Phaser 4](https://phaser.io), built with [Vite](https://vite.dev).
-Four rooms painted from photos of Malmi (the station walkway, the stairwell behind its staff door, the passage towards Malmintori, and the front of the Malmintori shopping centre), an animated character, and one thing to pick up.
+Four rooms painted from photos of Malmi (the station walkway, the stairwell behind its staff door, the passage towards Malmintori, and the front of the Malmintori shopping centre), an animated character, an umbrella to pick up, and a first quest: help the injured Mol7 courier in the passage by doing his deliveries, and split the pay.
 
 Works with mouse and touch. Best played in landscape on phones.
 
@@ -37,6 +37,7 @@ Add `?debug` to the address to see the clickable areas (green), the walkable flo
 | `src/state.ts` | Everything that changes during play (current room, flags, inventory), saved to the browser. |
 | `src/scenes/RoomScene.ts` | The engine: walking, taps and double-taps, drag-and-drop inventory, hints, speech, room changes. |
 | `src/scenes/DialogueScene.ts` | The conversation screen. |
+| `src/scenes/DeliveryScene.ts` | The delivery run on the courier's phone, in the Mol7 app. |
 | `public/assets/` | Painted backgrounds and the character's sprite sheet. |
 | `src/config.ts` | Screen size. The game is designed on a 640×270 stage (the shape of a phone held sideways), drawn at 2× for sharpness. |
 

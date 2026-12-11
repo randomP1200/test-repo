@@ -26,6 +26,11 @@ export interface Hotspot {
   useItem?: Record<string, Reaction>;
   /** Tapping this hotspot walks the player out to another room. */
   exit?: { to: string; at: Point };
+  /**
+   * Double tap plays a full-screen scene instead of `use` while `when` is true,
+   * e.g. the delivery run on the courier's phone. `key` is the Phaser scene key.
+   */
+  cutscene?: { key: string; when: () => boolean };
 }
 
 export interface Room {

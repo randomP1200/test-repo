@@ -5,4 +5,16 @@ export const ITEMS: Record<string, Item> = {
     name: 'umbrella',
     look: 'A black umbrella with a proper wooden handle. Three bent spokes and one torn panel. Still better than nothing.',
   },
+  phone: {
+    name: "courier's phone",
+    look: 'His phone, in a cracked case. The Mol7 app is open: one order waiting at Ravintola Makalu.',
+  },
+  mol7bag: {
+    name: 'Mol7 bag',
+    look: 'The Mol7 bag. Big enough to sleep in, and it smells of every dinner it has ever carried.',
+  },
+  cash: {
+    name: '7,50 €',
+    look: "Seven euros fifty. Enough for the bus to Kallio and back. The beer's on my friend.",
+  },
 };

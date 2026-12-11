@@ -26,7 +26,7 @@ The story starts in Malmi, moves around Helsinki and the surrounding areas, then
   - **(suggestion)** Rules for the gag: he's never seen standing up or walking, he says one word at most, and he's somehow always there first.
   - **(suggestion)** The reveal at the gold deal: squatting outside Malmintori, he was the gangster's lookout all along.
   - **(suggestion)** More cameos: in the crowd at Friday's gig, or on the deck of the Stockholm ferry. Abroad, one unexplained appearance, squatting on the cobbles outside Rouen Cathedral or on the steps of the Hagia Sophia. Saved for the very end: the one time he stands up.
-- **The beanie guy.** One of the three guys outside Malmintori. Skinny as a skeleton and very pale, almost grey: you can count his ribs. Shirtless and barefoot in the rain (he sold his shoes), in a black flame-pattern beanie, early-2000s sport sunglasses and sweatpants. Jittery, can't keep still, keeps checking over his shoulder. Friendly, quick, and a shoplifter by trade. He does the shop run in the courier's ankle chain.
+- **The beanie guy.** One of the three guys outside Malmintori. Skinny as a skeleton and very pale, almost grey: you can count his ribs. Shirtless and barefoot in the rain (he sold his shoes), in a black flame-pattern beanie, early-2000s sport sunglasses and sweatpants. Sunken, bloodshot eyes, a couple of teeth missing, picked scabs on his face and chest: an obvious junkie. Jittery, can't keep still, keeps checking over his shoulder. Friendly enough, but there's something sly and a bit nasty in his grin. A shoplifter by trade. He does the shop run in the courier's ankle chain.
 - **The roadie.** The greasy-haired guy in the green bomber jacket, the second of the three. A roadie for an old local metal band until they split up, out of work ever since. **(suggestion)** The band: Kiskopora ("rail drill", a nod to Malmi's railway; name not decided, and our own invention, not a real band). Long greasy hair, scuff marks on his face, a scar on his forehead, MOTÖRHEAD and NUCLEAR ASSAULT patches on the bomber's chest, ripped jeans and boots. Already well drunk, and running out of juice. He causes the scene in the liquor store.
 - **The barkeep at Harry's.** No name. Looks like a young, slightly chubby Eddy Merckx: dark combed-back hair with sideburns, and a bowling shirt.
 - **The mysterious figure.** Eavesdrops on the main character and the professor at Harry's Bar. Probably linked to the murder.
@@ -418,7 +418,7 @@ So the monks link the wine regions, the Templars and the Trappist breweries. I l
   - `malmintori-front.jpg`: the Malmintori shopping centre's front entrance on a rainy evening. The three guys by the doors were added to the game as separate pictures.
   - `ala-malmintori.jpg`: Ala-Malmintori from the corner of Makalu's building on a rainy evening, with Malmin Nova at the far end, the hooded ghost on a granite bench, and CIN-CIN's terrace.
   - `makalu.jpg`: Ravintola Makalu's front on Pekanraitti.
-  - `malmintori-beanie-guy.jpg`: sketch of the beanie guy outside Malmintori in the rain: skeleton-thin, pale, shirtless, flame beanie and sport sunglasses.
+  - `malmintori-beanie-guy.jpg`: sketch of the beanie guy outside Malmintori in the rain: skeleton-thin, pale and scabby, shirtless, a sly gap-toothed grin over sport sunglasses slid down his nose, flame beanie.
   - `malmintori-roadie.jpg`: sketch of the roadie: greasy hair, scuffed face, scar on the forehead, green bomber with the Motörhead and Nuclear Assault patches, a can in his hand.
 
 ## Design notes

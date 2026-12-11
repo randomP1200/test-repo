@@ -232,20 +232,18 @@ Inside Malmin Nova, heard from by the restrooms:
 > **Hero:** It's the law. You can't sell to someone who's had too much.  
 > **Roadie:** Then where am I supposed to get more?
 
-### Act 1, Wednesday evening: Kallio and beers on Vaasankatu
+### Act 1, Wednesday evening: Kallio and beers at Iltakoulu
 
-**Getting into the bar.** He gets to Kallio and finds he's left his ID at home. He's 20, but the bouncer won't let him in without it.
+**Getting into the bar.** Jomppe is waiting at **Iltakoulu**, an old bar on Vaasankatu right near Piritori. He gets to Kallio and finds he's left his ID at home. He's 20, but the bouncer won't let him in without it.
 
 Two rooms:
 - **Piritori**, the square by Sörnäinen metro. Busy, people everywhere, drug deals going on in plain sight. Like Ala-Malmintori's ghosts, the people are scenery with a line or two each. A parking warden is working this end, bored, with a rain cover over her ticket machine.
-- **Vaasankatu**, outside the bar: the door, the bouncer, and the bouncer's car parked right in front. The bar's awning is torn, so the bouncer stands in the rain, soaked. A BMW badge keychain hangs out of his chest pocket.
+- **Vaasankatu**, outside Iltakoulu: the door, the bouncer, and the bouncer's car parked right in front. Iltakoulu's awning is torn, so the bouncer stands in the rain, soaked. A BMW badge keychain hangs out of his chest pocket.
 
 Two ways in. Either one works on its own, so a player who never picked up the umbrella isn't stuck:
 
 1. **The fixed umbrella.** If he has the broken umbrella from the Malmi stairwell, he fixes it with the pliers and cable ties from Malmin Nova's roof: the pliers straighten the spokes, the cable ties hold the broken ones and the torn panel. He gives it to the soaked bouncer, who still can't see an ID, but suddenly doesn't see him walk in either.
-2. **The BMW.** A tuned BMW stands in the loading zone right in front of the bar. The keychain in the bouncer's chest pocket says whose it is. He tells the parking warden at Piritori about it; she starts writing a ticket, the bouncer storms over to argue with his back to the door, and the hero slips in.
-
-**(suggestion)** The bar gets a made-up name. A bouncer letting someone in without ID is a poor look for a real business.
+2. **The BMW.** A tuned BMW stands in the loading zone right in front of Iltakoulu. The keychain in the bouncer's chest pocket says whose it is. He tells the parking warden at Piritori about it; she starts writing a ticket, the bouncer storms over to argue with his back to the door, and the hero slips in.
 
 **(suggestion)** The gopnik's first cameo: squatting in Piritori, smoking. No explanation.
 

@@ -720,19 +720,19 @@ const vaasankatu: Room = {
   perspective: { horizon: 136, scale: 1 },
   spawn: [40, 255],
   obstacles: [
-    [478, 188, 150, 14], // the car
+    [472, 202, 160, 14], // the car
     [452, 150, 40, 13], // the terrace tables and chairs
     [296, 148, 16, 5], // the planters
     [350, 148, 16, 5],
     [452, 172, 22, 5], // the bouncer
   ],
   props: [
-    { key: 'vaasa-car', x: 476, y: 143, baseline: 201 },
+    { key: 'vaasa-car', x: 470, y: 141, baseline: 214 },
     { key: 'vaasa-bouncer', x: 444, y: 124, baseline: 176 },
   ],
   walkers: [
     { ...KALLIO.shambler, route: [[60, 250], [200, 215], [280, 175], [320, 155]], back: true },
-    { ...KALLIO.puffer, route: [[330, 160], [360, 180], [440, 212], [600, 218], [430, 240]], back: true },
+    { ...KALLIO.puffer, route: [[330, 160], [360, 180], [440, 190], [460, 240], [600, 250]], back: true },
     { ...KALLIO.oldman, route: [[40, 182], [130, 176], [220, 170]], back: true },
     { ...KALLIO.kid, route: [[440, 255], [330, 240], [150, 262]], back: true },
     { ...KALLIO.bikeguy, route: [[120, 262], [300, 230], [330, 180], [320, 158]], back: true },
@@ -756,7 +756,7 @@ const vaasankatu: Room = {
       use: "They're not going anywhere. Neither am I, apparently.",
     },
     {
-      id: 'oldDoor', name: 'wooden door', area: [596, 126, 44, 50], stand: [560, 222],
+      id: 'oldDoor', name: 'wooden door', area: [596, 126, 44, 50], stand: [560, 232],
       look: "Somebody's front door. Not the bar's. Nobody's getting in that way either.",
     },
     {
@@ -779,7 +779,7 @@ const vaasankatu: Room = {
       use: 'The bouncer steps across the doorway. "ID."',
     },
     {
-      id: 'car', name: 'black car', area: [478, 145, 152, 56], stand: [470, 222],
+      id: 'car', name: 'black car', area: [470, 145, 162, 70], stand: [460, 232],
       look: "A tuned BMW, parked on the corner with its front wheels right on the crossing. That's a ticket waiting to happen. Lowered, black rims, freshly waxed. The rain beads up on it like it's too good to get wet.",
       use: "I'm not touching that. Somebody would come out of nowhere and break my arm.",
     },

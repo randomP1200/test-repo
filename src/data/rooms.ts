@@ -68,6 +68,12 @@ const tube: Room = {
       use: 'My boots are waterproof. My patience is not.',
     },
     {
+      // Behind the camera: the near end of the tube turns into the passage to Malmintori.
+      id: 'toPassage', name: 'Malmintori passage', area: [0, 228, 46, 42], stand: [58, 230],
+      exit: { to: 'passage', at: [40, 256] },
+      look: 'Back that way: the passage to Malmintori.',
+    },
+    {
       id: 'cupRight', name: 'paper cup', area: [434, 223, 22, 15], stand: [440, 228],
       look: 'Another abandoned cup. There is a theme here.',
       use: 'I will not start a cup collection.',
@@ -145,4 +151,75 @@ const stairs: Room = {
   ],
 };
 
-export const ROOMS: Record<string, Room> = { tube, stairs };
+// The passage at the near end of the tube, towards Malmintori, painted from a photo.
+// The courier and his bag are separate pictures so a puzzle can change them.
+const passage: Room = {
+  id: 'passage',
+  name: 'Malmintori passage',
+  background: 'passage',
+  walk: { left: 8, right: 480, top: 150, bottom: 262 },
+  // Floor edges run to the vanishing point at the far end (about x 370, y 118).
+  bounds: (y) => [350 - (y - 120) * 2.77 + 8, 385 + (y - 120) * 0.79 - 28],
+  perspective: { horizon: 115, scale: 1.18 },
+  spawn: [40, 256],
+  obstacles: [[72, 182, 180, 44]], // the courier's legs and his bag
+  props: [
+    { key: 'passage-bag', x: 68.5, y: 159, baseline: 226 },
+    { key: 'passage-courier', x: 133.5, y: 125, baseline: 212 },
+  ],
+
+  hotspots: [
+    {
+      id: 'windows', name: 'windows', area: [0, 62, 300, 72], stand: [200, 236],
+      look: 'Rain. Malmi. Rain on Malmi.',
+      use: "They don't open. Nothing in this station opens.",
+    },
+    {
+      id: 'knits', name: 'knitted things', area: [4, 134, 130, 26], stand: [80, 240],
+      look: 'Somebody sells hand-knitted socks here in the daytime. A few got left behind.',
+      use: "They're not mine. And they're damp.",
+    },
+    {
+      id: 'sign', name: 'sign', area: [14, 4, 288, 50], stand: [160, 246],
+      look: 'Ylä-Malmi, straight ahead. Malmintori, the bus stops and the kebab place.',
+      use: "I'd need a ladder. And a reason.",
+    },
+    {
+      id: 'banners', name: 'old banners', area: [298, 40, 82, 42], stand: [340, 180],
+      look: 'Banners faded to the colour of wet cardboard. Whatever they were selling is long gone.',
+      use: 'Out of reach, and nobody wants them anyway.',
+    },
+    {
+      id: 'clothes', name: 'clothes on hooks', area: [418, 92, 42, 62], stand: [405, 200],
+      look: 'Coats and shirts on hooks. A lost-and-found that nobody runs.',
+      use: 'None of it is my size, my style, or dry.',
+    },
+    {
+      id: 'bin', name: 'rubbish bin', area: [424, 158, 48, 68], stand: [420, 236],
+      look: "Another bin. This one's been kicked so often it leans.",
+      use: 'Nothing in there but more rain.',
+    },
+    {
+      id: 'farEnd', name: 'Malmintori', area: [336, 92, 62, 30], stand: [370, 152],
+      look: 'Down there: Malmintori. Shops, buses, and the kebab place.',
+      use: "Shops I can't afford and buses I can't take. Not yet.",
+    },
+    {
+      id: 'bag', name: 'delivery bag', area: [76, 166, 64, 62], stand: [150, 238],
+      look: "A Mol7 delivery bag. Mustard yellow and black, and it smells of somebody's cold dinner.",
+      use: '"Hands off the bag." He didn\'t even look up. Okay. Noted.',
+    },
+    {
+      id: 'courier', name: 'courier', area: [138, 132, 112, 82], stand: [262, 226],
+      look: 'A Mol7 courier, sitting on the wet floor like the floor owes him money.',
+      use: '"Rough night?" He doesn\'t look up. "Don\'t."',
+    },
+    {
+      id: 'toTube', name: 'tube', area: [0, 232, 64, 38], stand: [24, 258],
+      exit: { to: 'tube', at: [70, 226] },
+      look: 'Back to the tube.',
+    },
+  ],
+};
+
+export const ROOMS: Record<string, Room> = { tube, stairs, passage };

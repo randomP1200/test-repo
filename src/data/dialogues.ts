@@ -213,10 +213,10 @@ const courier: Dialogue = {
 };
 
 // The two guys outside Malmintori who matter for the courier's ankle chain
-// (story.md, "helping the courier home"). They only talk once the courier has
-// been paid; before that, double tap gives the hotspot's one-liner. For now it's
-// small talk that sets them up: the shop run and the liquor store scene come
-// with the broken trolley.
+// (story.md, "helping the courier home"). For now they can be talked to from the
+// start, and it's small talk that sets them up: the shop run and the liquor store
+// scene come with the broken trolley, which is also when the chat should unlock
+// (use `talkWhen` on their hotspots).
 
 // The jittery, shirtless one in the flaming beanie. A shoplifter by trade.
 const beanieTopics: DialogueChoice[] = [

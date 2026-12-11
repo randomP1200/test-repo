@@ -1,7 +1,7 @@
 # Adventure test
 
 A small point-and-click adventure engine test: TypeScript + [Phaser 4](https://phaser.io), built with [Vite](https://vite.dev).
-Six places painted from photos of Malmi (the station walkway, the stairwell behind its staff door, the passage towards Malmintori, the front of the Malmintori shopping centre, Ala-Malmintori outside Malmin Nova, and Ravintola Makalu), an animated character, rain that falls and splashes under your boots outdoors, people who move (a courier rocking with his hurt ankle, a smoker, a drinker, a twitchy guy who keeps looking over his shoulder, and a hooded ghost whose eyes follow you), an umbrella to pick up, and a first quest: help the injured Mol7 courier in the passage by riding his e-bike to Makalu and doing his deliveries, and split the pay. After that, the shirtless guy in the flaming beanie and the old roadie outside Malmintori will talk to you.
+Six places painted from photos of Malmi (the station walkway, the stairwell behind its staff door, the passage towards Malmintori, the front of the Malmintori shopping centre, Ala-Malmintori outside Malmin Nova, and Ravintola Makalu), an animated character, rain that falls and splashes under your boots outdoors, people who move (a courier rocking with his hurt ankle, a smoker, a drinker, a twitchy guy who keeps looking over his shoulder, and a hooded ghost whose eyes follow you), an umbrella to pick up, and a first quest: help the injured Mol7 courier in the passage by riding his e-bike to Makalu and doing his deliveries, and split the pay. The shirtless guy in the flaming beanie and the old roadie outside Malmintori will talk to you, too.
 
 Works with mouse and touch. Best played in landscape on phones.
 

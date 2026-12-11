@@ -45,6 +45,7 @@ Items picked up early and used much later.
 - **A very good stick.** Found in Sipoonkorpi. Becomes useful down the road.
   - **(suggestion)** A running gag: he refuses to throw it away, and looking at it always gets a fond line ("Still a very good stick.").
   - Possible uses later (suggestions): fishing a key out of somewhere on the ship, propping open a window or jamming a door during the Rouen museum break-in, or reaching something high in an old monastery.
+- **A broken umbrella.** From the bin in the Malmi station stairwell (in the test game). Three bent spokes, one torn panel. Use still open.
 - **A bunch of US dollars.** Payment for the rare bottle from the Norwegian professor, on the cruise. Kept for a future puzzle.
   - Likely to end up burned at some point. **(suggestion)** The money nobody in Europe accepts finally becomes useful as kindling: to light a fire, make smoke for a distraction, or send a signal.
 
@@ -62,6 +63,11 @@ Puzzle ideas for getting the bus fare (suggestions):
 - **Ask Veijo for a small advance.** Veijo agrees only if he does something first: sort out a delivery, deal with a difficult customer, or recommend the right wine for someone's dinner. The wine recommendation would introduce his beer and wine knowledge, which matters later in the game.
 - **Borrow from a coworker or a neighbour**, who wants a favour in return.
 - **Return his own empties** at the store's bottle machine, which of course is jammed.
+- **The Mol7 courier (leaning, still stewing).** In the passage from Malmi station towards Malmintori, a food courier sits on the floor with a twisted ankle. He slipped on his way to pick up the day's last delivery from the main character's favourite Nepalese restaurant. The main character does the delivery for him and earns a few coins, enough for the bus ticket to Kallio.
+  - The puzzle takes a stand on couriers' lousy pay and conditions. The courier has no work insurance because he "is not an employee", so he has to keep working on the busted ankle or lose his flat.
+  - Later, the main character could put him in a shopping trolley and roll him back to his bike.
+  - Probably one of the Malmi-side puzzles.
+  - Already in the test game: the passage room, with the courier and his Mol7 bag as separate pictures so the puzzle can change them.
 - Two or three of these, solvable in any order, make a good first puzzle.
 - **His bike:** the rain gives it a flat tyre, another reason he takes the bus. Fixing it can be a small side task, so it's ready for Thursday's ride.
 
@@ -251,6 +257,8 @@ So the monks link the wine regions, the Templars and the Trappist breweries. I l
 - **Concept art so far** (in `concept-art/`):
   - `malmi-station-walkway.jpg`: the Malmi station overpass "tube", repainted from a photo. Horrible late-1980s architecture that hasn't been cleaned properly since it was built.
   - `malmi-station-walkway-rain.jpg`: the same place, grimier and more dramatic, on a rainy evening. Fits Wednesday, when he has to take the bus in the rain.
+  - `malmi-station-stairwell.jpg`: the stairwell behind the tube's staff door. Graffiti, one warm lamp, an umbrella in the bin.
+  - `malmi-station-passage.jpg`: the passage at the near end of the tube, towards Malmintori, with the Mol7 courier and his bag.
 
 ## Design notes
 

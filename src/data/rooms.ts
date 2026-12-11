@@ -443,8 +443,10 @@ const makalu: Room = {
   name: 'Ravintola Makalu',
   background: 'makalu',
   walk: { left: 4, right: 636, top: 224, bottom: 262 },
-  // The door is about 2.1 m tall; eye level is about 1.6 m up the wall.
-  perspective: { horizon: 165, scale: 0.85 },
+  // Measured on the painting: the 2.1 m doorway is about 59.5 px tall and the wall meets the
+  // sidewalk at y = 211.5, so eye level (the horizon) is about 1.6 m up the wall. The scale makes
+  // the hero, about 1.92 m in his boots and beanie, 192/210 of the doorway at the wall.
+  perspective: { horizon: 165, scale: 1.17 },
   spawn: [600, 240],
   obstacles: [[16, 222, 18, 10]], // the sign pole
   props: [{ key: 'makalu-pole', x: 16.5, y: 58.5, baseline: 231 }],

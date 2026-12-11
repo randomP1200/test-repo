@@ -36,27 +36,22 @@ const tube: Room = {
     {
       id: 'leftWindows', name: 'windows', area: [8, 57, 85, 97], stand: [110, 222],
       look: 'Rain, dark, and the lights of Malmi. Mostly rain.',
-      use: "They don't open. Probably for the best.",
-      talk: '"Stop raining." It doesn\'t.',
+      use: '"Stop raining." It doesn\'t.',
     },
     {
       id: 'bin', name: 'rubbish bin', area: [162, 127, 28, 39], stand: [215, 180],
       look: "Overflowing. I don't think anyone has emptied it since 1989.",
-      take: "I'm broke, not desperate.",
-      use: 'I could add to the pile, but I have nothing to throw away. I have nothing, full stop.',
-      talk: 'It smells like it would answer back.',
+      use: "Dig through it? I'm broke, not desperate.",
     },
     {
       id: 'staffDoor', name: 'staff door', area: [229, 99, 18, 50], stand: [245, 172],
       look: 'A grey door with a faded sign. Staff only, and the staff went home in the nineties.',
-      use: 'Locked.',
-      talk: '"Hello?" Not even an echo.',
+      use: 'Locked. "Hello?" Not even an echo.',
     },
     {
       id: 'light', name: 'fluorescent light', area: [322, 0, 34, 28], stand: [330, 180],
       look: 'It flickers like it has something to say. In Morse code. Rude words, probably.',
       use: "It's well out of reach. And fixing lights isn't in my job description.",
-      take: 'Out of reach.',
     },
     {
       id: 'farEnd', name: 'far end', area: [308, 104, 42, 24], stand: [318, 171],
@@ -67,23 +62,21 @@ const tube: Room = {
       id: 'rightWindows', name: 'windows', area: [428, 36, 212, 97], stand: [405, 205],
       look: 'Rain hammering the glass. No way am I cycling to Kallio in that.',
       use: 'Painted shut. Or rusted shut. Both, probably.',
-      talk: '"Stop raining." Still raining.',
     },
     {
       id: 'cupMiddle', name: 'paper cup', area: [172, 196, 20, 16], stand: [185, 205],
       look: 'An empty coffee cup. Even the coffee gave up.',
-      take: "No deposit on paper cups. I checked. Mentally.",
+      use: 'No deposit on paper cups. I checked. Mentally.',
     },
     {
       id: 'puddle', name: 'puddle', area: [16, 226, 113, 26], stand: [100, 228],
       look: 'A puddle with a cigarette butt doing slow laps in it.',
       use: 'My boots are waterproof. My patience is not.',
-      talk: 'The puddle keeps its thoughts to itself.',
     },
     {
       id: 'cupRight', name: 'paper cup', area: [434, 223, 22, 15], stand: [440, 228],
       look: 'Another abandoned cup. There is a theme here.',
-      take: 'I will not start a cup collection.',
+      use: 'I will not start a cup collection.',
     },
   ],
 };
@@ -161,16 +154,12 @@ const study: Room = {
     {
       id: 'bookshelf', name: 'bookshelf', area: [24, 44, 116, 156], stand: [90, 216],
       look: 'Adventure novels, a big book on clock repair, and one suspiciously thin cookbook.',
-      take: "I'll borrow one later. When I'm not locked in.",
       use: 'I flip through the clock book. "Rule one: a stopped clock needs winding." Deep stuff.',
-      talk: 'So many stories, so little shelf.',
     },
     {
       id: 'window', name: 'window', area: [260, 40, 112, 90], stand: [316, 214],
       look: 'A clear night. Much too high up to climb out.',
       use: 'Painted shut. Who paints a window shut?',
-      talk: '"Hello, moon." The moon is busy.',
-      take: 'The window stays.',
     },
     {
       id: 'desk', name: 'desk', area: [400, 150, 150, 50], stand: [480, 216],
@@ -180,19 +169,16 @@ const study: Room = {
         setFlag('drawerOpen');
         return 'The drawer sticks, then slides open with a squeak.';
       },
-      take: 'Desks are not pocket-sized.',
-      talk: 'The desk keeps its secrets. Well, it did.',
     },
     {
       id: 'winder', name: 'winding key', area: [478, 166, 30, 16], stand: [480, 216],
       visible: () => flag('drawerOpen') && !flag('gotWinder'),
       look: 'A small brass key with a T-shaped handle.',
-      take: () => {
+      use: () => {
         setFlag('gotWinder');
         give('winder');
         return 'A winding key. Now, what around here needs winding?';
       },
-      use: 'I should pick it up first.',
     },
     {
       id: 'lamp', name: 'desk lamp', area: [412, 108, 36, 42], stand: [440, 216],
@@ -205,8 +191,6 @@ const study: Room = {
         setFlag('lampOff');
         return 'Click. Very atmospheric. Not very useful.';
       },
-      take: "It's plugged in, and I'd trip on the cord.",
-      talk: '"You light up my life." Too much?',
     },
     {
       id: 'toHall', name: 'hallway', area: [572, 66, 62, 134], stand: [600, 218],
@@ -312,16 +296,12 @@ const hallway: Room = {
     {
       id: 'coat', name: 'coat rack', area: [124, 66, 40, 134], stand: [145, 218],
       look: 'A coat rack with one very long red coat.',
-      take: "I'll need a coat outside. First I need an outside.",
       use: "I check the pockets. A bus ticket from 1998. Fascinating, but useless.",
-      talk: '"Nice coat." Thanks, it says. No, it doesn\'t.',
     },
     {
       id: 'plant', name: 'rubber plant', area: [210, 120, 50, 80], stand: [236, 218],
       look: 'A rubber plant. It seems to be judging me.',
-      talk: '"You\'re doing great." The plant looks a little perkier.',
-      take: "It's happy where it is.",
-      use: "I'd water it, but I have nothing to water it with.",
+      use: '"You\'re doing great." The plant looks a little perkier.',
     },
     {
       id: 'clock', name: 'grandfather clock', area: [326, 24, 68, 176], stand: [360, 214],
@@ -330,8 +310,6 @@ const hallway: Room = {
           ? 'Tick, tock. Much better.'
           : 'A grandfather clock, stopped at twelve past three. There\'s a small winding hole in its face.',
       use: () => (flag('clockWound') ? "It's running fine now." : 'It needs winding. With what, though?'),
-      take: 'It weighs more than I do.',
-      talk: '"What time is it?" It doesn\'t know either.',
       useItem: {
         winder: () => {
           remove('winder');
@@ -345,7 +323,7 @@ const hallway: Room = {
       id: 'doorkey', name: 'door key', area: [344, 176, 32, 18], stand: [360, 214],
       visible: () => flag('compartmentOpen') && !flag('gotDoorKey'),
       look: 'A heavy iron key, hidden inside the clock.',
-      take: () => {
+      use: () => {
         setFlag('gotDoorKey');
         give('doorkey');
         return 'A heavy iron key. This looks promising.';
@@ -355,8 +333,6 @@ const hallway: Room = {
       id: 'frontdoor', name: 'front door', area: [512, 42, 96, 158], stand: [560, 222],
       look: () => (flag('won') ? 'Fresh air at last.' : 'The front door. Locked, of course.'),
       use: () => (flag('won') ? "I made it! That's all for this test." : 'Locked tight.'),
-      take: "Doors don't come off that easily.",
-      talk: '"Knock knock." Nobody\'s there.',
       useItem: {
         doorkey: () => {
           remove('doorkey');

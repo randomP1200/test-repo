@@ -3,21 +3,11 @@ import { STAGE_W, STAGE_H, ROOM_H, RENDER_SCALE } from '../config';
 import { ROOMS } from '../data/rooms';
 import { ITEMS } from '../data/items';
 import { state, save, resetState, hadSave, flag } from '../state';
-import type { Hotspot, Point, Reaction, Room, Verb } from '../types';
+import type { Hotspot, Point, Reaction, Room } from '../types';
 
-const VERBS: { id: Verb; label: string; phrase: string }[] = [
-  { id: 'look', label: 'Look', phrase: 'Look at' },
-  { id: 'take', label: 'Take', phrase: 'Pick up' },
-  { id: 'use', label: 'Use', phrase: 'Use' },
-  { id: 'talk', label: 'Talk', phrase: 'Talk to' },
-];
-
-const DEFAULTS: Record<Verb, string[]> = {
-  look: ['Nothing special about it.', "It's exactly what it looks like."],
-  take: ["I can't take that.", "That stays where it is."],
-  use: ["That doesn't do anything.", "I can't think of a way to use that."],
-  talk: ["It doesn't answer.", 'Silence. Awkward.'],
-};
+const DEFAULT_LOOK = ['Nothing special about it.', "It's exactly what it looks like."];
+const DEFAULT_USE = ["I can't think of anything to do with that.", 'Nothing happens.', "I'd rather not."];
+const HINT = 'Tap to walk or look  ·  double-tap to use  ·  drag items onto things';
 
 const COLORS = {
   panel: 0x1b1726,
@@ -35,12 +25,17 @@ const HERO_FIGURE_H = 300; // figure height inside a hero.png frame
 const HERO_FOOT_PAD = 3; // empty pixels under the feet in each frame
 const HERO_IDLE = 8;
 const STRIDE = 1.15; // body heights walked per second
-const INV_SLOTS = 6;
+const INV_SLOTS = 8;
+const DOUBLE_TAP_MS = 320;
+const HINT_MS = 3000;
+const HELP = { x: STAGE_W - 17, y: 17, r: 12 }; // the "?" button in the room's top-right corner
 
 interface Pending {
   hotspot: Hotspot;
-  verb: Verb;
-  item: string | null;
+  action: 'look' | 'use' | 'item';
+  item?: string;
+  /** A single tap waits this long in case a second tap turns it into a double tap. */
+  readyAt: number;
 }
 
 interface SceneData {
@@ -63,14 +58,17 @@ export class RoomScene extends Phaser.Scene {
   private pending: Pending | null = null;
   private leaving = false;
 
-  private verb: Verb = 'look';
-  private selected: string | null = null;
   private hovered: Hotspot | null = null;
+  private lastTap: { hotspot: Hotspot; at: number } | null = null;
+  private dragItem: string | null = null;
+  private ghost: Phaser.GameObjects.Text | null = null;
+  private hintUntil = 0;
+  private hintG!: Phaser.GameObjects.Graphics;
+  private hintLabels: Phaser.GameObjects.Text[] = [];
 
   private sentence!: Phaser.GameObjects.Text;
   private speech!: Phaser.GameObjects.Text;
   private speechUntil = 0;
-  private verbButtons: { id: Verb; box: Phaser.GameObjects.Rectangle; label: Phaser.GameObjects.Text }[] = [];
   private invObjects: Phaser.GameObjects.GameObject[] = [];
   private restartLabel!: Phaser.GameObjects.Text;
 
@@ -84,9 +82,12 @@ export class RoomScene extends Phaser.Scene {
     this.initData = data ?? {};
     this.pending = null;
     this.leaving = false;
-    this.selected = null;
     this.hovered = null;
-    this.verbButtons = [];
+    this.lastTap = null;
+    this.dragItem = null;
+    this.ghost = null;
+    this.hintUntil = 0;
+    this.hintLabels = [];
     this.invObjects = [];
   }
 
@@ -129,6 +130,7 @@ export class RoomScene extends Phaser.Scene {
     this.facing = sx > STAGE_W / 2 ? -1 : 1;
 
     this.buildPanel();
+    this.buildHelpButton();
     this.speech = this.text(0, 0, '', 15, COLORS.speech)
       .setOrigin(0.5, 1)
       .setAlign('center')
@@ -136,11 +138,13 @@ export class RoomScene extends Phaser.Scene {
       .setStroke('#000000', 4)
       .setDepth(100);
 
+    this.input.dragDistanceThreshold = 6;
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onRoomTap(p));
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
       this.hovered = p.worldY < ROOM_H ? this.hit(p.worldX, p.worldY) : null;
       this.updateSentence();
     });
+    this.input.keyboard?.on('keydown-SPACE', () => this.showHints());
     this.input.on('gameout', () => {
       this.hovered = null;
       this.updateSentence();
@@ -158,18 +162,25 @@ export class RoomScene extends Phaser.Scene {
 
   private onRoomTap(p: Phaser.Input.Pointer): void {
     if (this.leaving || p.worldY >= ROOM_H) return;
+    if (Math.hypot(p.worldX - HELP.x, p.worldY - HELP.y) <= HELP.r + 4) return; // the "?" button
     const h = this.hit(p.worldX, p.worldY);
+    const now = this.time.now;
     this.hovered = h;
-    if (h) {
-      this.pending = { hotspot: h, verb: this.selected ? 'use' : this.verb, item: this.selected };
+    if (!h) {
+      this.pending = null;
+      this.lastTap = null;
+      this.walkTo(p.worldX, p.worldY);
+    } else if (h.exit) {
+      // Exits work on a single tap: it's just walking somewhere.
+      this.pending = { hotspot: h, action: 'use', readyAt: 0 };
       this.walkTo(h.stand[0], h.stand[1]);
     } else {
-      this.pending = null;
-      if (this.selected) {
-        this.selected = null;
-        this.refreshPanel();
-      }
-      this.walkTo(p.worldX, p.worldY);
+      const double = this.lastTap?.hotspot === h && now - this.lastTap.at < DOUBLE_TAP_MS;
+      this.pending = double
+        ? { hotspot: h, action: 'use', readyAt: 0 }
+        : { hotspot: h, action: 'look', readyAt: now + DOUBLE_TAP_MS };
+      this.lastTap = double ? null : { hotspot: h, at: now };
+      this.walkTo(h.stand[0], h.stand[1]);
     }
     this.updateSentence();
   }
@@ -200,21 +211,22 @@ export class RoomScene extends Phaser.Scene {
 
   // ---------------------------------------------------------------- actions
 
-  private perform({ hotspot: h, verb, item }: Pending): void {
+  private perform({ hotspot: h, action, item }: Pending): void {
     this.facing = h.area[0] + h.area[2] / 2 >= this.pos.x ? 1 : -1;
     let reaction: Reaction | undefined;
 
-    if (item) {
+    if (action === 'item' && item) {
       reaction = h.useItem?.[item] ?? `I don't think the ${ITEMS[item].name} works on the ${h.name}.`;
-    } else if (h.exit && verb !== 'look') {
+    } else if (h.exit) {
       this.goToRoom(h.exit.to, h.exit.at);
       return;
+    } else if (action === 'look') {
+      reaction = h.look ?? Phaser.Utils.Array.GetRandom(DEFAULT_LOOK);
     } else {
-      reaction = h[verb] ?? Phaser.Utils.Array.GetRandom(DEFAULTS[verb]);
+      reaction = h.use ?? Phaser.Utils.Array.GetRandom(DEFAULT_USE);
     }
 
     const line = typeof reaction === 'function' ? reaction() : reaction;
-    this.selected = null;
     save();
     this.refreshPanel();
     this.updateSentence();
@@ -264,85 +276,159 @@ export class RoomScene extends Phaser.Scene {
       );
     });
 
-    VERBS.forEach((v, i) => {
-      const x = 8 + (i % 2) * 98;
-      const y = ROOM_H + 28 + Math.floor(i / 2) * 31;
-      const box = this.add
-        .rectangle(x, y, 94, 28, COLORS.button)
-        .setOrigin(0)
-        .setStrokeStyle(1.5, COLORS.edge)
-        .setDepth(91)
-        .setInteractive({ useHandCursor: true });
-      const label = this.text(x + 47, y + 14, v.label, 15, COLORS.text).setOrigin(0.5).setDepth(92);
-      box.on('pointerdown', () => {
-        this.verb = v.id;
-        this.selected = null;
-        this.refreshPanel();
-        this.updateSentence();
-      });
-      this.verbButtons.push({ id: v.id, box, label });
-    });
-
     this.refreshPanel();
     this.updateSentence();
   }
 
-  private refreshPanel(): void {
-    for (const b of this.verbButtons) {
-      const on = b.id === this.verb && !this.selected;
-      b.box.setFillStyle(on ? COLORS.buttonOn : COLORS.button);
-      b.label.setColor(on ? COLORS.textOn : COLORS.text);
-    }
+  private slotRect(i: number): [number, number, number, number] {
+    return [8 + i * 78.5, ROOM_H + 30, 74, 52];
+  }
 
+  private refreshPanel(): void {
     this.invObjects.forEach((o) => o.destroy());
     this.invObjects = [];
     for (let i = 0; i < INV_SLOTS; i++) {
-      const x = 212 + (i % 3) * 140;
-      const y = ROOM_H + 28 + Math.floor(i / 3) * 31;
+      const [x, y, w, h] = this.slotRect(i);
       const id = state.inventory[i];
-      const on = !!id && id === this.selected;
       const box = this.add
-        .rectangle(x, y, 136, 28, on ? COLORS.buttonOn : COLORS.button, id ? 1 : 0.4)
+        .rectangle(x, y, w, h, COLORS.button, id ? 1 : 0.4)
         .setOrigin(0)
         .setStrokeStyle(1.5, COLORS.edge, id ? 1 : 0.4)
         .setDepth(91);
       this.invObjects.push(box);
       if (!id) continue;
-      const label = this.text(x + 68, y + 14, ITEMS[id].name, 14, on ? COLORS.textOn : COLORS.text)
+      const label = this.text(x + w / 2, y + h / 2, ITEMS[id].name, 13, COLORS.text)
         .setOrigin(0.5)
+        .setAlign('center')
+        .setWordWrapWidth(w - 8)
         .setDepth(92);
       this.invObjects.push(label);
-      box.setInteractive({ useHandCursor: true }).on('pointerdown', () => this.onItemTap(id));
+      this.makeDraggable(box, id);
     }
 
     this.restartLabel.setAlpha(flag('won') ? 1 : 0.6).setColor(flag('won') ? COLORS.speech : COLORS.text);
   }
 
-  private onItemTap(id: string): void {
-    if (this.selected === id) {
-      this.selected = null;
-    } else if (this.selected) {
-      this.say("Those two don't go together.");
-      this.selected = null;
-    } else if (this.verb === 'look') {
+  /** Tap an item to look at it; drag it onto something to use it there. */
+  private makeDraggable(box: Phaser.GameObjects.Rectangle, id: string): void {
+    box.setInteractive({ useHandCursor: true, draggable: true });
+    box.on('pointerup', (p: Phaser.Input.Pointer) => {
+      if (this.dragItem || Math.hypot(p.upX - p.downX, p.upY - p.downY) > 12) return;
       this.say(ITEMS[id].look);
-    } else {
-      this.selected = id;
+    });
+    box.on('dragstart', (p: Phaser.Input.Pointer) => {
+      this.dragItem = id;
+      box.setFillStyle(COLORS.button, 0.4);
+      this.ghost = this.text(p.worldX, p.worldY, ITEMS[id].name, 13, COLORS.textOn)
+        .setBackgroundColor('#e0a84a')
+        .setPadding(5, 3, 5, 3)
+        .setOrigin(0.5, 1.2)
+        .setDepth(120);
+      this.updateSentence();
+    });
+    box.on('drag', (p: Phaser.Input.Pointer) => {
+      this.ghost?.setPosition(p.worldX, p.worldY);
+      this.hovered = p.worldY < ROOM_H ? this.hit(p.worldX, p.worldY) : null;
+      this.updateSentence();
+    });
+    box.on('dragend', (p: Phaser.Input.Pointer) => {
+      this.ghost?.destroy();
+      this.ghost = null;
+      this.dragItem = null;
+      box.setFillStyle(COLORS.button, 1);
+      if (this.leaving) return;
+      if (p.worldY < ROOM_H) {
+        const h = this.hit(p.worldX, p.worldY);
+        if (h) {
+          this.pending = { hotspot: h, action: 'item', item: id, readyAt: 0 };
+          this.lastTap = null;
+          this.walkTo(h.stand[0], h.stand[1]);
+        }
+      } else {
+        const other = state.inventory.find((_, i) => {
+          const [x, y, w, h] = this.slotRect(i);
+          return p.worldX >= x && p.worldX <= x + w && p.worldY >= y && p.worldY <= y + h;
+        });
+        if (other && other !== id) this.say("Those two don't go together.");
+      }
+      this.updateSentence();
+    });
+  }
+
+  // ---------------------------------------------------------------- hints
+
+  private buildHelpButton(): void {
+    const btn = this.add
+      .circle(HELP.x, HELP.y, HELP.r, COLORS.panel, 0.75)
+      .setStrokeStyle(1.5, COLORS.buttonOn, 0.9)
+      .setDepth(95)
+      .setInteractive({ useHandCursor: true });
+    this.text(HELP.x, HELP.y + 0.5, '?', 15, COLORS.speech).setOrigin(0.5).setDepth(96);
+    btn.on('pointerdown', () => (this.time.now < this.hintUntil ? this.hideHints() : this.showHints()));
+    this.hintG = this.add.graphics().setDepth(94);
+  }
+
+  /** Light up everything that can be clicked right now, with its name. */
+  private showHints(): void {
+    this.hideHints();
+    this.hintUntil = this.time.now + HINT_MS;
+    for (const h of this.visibleHotspots()) {
+      const [cx, cy] = this.hotspotCenter(h);
+      const label = this.text(cx, cy + 10, h.name, 11, COLORS.speech)
+        .setOrigin(0.5, 0)
+        .setStroke('#000000', 3)
+        .setDepth(94);
+      label.setX(Phaser.Math.Clamp(cx, label.width / 2 + 2, STAGE_W - label.width / 2 - 2));
+      if (label.y + label.height > ROOM_H - 2) label.setOrigin(0.5, 1).setY(cy - 10);
+      this.hintLabels.push(label);
     }
-    this.refreshPanel();
-    this.updateSentence();
+  }
+
+  private hideHints(): void {
+    this.hintUntil = 0;
+    this.hintLabels.forEach((l) => l.destroy());
+    this.hintLabels = [];
+    this.hintG?.clear();
+  }
+
+  private drawHints(time: number): void {
+    if (this.hintUntil === 0) return;
+    if (time >= this.hintUntil) {
+      this.hideHints();
+      return;
+    }
+    const left = this.hintUntil - time;
+    const fade = Math.min(1, left / 400);
+    const pulse = 0.5 + 0.5 * Math.sin(time / 140);
+    this.hintG.clear();
+    for (const h of this.visibleHotspots()) {
+      const [cx, cy] = this.hotspotCenter(h);
+      this.hintG.fillStyle(0xffd37a, (0.25 + 0.2 * pulse) * fade).fillCircle(cx, cy, 6 + 2 * pulse);
+      this.hintG.lineStyle(1.5, 0xffd37a, 0.9 * fade).strokeCircle(cx, cy, 6 + 2 * pulse);
+    }
+    this.hintLabels.forEach((l) => l.setAlpha(fade));
+  }
+
+  private visibleHotspots(): Hotspot[] {
+    return this.room.hotspots.filter((h) => !h.visible || h.visible());
+  }
+
+  private hotspotCenter(h: Hotspot): [number, number] {
+    const [x, y, w, hh] = h.area;
+    return [Phaser.Math.Clamp(x + w / 2, 10, STAGE_W - 10), Phaser.Math.Clamp(y + hh / 2, 10, ROOM_H - 10)];
   }
 
   private updateSentence(): void {
-    const target = this.pending?.hotspot ?? this.hovered;
+    const target = this.hovered ?? this.pending?.hotspot ?? null;
     let s: string;
-    if (this.selected) {
-      s = `Use ${ITEMS[this.selected].name} on ${target ? target.name : '…'}`;
+    if (this.dragItem) {
+      s = `Use ${ITEMS[this.dragItem].name} on ${target ? target.name : '…'}`;
+    } else if (target) {
+      s = target.exit ? `Go to ${target.name}` : target.name[0].toUpperCase() + target.name.slice(1);
     } else {
-      const v = VERBS.find((x) => x.id === this.verb)!;
-      s = target ? `${target.exit && this.verb !== 'look' ? 'Go to' : v.phrase} ${target.name}` : v.phrase;
+      s = HINT;
     }
-    this.sentence.setText(s);
+    this.sentence.setText(s).setAlpha(target || this.dragItem ? 1 : 0.55);
   }
 
   // ---------------------------------------------------------------- frame
@@ -360,7 +446,7 @@ export class RoomScene extends Phaser.Scene {
       this.moving = true;
     } else {
       this.moving = false;
-      if (this.pending && !this.leaving) {
+      if (this.pending && !this.leaving && this.time.now >= this.pending.readyAt) {
         const p = this.pending;
         this.pending = null;
         this.perform(p);
@@ -370,6 +456,7 @@ export class RoomScene extends Phaser.Scene {
     this.bg.clear();
     this.room.draw?.(this.bg, time);
     this.drawPlayer();
+    this.drawHints(time);
 
     // Speech floats above the player's head and stays on screen.
     const headY = this.pos.y - this.heroHeight();

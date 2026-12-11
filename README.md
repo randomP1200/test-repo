@@ -1,15 +1,16 @@
 # Adventure test
 
 A small point-and-click adventure engine test: TypeScript + [Phaser 4](https://phaser.io), built with [Vite](https://vite.dev).
-Two rooms, four verbs (Look, Take, Use, Talk), an inventory and one short puzzle. All art is placeholder shapes drawn in code.
+Three rooms, an inventory and one short puzzle. The first room (the Malmi station walkway) has a painted background and an animated character; the other two are placeholder shapes drawn in code.
 
 Works with mouse and touch. Best played in landscape on phones.
 
 ## How to play
 
-- Pick a verb, then tap something in the room. Tap the floor to walk.
-- To use an item: tap it in the inventory (with any verb except Look), then tap the target.
-- With **Look** selected, tapping an inventory item describes it.
+- **Tap** the floor to walk. Tap something to walk over and look at it. Tap a way out to leave.
+- **Double-tap** something to use it: pick it up, open it, talk to it, whatever makes sense.
+- **Drag** an item from the inventory onto something in the room to use it there. Tap an item to look at it.
+- The **?** button in the top-right corner (or the space bar) lights up everything you can click, with names, for a few seconds.
 - Progress is saved automatically in the browser. **Restart** starts over.
 
 ## Run it on your own computer
@@ -32,12 +33,13 @@ Add `?debug` to the address to see the clickable areas (green) and the walkable 
 | `src/data/rooms.ts` | The rooms: what's clickable, what it says, what it changes. Most game content goes here. |
 | `src/data/items.ts` | Inventory items. |
 | `src/state.ts` | Everything that changes during play (current room, flags, inventory), saved to the browser. |
-| `src/scenes/RoomScene.ts` | The engine: walking, verbs, inventory panel, speech, room changes. |
+| `src/scenes/RoomScene.ts` | The engine: walking, taps and double-taps, drag-and-drop inventory, hints, speech, room changes. |
+| `public/assets/` | Painted backgrounds and the character's sprite sheet. |
 | `src/config.ts` | Screen size. The game is designed on a 640×360 stage, drawn at 2× for sharpness. |
 
 ## Next steps
 
-- Replace placeholder art with painted backgrounds and sprites.
+- Replace the remaining placeholder art with painted backgrounds.
 - Walk areas as polygons instead of rectangles, and pathfinding around furniture.
 - Sound, music and dialogue trees.
 - Wrap for Android with Capacitor.

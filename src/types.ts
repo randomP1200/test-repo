@@ -1,7 +1,5 @@
 import type Phaser from 'phaser';
 
-export type Verb = 'look' | 'take' | 'use' | 'talk';
-
 /** What a hotspot says or does. A function can change the game state and return the line to say. */
 export type Reaction = string | (() => string);
 
@@ -10,7 +8,7 @@ export type Point = [x: number, y: number];
 
 export interface Hotspot {
   id: string;
-  /** Shown in the sentence line, e.g. "Look at grandfather clock". */
+  /** Shown in the sentence line and by the "?" hint button. */
   name: string;
   /** Clickable area on the 640x270 room. */
   area: Rect;
@@ -18,13 +16,13 @@ export interface Hotspot {
   stand: Point;
   /** Hide the hotspot until something has happened (e.g. an item appears). */
   visible?: () => boolean;
+  /** Single tap: walk over and comment on it. */
   look?: Reaction;
-  take?: Reaction;
+  /** Double tap: walk over and do the obvious thing (pick up, open, talk, press...). */
   use?: Reaction;
-  talk?: Reaction;
-  /** Reactions to using an inventory item on this hotspot, keyed by item id. */
+  /** Dragging an inventory item onto this hotspot, keyed by item id. */
   useItem?: Record<string, Reaction>;
-  /** Walking through this hotspot leads to another room. */
+  /** Tapping this hotspot walks the player out to another room. */
   exit?: { to: string; at: Point };
 }
 

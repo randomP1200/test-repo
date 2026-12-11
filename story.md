@@ -241,6 +241,17 @@ So the monks link the wine regions, the Templars and the Trappist breweries. I l
 - **Belgium:** Trappist abbeys such as Orval.
 - **Istanbul:** the Hagia Sophia and its Viking runes, following Harald Hardrada's trail. A possible finale.
 
+## Art direction
+
+- **Style:** hand-drawn 2D backgrounds, realistic places but drawn in a cartoon-like way, with bold ink outlines, slightly exaggerated shapes and dramatic lighting. Our own look, not a copy of any existing game.
+- **The mood changes along the journey:**
+  - **Helsinki:** dark and gloomy. Rain, dusk, cold fluorescent light, grime.
+  - **Norway:** a bit brighter.
+  - **Later (France and beyond):** the vibe changes again. To be decided.
+- **Concept art so far** (in `concept-art/`):
+  - `malmi-station-walkway.jpg`: the Malmi station overpass "tube", repainted from a photo. Horrible late-1980s architecture that hasn't been cleaned properly since it was built.
+  - `malmi-station-walkway-rain.jpg`: the same place, grimier and more dramatic, on a rainy evening. Fits Wednesday, when he has to take the bus in the rain.
+
 ## Design notes
 
 - **Puzzle structure (suggestion).** Avoid strict chains where you must do A, then B, then C. Give each area two or three puzzles that can be solved in any order, all needed for the area's main goal, so a stuck player can work on something else.

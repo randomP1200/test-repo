@@ -20,6 +20,8 @@ export interface Hotspot {
   look?: Reaction;
   /** Double tap: walk over and do the obvious thing (pick up, open, talk, press...). */
   use?: Reaction;
+  /** Double tap opens this conversation (an id in src/data/dialogues.ts) instead of `use`. */
+  talk?: string;
   /** Dragging an inventory item onto this hotspot, keyed by item id. */
   useItem?: Record<string, Reaction>;
   /** Tapping this hotspot walks the player out to another room. */
@@ -71,6 +73,40 @@ export interface Prop {
    */
   baseline?: number;
   visible?: () => boolean;
+}
+
+/**
+ * A conversation. The other person's lines are shown under their portrait;
+ * the player picks what to say from a list on the right.
+ */
+export interface Dialogue {
+  /** Name shown above their lines, e.g. "Courier". */
+  name: string;
+  /** Portrait image in public/assets/ (without .jpg), 800x400. */
+  portrait: string;
+  /** The node to start from. A function can pick a different one on later visits. */
+  start: string | (() => string);
+  nodes: Record<string, DialogueNode>;
+}
+
+export interface DialogueNode {
+  /** What they say, one line after another. */
+  say: string[];
+  /** What the player can answer. If empty, the conversation ends after `say`. */
+  choices: DialogueChoice[];
+}
+
+export interface DialogueChoice {
+  /** What the player says. Also the choice's id for `once`, so keep it unique within the dialogue. */
+  text: string;
+  /** Node to go to next. Leave out to end the conversation. */
+  next?: string;
+  /** Hide this choice once it has been picked. */
+  once?: boolean;
+  /** Only offer this choice when this returns true. */
+  show?: () => boolean;
+  /** Runs when the choice is picked, e.g. to set a flag or give an item. */
+  then?: () => void;
 }
 
 export interface Item {

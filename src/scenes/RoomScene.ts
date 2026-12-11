@@ -4,23 +4,12 @@ import { ROOMS } from '../data/rooms';
 import { ITEMS } from '../data/items';
 import { state, save, resetState, hadSave } from '../state';
 import type { Hotspot, Point, Prop, Reaction, Room } from '../types';
+import { COLORS, FONT } from '../ui';
 
 const DEFAULT_LOOK = ['Nothing special about it.', "It's exactly what it looks like."];
 const DEFAULT_USE = ["I can't think of anything to do with that.", 'Nothing happens.', "I'd rather not."];
 const HINT = 'Tap to walk or look  ·  double-tap to use  ·  drag items onto things';
 
-const COLORS = {
-  panel: 0x1b1726,
-  button: 0x2e2840,
-  buttonOn: 0xe0a84a,
-  edge: 0x4b4366,
-  text: '#e8e2d0',
-  textOn: '#1b1726',
-  sentence: '#9fd3ff',
-  speech: '#ffd37a',
-};
-
-const FONT = 'Georgia, "Times New Roman", serif';
 const HERO_FIGURE_H = 300; // figure height inside a hero.png frame
 const HERO_FOOT_PAD = 3; // empty pixels under the feet in each frame
 const HERO_IDLE = 8;
@@ -288,6 +277,9 @@ export class RoomScene extends Phaser.Scene {
       return;
     } else if (action === 'look') {
       reaction = h.look ?? Phaser.Utils.Array.GetRandom(DEFAULT_LOOK);
+    } else if (h.talk) {
+      this.openDialogue(h.talk);
+      return;
     } else {
       reaction = h.use ?? Phaser.Utils.Array.GetRandom(DEFAULT_USE);
     }
@@ -299,6 +291,19 @@ export class RoomScene extends Phaser.Scene {
     this.refreshPanel();
     this.updateSentence();
     this.say(line);
+  }
+
+  /** Pause the room and open the conversation screen on top of it. */
+  private openDialogue(id: string): void {
+    this.speechUntil = 0;
+    this.hideHints();
+    this.setInventory(false);
+    this.scene.pause();
+    this.scene.launch('dialogue', { id });
+    this.scene.get('dialogue').events.once('dialogue-closed', () => {
+      this.scene.resume();
+      this.refreshPanel();
+    });
   }
 
   private goToRoom(to: string, at: Point, quick = false): void {

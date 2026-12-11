@@ -212,7 +212,7 @@ const passage: Room = {
     {
       id: 'courier', name: 'courier', area: [138, 132, 112, 82], stand: [262, 226],
       look: 'A Mol7 courier, sitting on the wet floor like the floor owes him money.',
-      use: '"Rough night?" He doesn\'t look up. "Don\'t."',
+      talk: 'courier',
     },
     {
       id: 'toTube', name: 'tube', area: [0, 232, 64, 38], stand: [24, 258],

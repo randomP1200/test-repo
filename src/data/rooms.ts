@@ -165,11 +165,11 @@ const passage: Room = {
   bounds: (y) => [350 - (y - 120) * 2.77 + 8, 385 + (y - 120) * 0.79 - 28],
   perspective: { horizon: 115, scale: 1.18 },
   spawn: [40, 256],
-  obstacles: [[72, 182, 180, 44]], // the courier's legs and his bag
+  obstacles: [[72, 182, 168, 44]], // the courier's legs and his bag
   props: [
     // The bag goes with the player while they do his deliveries.
     { key: 'passage-bag', x: 68.5, y: 159, baseline: 226, visible: bagHere },
-    { key: 'passage-courier', x: 133.5, y: 125, baseline: 212 },
+    { key: 'passage-courier', x: 138.5, y: 141, baseline: 211 },
   ],
 
   hotspots: [
@@ -215,7 +215,7 @@ const passage: Room = {
       use: '"Hands off the bag." He didn\'t even look up. Okay. Noted.',
     },
     {
-      id: 'courier', name: 'courier', area: [138, 132, 112, 82], stand: [262, 226],
+      id: 'courier', name: 'courier', area: [140, 144, 98, 74], stand: [252, 226],
       look: 'A Mol7 courier, sitting on the wet floor like the floor owes him money.',
       talk: 'courier',
       useItem: {

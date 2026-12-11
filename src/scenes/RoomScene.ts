@@ -8,6 +8,7 @@ import { COLORS, FONT } from '../ui';
 import { asset } from '../assets';
 import { Weather } from './weather';
 import { bringToLife, lifePictures, type Tick } from './life';
+import { Wanderer, walkerPictures } from './walkers';
 
 const DEFAULT_LOOK = ['Nothing special about it.', "It's exactly what it looks like."];
 const DEFAULT_USE = ["I can't think of anything to do with that.", 'Nothing happens.', "I'd rather not."];
@@ -65,6 +66,9 @@ export function queueGameAssets(load: Phaser.Loader.LoaderPlugin): void {
     for (const p of r.props ?? []) {
       for (const key of [p.key, ...lifePictures(p.life)]) load.image(`prop-${key}`, asset(`${key}.png`));
     }
+    for (const w of r.walkers ?? []) {
+      for (const key of walkerPictures(w)) load.image(`prop-${key}`, asset(`${key}.png`));
+    }
   }
 }
 
@@ -99,6 +103,7 @@ export class RoomScene extends Phaser.Scene {
   /** Waypoints still to walk after `target`, e.g. around a pillar. */
   private route: Point[] = [];
   private props: { prop: Prop; img: Phaser.GameObjects.Image }[] = [];
+  private wanderers: Wanderer[] = [];
   /** Props that move, run every frame. */
   private lives: Tick[] = [];
   private weather: Weather | null = null;
@@ -227,6 +232,7 @@ export class RoomScene extends Phaser.Scene {
 
     this.lives = this.props.flatMap(({ prop, img }) => bringToLife(this, img, prop) ?? []);
     this.weather = this.room.rain ? new Weather(this, this.room.rain, this.room.perspective) : null;
+    this.wanderers = (this.room.walkers ?? []).map((w) => new Wanderer(this, w, (y) => this.heightAt(y), this.weather));
     // Every other frame of the walk, a boot comes down: splash, out in the rain.
     this.hero.on(
       Phaser.Animations.Events.ANIMATION_UPDATE,
@@ -319,6 +325,12 @@ export class RoomScene extends Phaser.Scene {
   }
 
   private hit(x: number, y: number): Hotspot | null {
+    // People walking about are in front of the room's things; the nearest one first.
+    const people = this.wanderers.map((w) => w.hotspot).sort((a, b) => b.stand[1] - a.stand[1]);
+    for (const h of people) {
+      const [hx, hy, hw, hh] = h.area;
+      if (x >= hx && x <= hx + hw && y >= hy && y <= hy + hh) return h;
+    }
     // Later hotspots sit on top of earlier ones.
     for (let i = this.room.hotspots.length - 1; i >= 0; i--) {
       const h = this.room.hotspots[i];
@@ -848,7 +860,7 @@ export class RoomScene extends Phaser.Scene {
   }
 
   private visibleHotspots(): Hotspot[] {
-    return this.room.hotspots.filter((h) => !h.visible || h.visible());
+    return [...this.room.hotspots.filter((h) => !h.visible || h.visible()), ...this.wanderers.map((w) => w.hotspot)];
   }
 
   private hotspotCenter(h: Hotspot): [number, number] {
@@ -908,6 +920,7 @@ export class RoomScene extends Phaser.Scene {
     this.parked?.img.setVisible(parkedHere);
     this.parked?.shadow.setVisible(parkedHere);
     for (const tick of this.lives) tick(time, this.pos);
+    for (const w of this.wanderers) w.update(time, dt, this.pending?.hotspot === w.hotspot, this.pos);
     this.bg.clear();
     this.room.draw?.(this.bg, time);
     this.drawPlayer();
@@ -926,8 +939,7 @@ export class RoomScene extends Phaser.Scene {
     if (this.debugG) {
       this.debugG.clear();
       this.debugG.lineStyle(1, 0x00ff88, 0.9);
-      for (const h of this.room.hotspots) {
-        if (h.visible && !h.visible()) continue;
+      for (const h of this.visibleHotspots()) {
         this.debugG.strokeRect(...h.area);
       }
       const w = this.room.walk;

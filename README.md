@@ -1,7 +1,7 @@
 # Adventure test
 
 A small point-and-click adventure engine test: TypeScript + [Phaser 4](https://phaser.io), built with [Vite](https://vite.dev).
-Six places painted from photos of Malmi (the station walkway, the stairwell behind its staff door, the passage towards Malmintori, the front of the Malmintori shopping centre, Ala-Malmintori outside Malmin Nova, and Ravintola Makalu), an animated character, rain that falls and splashes under your boots outdoors, people who move (a courier rocking with his hurt ankle, a smoker, a drinker, a twitchy guy who keeps looking over his shoulder, and a hooded ghost whose eyes follow you), an umbrella to pick up, and a first quest: help the injured Mol7 courier in the passage by riding his e-bike to Makalu and doing his deliveries, and split the pay. The three guys outside Malmintori will talk to you, too: the shirtless one in the flaming beanie, the old roadie, and the gopnik, who only speaks Russian.
+Six places painted from photos of Malmi (the station walkway, the stairwell behind its staff door, the passage towards Malmintori, the front of the Malmintori shopping centre, Ala-Malmintori outside Malmin Nova, and Ravintola Makalu) and one in Kallio (Piritori, where zombie-like people shuffle round the square; open it with `?room=piritori`, as the story doesn't get there yet), an animated character, rain that falls and splashes under your boots outdoors, people who move (a courier rocking with his hurt ankle, a smoker, a drinker, a twitchy guy who keeps looking over his shoulder, and a hooded ghost whose eyes follow you), an umbrella to pick up, and a first quest: help the injured Mol7 courier in the passage by riding his e-bike to Makalu and doing his deliveries, and split the pay. The three guys outside Malmintori will talk to you, too: the shirtless one in the flaming beanie, the old roadie, and the gopnik, who only speaks Russian.
 
 Works with mouse and touch. Best played in landscape on phones.
 
@@ -28,7 +28,7 @@ Then open the address it prints. `npm run dev` also prints a network address you
 
 Add `?debug` to the address to see the clickable areas (green), the walkable floor (pink and yellow) and obstacles (orange).
 
-Add `?intro` to play the intro even with a saved game, or `?intro=7.5` to stop it 7.5 seconds in (to look at one moment of the dive).
+Add `?room=piritori` (or any room's id) to start in that room. Add `?intro` to play the intro even with a saved game, or `?intro=7.5` to stop it 7.5 seconds in (to look at one moment of the dive).
 
 ## Where things are
 
@@ -45,6 +45,7 @@ Add `?intro` to play the intro even with a saved game, or `?intro=7.5` to stop i
 | `src/scenes/DeliveryScene.ts` | The delivery run on the courier's phone, in the Mol7 app. |
 | `src/scenes/weather.ts` | Rain outdoors: falling streaks, ripples on the wet ground, drips off awnings, and splashes under the player's boots. |
 | `src/scenes/life.ts` | People who move: the courier rocking, the smoker, the drinker, the twitchy one, and the ghost's eyes. |
+| `src/scenes/walkers.ts` | People who walk round a room on their own, like the shamblers on Piritori, with a hotspot that follows them. |
 | `public/assets/` | Painted backgrounds, props (with extra poses for the people who move), the character's sprite sheets (walking, and pedalling the e-bike) and the parked e-bike. |
 | `src/config.ts` | Screen size. The game is designed on a 640×270 stage (the shape of a phone held sideways), drawn at 2× for sharpness. |
 

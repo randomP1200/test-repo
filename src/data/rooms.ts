@@ -584,4 +584,107 @@ const makalu: Room = {
   ],
 };
 
-export const ROOMS: Record<string, Room> = { tube, stairs, passage, malmintori, square, makalu };
+// Piritori (Vaasanaukio), the square by Sörnäinen metro in Kallio, painted from a photo:
+// Vaasanhalli on the left, the metro's round air vent in the middle, the metro entrance on the
+// right, and an old person's rollator abandoned in the foreground. Bleaker and dirtier than
+// Malmi. People shuffle round it like zombies: scenery with a line each (story.md, act 1).
+// The story doesn't get here yet; ?room=piritori starts here.
+const piritori: Room = {
+  id: 'piritori',
+  name: 'Piritori',
+  background: 'piritori',
+  walk: { left: 2, right: 636, top: 166, bottom: 266 },
+  // The market hall's shop fronts slant away on the left; the metro pavilion stands at the back right.
+  bounds: (y) => [y < 200 ? ((200 - y) / 35) * 235 : 2, y < 183 ? 460 : 636],
+  perspective: { horizon: 128, scale: 0.6 },
+  spawn: [590, 254],
+  obstacles: [
+    [224, 168, 86, 38], // the planters
+    [310, 158, 66, 12], // the air vent
+    [368, 214, 74, 50], // the rollator: nobody gets behind it
+    [113, 225, 8, 5], // the cycle lane sign's pole
+    [532, 231, 10, 6], // the ticket post
+  ],
+  props: [
+    { key: 'piri-bikesign', x: 115, y: 111, baseline: 229 },
+    { key: 'piri-crossing', x: 405, y: 118, baseline: 270 },
+    { key: 'piri-paypost', x: 528, y: 164, baseline: 235 },
+  ],
+  walkers: [
+    {
+      id: 'shambler', name: 'man in a hood', steps: ['piri-hood-a', 'piri-hood-b'],
+      route: [[30, 232], [180, 218], [330, 214], [350, 190], [455, 188]], back: true, speed: 0.3,
+      look: "Grey face, mouth hanging open, arms dangling. He doesn't know where he is. Or what year it is.",
+      use: '"Hey, you okay?" He keeps shuffling. I\'m not sure he heard me. I\'m not sure he hears anything.',
+    },
+    {
+      id: 'puffer', name: 'woman in a pink jacket', steps: ['piri-puffer-a', 'piri-puffer-b'],
+      route: [[600, 205], [480, 195], [380, 178], [330, 175], [470, 190], [560, 240]], speed: 0.35,
+      look: "Clutching a plastic bag like it's the last thing she owns. Maybe it is.",
+      use: '"Excuse me..." She flinches, hugs the bag tighter and shuffles on.',
+    },
+    {
+      id: 'oldman', name: 'old man with a bottle', steps: ['piri-coat-a', 'piri-coat-b'],
+      route: [[20, 248], [110, 236], [190, 252], [250, 240], [200, 226]], back: true, speed: 0.22, rest: [1500, 5000],
+      look: 'A long coat, a bottle in a paper bag, and a nose like a stop light. He\'s been walking in circles since before I got here.',
+      use: '"Evening." He raises the bottle to me, solemn as a priest, and staggers on.',
+    },
+    {
+      id: 'kid', name: 'kid with a backpack', steps: ['piri-cap-a', 'piri-cap-b'],
+      route: [[630, 252], [520, 246], [455, 205], [340, 212], [250, 222], [150, 214]], back: true, speed: 0.5, rest: [0, 1200],
+      look: "Twitchy kid with a backpack, eyes on the ground. He's looking for something. Or someone.",
+      use: '"Hey." "Not buying, not selling," he mutters, without looking up.',
+    },
+  ],
+  rain: { ground: [[0, 160, 640, 110]] },
+
+  hotspots: [
+    {
+      id: 'hall', name: 'Vaasanhalli', area: [150, 82, 100, 82], stand: [210, 214],
+      look: 'Vaasanhalli. A market hall, supposedly. A kebab place, a shop where everything costs a euro, and a lot of shutters.',
+      use: "Nothing in there I can afford that I'd want to eat.",
+    },
+    {
+      id: 'pawn', name: 'pawnshop', area: [0, 112, 72, 88], stand: [60, 222],
+      look: "A pawnshop. Loans, buying, selling. If I owned anything worth pawning, I wouldn't be out on seven fifty.",
+      use: "Closed. Thankfully. I'd only be tempted to pawn my phone.",
+    },
+    {
+      id: 'sleepingBag', name: 'sleeping bag', area: [82, 182, 36, 16], stand: [110, 212],
+      look: "A soggy sleeping bag against the wall. Somebody's bed tonight, rain or not.",
+      use: "Not mine. And whoever's it is, they're coming back for it.",
+    },
+    {
+      id: 'litter', name: 'cardboard', area: [100, 222, 72, 42], stand: [180, 250],
+      look: "Flattened cardboard, broken glass, cans, a syringe cap. Piritori's welcome mat.",
+      use: 'No deposit cans. And I\'m not putting my hand anywhere near the rest of it.',
+    },
+    {
+      id: 'planters', name: 'planters', area: [228, 170, 78, 34], stand: [268, 214],
+      look: 'Planters. The flowers died months ago. Now they\'re bins.',
+      use: "I'm not digging through that.",
+    },
+    {
+      id: 'vent', name: 'air vent', area: [314, 128, 60, 38], stand: [344, 174],
+      look: "A big concrete drum covered in tags, breathing warm air out of the metro. Smells like the underground.",
+      use: "Warm. For a second I get why people sleep next to it.",
+    },
+    {
+      id: 'street', name: 'Vaasankatu', area: [262, 122, 48, 44], stand: [290, 172],
+      look: "Vaasankatu, up that way. Jomppe's bar is somewhere along there.",
+      use: "Jomppe's waiting somewhere up Vaasankatu. I should go and find him.",
+    },
+    {
+      id: 'metro', name: 'Sörnäinen metro', area: [465, 128, 175, 52], stand: [500, 192],
+      look: 'Sörnäinen metro. Warm, bright, and nobody in there waiting for a train.',
+      use: "I came on the bus. Seven fifty doesn't stretch to the metro as well.",
+    },
+    {
+      id: 'rollator', name: 'rollator', area: [386, 215, 38, 50], stand: [404, 268],
+      look: "Somebody's rollator, standing in the rain with nobody anywhere near it. I don't want to know.",
+      use: "Not mine to take. Whoever it belongs to needs it more than I do. Hopefully they're coming back for it.",
+    },
+  ],
+};
+
+export const ROOMS: Record<string, Room> = { tube, stairs, passage, malmintori, square, makalu, piritori };

@@ -238,6 +238,7 @@ Inside Malmin Nova, heard from by the restrooms:
 
 Two rooms:
 - **Piritori**, the square by Sörnäinen metro. Busy, people everywhere, drug deals going on in plain sight. Like Ala-Malmintori's ghosts, the people are scenery with a line or two each. A parking warden is working this end, bored, with a rain cover over her ticket machine.
+  - In the test game (painted from a Street View capture): Vaasanhalli and a pawnshop on the left, the metro's round air vent and the dead planters in the middle, the metro entrance on the right, Vaasankatu leading off up the middle. Bleaker and dirtier than Malmi: cardboard, broken glass, a soggy sleeping bag. An old person's rollator stands abandoned in the rain in the foreground, nobody anywhere near it. Four zombie-like people shuffle round the square on their own: a grey-faced man in a hood with his mouth hanging open, a woman in a pink puffer jacket clutching a plastic bag, an old man with a bottle in a paper bag, and a twitchy kid with a backpack. Each has a line; they stop while the main character comes over. Not reachable in the story yet (the bus isn't built); `?room=piritori` starts there. The parking warden and the gopnik cameo aren't in yet.
 - **Vaasankatu**, outside Iltakoulu: the door, the bouncer, and the bouncer's car parked right in front. Iltakoulu's awning is torn, so the bouncer stands in the rain, soaked. A BMW badge keychain hangs out of his chest pocket.
 
 Two ways in. Either one works on its own, so a player who never picked up the umbrella isn't stuck:
@@ -465,6 +466,7 @@ So the monks link the wine regions, the Templars and the Trappist breweries. I l
   - `malmintori-front.jpg`: the Malmintori shopping centre's front entrance on a rainy evening. The three guys by the doors were added to the game as separate pictures.
   - `ala-malmintori.jpg`: Ala-Malmintori from the corner of Makalu's building on a rainy evening, with Malmin Nova at the far end, the hooded ghost on a granite bench, and CIN-CIN's terrace.
   - `makalu.jpg`: Ravintola Makalu's front on Pekanraitti.
+  - `kallio-piritori.jpg`: Piritori by Sörnäinen metro on a rainy evening, dirtier than Malmi, with the abandoned rollator in the foreground.
   - `malmintori-beanie-guy.jpg`: sketch of the beanie guy outside Malmintori in the rain: skeleton-thin, pale and scabby, shirtless, a sly gap-toothed grin over sport sunglasses slid down his nose, flame beanie.
   - `malmintori-gopnik.jpg`: sketch of the gopnik in his squat: blue three-stripe tracksuit, buzz cut, a cigarette cupped in his hand, a face like a quarry wall and ice-cold eyes.
   - `malmintori-roadie.jpg`: sketch of the roadie: greasy hair, scuffed face, scar on the forehead, green bomber with the Motörhead and Nuclear Assault patches, a can in his hand.

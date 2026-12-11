@@ -95,6 +95,8 @@ export interface Room {
    * painted background (flickering lights, rain).
    */
   draw?: (g: Phaser.GameObjects.Graphics, time: number) => void;
+  /** People walking around the room on their own (src/scenes/walkers.ts). */
+  walkers?: Walker[];
   /** Pictures on top of the background: things that can disappear, or that the player walks behind. */
   props?: Prop[];
   /** Floor areas the player walks around instead of through, e.g. the foot of a pillar. */
@@ -132,6 +134,30 @@ export interface Prop {
 }
 
 /** Ways a prop moves. The other pictures are image files in public/assets/ like the prop's own. */
+/**
+ * Someone walking around a room on their own: scenery with a line or two. Tapping them works
+ * like a hotspot that goes where they go.
+ */
+export interface Walker {
+  id: string;
+  name: string;
+  /**
+   * Pictures in public/assets/ (without .png), one per footfall, facing right with the feet on
+   * the bottom edge. A full-grown figure is 300 pixels tall in them, as in hero.png.
+   */
+  steps: string[];
+  /** The points they walk between, round and round. */
+  route: Point[];
+  /** Walk the route there and back instead of round in a loop. */
+  back?: boolean;
+  /** Walking speed against the player's. Default 0.4: a shuffle. */
+  speed?: number;
+  /** How long they sometimes stand still at a corner, in ms. */
+  rest?: [min: number, max: number];
+  look?: Reaction;
+  use?: Reaction;
+}
+
 export type Life =
   /**
    * Follows the player with his eyes, turning his head like an owl. `turn` lists the head

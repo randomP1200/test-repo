@@ -6,8 +6,8 @@ import { COLORS, FONT } from '../ui';
 // The delivery run on the courier's phone, played out in the Mol7 app instead
 // of in rooms of their own. Four orders from Ravintola Makalu, then the app asks
 // for a selfie to check that the account holder is the one riding, and the
-// account gets paused. Opened from the far end of the tube (rooms.ts) while the
-// player has his phone and bag.
+// account gets paused. Opened from Makalu's door (rooms.ts) while the player
+// has his phone and bag.
 //
 //   +-----------------------+-----------+-----------------+
 //   |                       | MOL7  €€€ |                 |
@@ -107,8 +107,8 @@ export class DeliveryScene extends Phaser.Scene {
     cam.centerOn(STAGE_W / 2, STAGE_H / 2);
     cam.setBackgroundColor('#000000');
 
-    // The tube, dimmed, behind the phone.
-    this.add.image(0, 0, 'bg-tube').setOrigin(0).setDisplaySize(STAGE_W, STAGE_H);
+    // Makalu, dimmed, behind the phone.
+    this.add.image(0, 0, 'bg-makalu').setOrigin(0).setDisplaySize(STAGE_W, STAGE_H);
     this.add.rectangle(0, 0, STAGE_W, STAGE_H, 0x0b0a12, 0.78).setOrigin(0);
 
     const g = this.add.graphics();
@@ -149,7 +149,7 @@ export class DeliveryScene extends Phaser.Scene {
 
   private plan(): void {
     const think = (s: string, wait = 1600 + s.length * 40): Step => ({ run: () => this.think(s), wait });
-    this.steps.push(think('Bike unlocked. Bag on my back. Right, app. What have you got?', 2600));
+    this.steps.push(think('Momos in the bag, bag on my back, bike unlocked. Right, app. What have you got?', 2800));
 
     ORDERS.forEach((o, i) => {
       this.steps.push({ run: () => this.addCard(o), wait: 1300 });

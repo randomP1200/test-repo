@@ -63,10 +63,10 @@ Puzzle ideas for getting the bus fare (suggestions):
 - **Ask Veijo for a small advance.** Veijo agrees only if he does something first: sort out a delivery, deal with a difficult customer, or recommend the right wine for someone's dinner. The wine recommendation would introduce his beer and wine knowledge, which matters later in the game.
 - **Borrow from a coworker or a neighbour**, who wants a favour in return.
 - **Return his own empties** at the store's bottle machine, which of course is jammed.
-- **The Mol7 courier (in the test game).** In the passage from Malmi station towards Malmintori, a food courier sits on the floor with a twisted ankle. He's a young man from India; for realism, since most food couriers in Helsinki come from South Asia. He slipped on the stairs on his way to pick up the day's last delivery from the main character's favourite Nepalese restaurant, **Ravintola Makalu**. Makalu is outside Malmin Nova, right by Malmitalo: on the other side of the train tracks from Malmintori, so the way there is through the tube and down the stairs at its far end.
+- **The Mol7 courier (in the test game).** In the passage from Malmi station towards Malmintori, a food courier sits on the floor with a twisted ankle. He's a young man from India; for realism, since most food couriers in Helsinki come from South Asia. He slipped on the stairs on his way to pick up the day's last delivery from the main character's favourite Nepalese restaurant, **Ravintola Makalu**. Makalu is outside Malmin Nova, right by Malmitalo: on the other side of the train tracks from Malmintori, so the way there is through the tube, down the stairs at its far end to Ala-Malmintori, and through the passage to Pekanraitti.
   - The puzzle takes a stand on couriers' lousy pay and conditions. The courier has no work insurance because he "is not an employee", so he has to keep working on the busted ankle or lose his flat.
   - How it plays: after hearing about the ankle, the order and the insurance, the main character offers to do the delivery. The courier thinks it over, then agrees to split the pay fifty-fifty and hands over his phone (logged into the Mol7 app) and his bag; his bike is chained at the bottom of the stairs.
-  - The deliveries play out on the phone, in the Mol7 app, since the delivery addresses don't have rooms: four orders from Makalu (Pihlajamäki, Tapanila, Ala-Malmi, Pukinmäki), 15 € in all, no tips. Then the app asks for a selfie to check that the account holder is the one doing the deliveries. The face doesn't match, and the account is paused.
+  - Makalu's door starts the run: the order is picked up there. The deliveries play out on the phone, in the Mol7 app, since the delivery addresses don't have rooms: four orders from Makalu (Pihlajamäki, Tapanila, Ala-Malmi, Pukinmäki), 15 € in all, no tips. Then the app asks for a selfie to check that the account holder is the one doing the deliveries. The face doesn't match, and the account is paused.
   - Back in the passage, he hands back the phone and bag, and they split the 15 €: 7,50 € each. That's enough for the bus to Kallio and back, and the friend he meets there buys the beer. The courier is left with a paused account and a call to Partner Support, on a busted ankle.
   - Later, the main character could put him in a shopping trolley and roll him back to his bike.
 - Two or three of these, solvable in any order, make a good first puzzle.
@@ -75,7 +75,9 @@ Puzzle ideas for getting the bus fare (suggestions):
 Possible locations: Veijon Viini ja Kalja, his flat, the stairwell and neighbours, Malmi station, the shopping centre, the old Malmi airport.
 
 Malmi station as built so far in the test game, and what's planned:
-- **The tube** (the overpass), leading to Malmin Nova at its far end; Ravintola Makalu is down there, by Malmitalo. Its staff door goes down to the **stairwell** (umbrella in the bin).
+- **The tube** (the overpass), leading to Malmin Nova at its far end. Its staff door goes down to the **stairwell** (umbrella in the bin).
+- **Ala-Malmintori**, the square at the bottom of the stairs from the tube's far end, outside Malmin Nova's main entrance. The local drunks and junkies hang around the stone benches in the middle, as they do in real life: shaggy, rough, rain-soaked. They're scenery with a line or two each, not people to talk to. A passage at the near end of the square leads to Pekanraitti.
+- **Ravintola Makalu** on Pekanraitti, by Malmitalo: a decent, cared-for little Nepalese place (warm light, white tablecloths, prayer flags) on the ground floor of a grimy block of flats, next to an empty shop. The courier's pickup.
 - **The passage towards Malmintori**, at the tube's near end: the Mol7 courier. A jab at the authorities in the knitted things left on the windowsills: the old ladies who sold socks and mittens there were kicked out for not having a permit.
 - **Malmintori's front entrance**, at the end of the passage. Three guys hang around the doors in the rain, smoking and drinking beer: a gopnik in a full three-stripe tracksuit and white sneakers with a buzz cut, in a slav squat; a guy with long greasy hair, a green bomber jacket, ripped jeans and boots; and a skinny guy with no shirt, a black flame-pattern beanie, early-2000s sport sunglasses and sweatpants, barefoot because he sold his shoes. Their part in the puzzles is still open.
 - **Planned:** the area between the two tubes, with a kiosk, a pub and a fruit and veg stand; and the inside of Malmintori.
@@ -267,6 +269,8 @@ So the monks link the wine regions, the Templars and the Trappist breweries. I l
   - `malmi-station-stairwell.jpg`: the stairwell behind the tube's staff door. Graffiti, one warm lamp, an umbrella in the bin.
   - `malmi-station-passage.jpg`: the passage at the near end of the tube, towards Malmintori, with the Mol7 courier and his bag.
   - `malmintori-front.jpg`: the Malmintori shopping centre's front entrance on a rainy evening. The three guys by the doors were added to the game as separate pictures.
+  - `ala-malmintori.jpg`: Ala-Malmintori and the Malmin Nova entrance on a rainy evening, with the regulars around the benches.
+  - `makalu.jpg`: Ravintola Makalu's front on Pekanraitti.
 
 ## Design notes
 

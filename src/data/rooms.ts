@@ -51,17 +51,9 @@ const tube: Room = {
       use: "It's well out of reach. And fixing lights isn't in my job description.",
     },
     {
-      id: 'farEnd', name: 'far end', area: [308, 104, 42, 24], stand: [318, 171],
-      look: () =>
-        flag('gotJob') && !flag('deliveriesDone')
-          ? "Down the stairs at the far end, past Malmin Nova. Makalu is right by Malmitalo. The momos won't wait."
-          : 'The other end of the tube. Stairs down to the buses, and the long way home.',
-      use: () =>
-        flag('deliveriesDone') && !flag('paid')
-          ? "I've done my rounds. Time to give the man his phone back."
-          : "The long way home, on foot, in this rain? I'll find another way.",
-      // With the courier's phone and bag: the delivery run, played out in the Mol7 app.
-      cutscene: { key: 'deliveries', when: () => flag('gotJob') && !flag('deliveriesDone') },
+      id: 'farEnd', name: 'stairs to Malmin Nova', area: [308, 104, 42, 24], stand: [318, 171],
+      exit: { to: 'square', at: [10, 206] },
+      look: 'The other end of the tube. Stairs down to Ala-Malmintori and Malmin Nova.',
     },
     {
       id: 'rightWindows', name: 'windows', area: [428, 36, 212, 97], stand: [405, 205],
@@ -307,4 +299,191 @@ const malmintori: Room = {
   ],
 };
 
-export const ROOMS: Record<string, Room> = { tube, stairs, passage, malmintori };
+// Ala-Malmintori, the square outside Malmin Nova's main entrance, at the bottom of
+// the stairs from the tube's far end. Painted from a photo
+// (concept-art/ala-malmintori.jpg). The square's regulars are painted into the
+// background: they're scenery to look at and poke, not people to talk to.
+const square: Room = {
+  id: 'square',
+  name: 'Ala-Malmintori',
+  background: 'square',
+  walk: { left: 4, right: 636, top: 196, bottom: 262 },
+  // The planters in both front corners: keep out of them.
+  bounds: (y) => (y > 214 ? [84, 505] : [4, 636]),
+  perspective: { horizon: 180, scale: 1.61 },
+  spawn: [460, 258],
+  // The long bench and the regulars around the benches behind it, as one block:
+  // the player always passes in front of them.
+  obstacles: [[86, 194, 326, 58]],
+  props: [
+    { key: 'square-bench', x: 81.5, y: 204.5, baseline: 251 },
+    { key: 'square-benchR', x: 482, y: 179, baseline: 221 },
+    { key: 'square-planter', x: 0, y: 217.5, baseline: 275 },
+    { key: 'square-right', x: 508.5, y: 0, baseline: 275 },
+  ],
+
+  hotspots: [
+    {
+      id: 'novaSign', name: 'Malmin Nova', area: [80, 48, 98, 38], stand: [60, 206],
+      look: 'Malmin Nova. "New Malmi". It was new once.',
+      use: 'I could go and stand inside where it\'s dry. Then the guard would come and stand next to me.',
+    },
+    {
+      id: 'novaDoors', name: 'Malmin Nova entrance', area: [76, 135, 106, 47], stand: [60, 206],
+      look: 'Glass doors, warm light, the smell of a bakery that closed an hour ago.',
+      use: () =>
+        flag('paid')
+          ? "Seven fifty and a beer waiting in Kallio. I'm not spending it in there."
+          : 'Not tonight. Nothing in there for a guy with zero euros.',
+    },
+    {
+      id: 'supermarket', name: 'supermarket', area: [238, 77, 90, 58], stand: [430, 250],
+      look: 'The supermarket. Fluorescent lights and three kinds of rye bread.',
+      use: "With zero euros I'd just be window shopping. With a basket.",
+    },
+    {
+      id: 'street', name: 'street', area: [408, 133, 68, 49], stand: [450, 206],
+      look: 'The street runs on between the blocks of flats. Nothing for me that way tonight.',
+      use: 'Not that way. Kallio is the other direction, and so is my bus.',
+    },
+    {
+      id: 'pub', name: 'pub', area: [521, 151, 77, 30], stand: [560, 206],
+      look: 'The pub under the flats. Every chair has a regular, and every regular has a chair.',
+      use: "If I go in there, I'm not coming out before closing time. And I can't pay.",
+    },
+    {
+      id: 'flats', name: 'block of flats', area: [480, 0, 118, 145], stand: [560, 206],
+      look: 'Eight floors of balconies. Half of them are storage, the other half are smoking rooms.',
+      use: "I don't know anyone up there. And nobody's buzzing in a wet stranger at this hour.",
+    },
+    {
+      id: 'bench', name: 'stone bench', area: [82, 205, 118, 45], stand: [140, 260],
+      look: 'A stone bench. Cold, wet, and decorated with cigarette butts.',
+      use: 'Sit on a wet stone bench in this weather? I want to get to Kallio, not to the doctor.',
+    },
+    {
+      id: 'planterL', name: 'planter', area: [0, 175, 75, 95], stand: [86, 260],
+      look: 'The flowers gave up sometime in October. The cans keep coming.',
+      use: 'Nothing in there but dead stalks and an empty can. Not even a deposit one.',
+    },
+    {
+      id: 'planterR', name: 'planter', area: [510, 212, 80, 58], stand: [498, 252],
+      look: 'Another planter full of dead stalks. Malmi\'s winter garden.',
+      use: 'I poke around in the dirt. Cigarette butts. I stop poking around in the dirt.',
+    },
+    // The regulars, from left to right. Not people to talk to: a line each.
+    {
+      id: 'beard', name: 'bearded man', area: [181, 156, 50, 80], stand: [206, 258],
+      look: "A beard you could lose a sandwich in. He's been staring at the same can for a while.",
+      use: '"Got a euro?" he asks. "I was about to ask you the same thing." He nods. Fair.',
+    },
+    {
+      id: 'drinker', name: 'man with a can', area: [232, 150, 55, 76], stand: [258, 258],
+      look: 'Head back, can up, like it\'s a sunny terrace and not a rainy Wednesday.',
+      use: '"Cheers," he says, raising the can. I raise an empty hand back.',
+    },
+    {
+      id: 'hood', name: 'hooded guy', area: [276, 155, 36, 62], stand: [294, 258],
+      look: "Thin as a rake, nodding off on the bench. He's breathing. The guy in the parka keeps an eye on him.",
+      use: "I'll let him sleep. Whatever he's on, it's taking him somewhere warmer than this.",
+    },
+    {
+      id: 'parka', name: 'man in a parka', area: [328, 130, 32, 93], stand: [344, 258],
+      look: 'Parka, hands in pockets, half an eye on the sleeping one. The square\'s own night watchman.',
+      use: '"Nothing to see here," he says. He\'s right, to be fair.',
+    },
+    {
+      id: 'coat', name: 'man in a long coat', area: [367, 128, 43, 120], stand: [430, 250],
+      look: 'Long coat, cigarette, and the look of a man who has watched every bus in Malmi leave without him.',
+      use: '"Got a smoke?" "Don\'t smoke." "Smart. Got a euro, then?" "Not that smart."',
+    },
+    {
+      id: 'toStation', name: 'stairs to the station', area: [0, 140, 22, 76], stand: [8, 206],
+      exit: { to: 'tube', at: [318, 171] },
+      look: 'Back up the stairs to the station.',
+    },
+    {
+      id: 'toMakalu', name: 'passage to Pekanraitti', area: [380, 254, 125, 16], stand: [460, 262],
+      exit: { to: 'makalu', at: [622, 228] },
+      // Behind the viewer, at the near edge of the square (clear of the Inventory tab).
+      look: 'The passage to Pekanraitti, behind me. Makalu is right through there.',
+    },
+  ],
+};
+
+// Pekanraitti, by Malmitalo: Ravintola Makalu, a decent little Nepalese place on
+// the ground floor of a grimy block. Painted from a photo (concept-art/makalu.jpg).
+// The courier's pickup: with his phone, the door starts the delivery run.
+const makalu: Room = {
+  id: 'makalu',
+  name: 'Ravintola Makalu',
+  background: 'makalu',
+  walk: { left: 4, right: 636, top: 224, bottom: 262 },
+  // The door is about 2.1 m tall; eye level is about 1.6 m up the wall.
+  perspective: { horizon: 165, scale: 0.85 },
+  spawn: [600, 240],
+  obstacles: [[16, 222, 18, 10]], // the sign pole
+  props: [{ key: 'makalu-pole', x: 16.5, y: 58.5, baseline: 231 }],
+
+  hotspots: [
+    {
+      id: 'door', name: 'Makalu', area: [131, 143, 45, 61], stand: [152, 230],
+      look: () =>
+        flag('gotJob') && !flag('deliveriesDone')
+          ? 'Makalu. Somewhere in there a bag of momos is waiting for a courier. Me, apparently.'
+          : flag('paid')
+            ? "Makalu. Next payday I'm coming back and ordering the whole menu."
+            : 'Ravintola Makalu. Best momos in Malmi. Warm light, white tablecloths. And me out here, broke.',
+      use: () =>
+        flag('deliveriesDone') && !flag('paid')
+          ? "I've done my rounds. Time to give the man his phone back."
+          : flag('paid')
+            ? 'Seven fifty gets me a bus to Kallio and back, or half a plate of momos. Kallio it is.'
+            : "Not with zero euros. I'd just stand there breathing in the garlic naan.",
+      // With the courier's phone and bag: pick up the order and do the run, in the Mol7 app.
+      cutscene: { key: 'deliveries', when: () => flag('gotJob') && !flag('deliveriesDone') },
+    },
+    {
+      id: 'awning', name: 'awning', area: [92, 100, 160, 42], stand: [170, 232],
+      look: 'Ravintola Makalu. Named after a Himalayan mountain. The building has been going downhill instead.',
+      use: "It keeps the rain off the doorstep. Not off me, I'm standing in the wrong place.",
+    },
+    {
+      id: 'windowL', name: 'window', area: [92, 143, 38, 51], stand: [110, 232],
+      look: 'A painting of snowy peaks, and an empty table with a white tablecloth. Somebody irons those.',
+      use: 'I could press my face to the glass. I have some dignity left. Some.',
+    },
+    {
+      id: 'windowR', name: 'window', area: [183, 141, 63, 46], stand: [215, 232],
+      look: 'Prayer flags, mountain pictures, white tablecloths. The only thing on this street that anybody looks after.',
+      use: 'The tables are empty. Everyone orders in, in this weather. Through Mol7, probably.',
+    },
+    {
+      id: 'menu', name: 'menu board', area: [188, 186, 26, 30], stand: [204, 232],
+      look: 'Momos, thali, chicken tikka, mango lassi. My stomach just growled at a blackboard.',
+      use: "Reading the menu doesn't fill you up. I've tried.",
+    },
+    {
+      id: 'emptyShop', name: 'empty shop', area: [331, 123, 229, 75], stand: [440, 232],
+      look: 'An empty shop, to let since forever. Somebody\'s tag on the glass is the newest thing on this street.',
+      use: 'Locked. Nothing inside but dust and a pile of junk mail.',
+    },
+    {
+      id: 'building', name: 'block of flats', area: [141, 0, 400, 98], stand: [340, 232],
+      look: 'Rust-red tiles, streaks of grime, cracks in the concrete. Built to last, and it is lasting. Barely.',
+      use: 'Up there someone is having a warm dinner. Probably momos.',
+    },
+    {
+      id: 'sign', name: 'sign', area: [12, 26, 79, 53], stand: [50, 240],
+      look: 'A parking sign with its own solar panel. In Helsinki. In winter.',
+      use: "Out of reach. And it's not doing anything anyway.",
+    },
+    {
+      id: 'toSquare', name: 'Ala-Malmintori', area: [598, 96, 42, 120], stand: [624, 228],
+      exit: { to: 'square', at: [460, 258] },
+      look: 'The passage back to Ala-Malmintori.',
+    },
+  ],
+};
+
+export const ROOMS: Record<string, Room> = { tube, stairs, passage, malmintori, square, makalu };

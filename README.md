@@ -1,7 +1,7 @@
 # Adventure test
 
 A small point-and-click adventure engine test: TypeScript + [Phaser 4](https://phaser.io), built with [Vite](https://vite.dev).
-Four rooms painted from photos of Malmi (the station walkway, the stairwell behind its staff door, the passage towards Malmintori, and the front of the Malmintori shopping centre), an animated character, an umbrella to pick up, and a first quest: help the injured Mol7 courier in the passage by doing his deliveries, and split the pay.
+Six places painted from photos of Malmi (the station walkway, the stairwell behind its staff door, the passage towards Malmintori, the front of the Malmintori shopping centre, Ala-Malmintori outside Malmin Nova, and Ravintola Makalu), an animated character, an umbrella to pick up, and a first quest: help the injured Mol7 courier in the passage by doing his deliveries, and split the pay.
 
 Works with mouse and touch. Best played in landscape on phones.
 

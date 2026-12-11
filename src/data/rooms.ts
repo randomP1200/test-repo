@@ -706,37 +706,38 @@ const piritori: Room = {
 
 // Vaasankatu, looking up the street from the corner of Piritori, painted from a photo: the
 // balcony block and the bollards on the left, the cobbled crossing, and Ravintola Iltakoulu on the
-// right, its door just past the terrace tables. The bouncer stands in the doorway in the rain,
-// trying to smoke. His tuned car is parked in the street right in front, back wheels on the
-// crossing. The people from Piritori wander up here too.
+// right. From the corner inwards: the bar's big window, its second window with the terrace
+// tables, the door, then two more windows. The bouncer stands by the door in the rain, trying to
+// smoke. His tuned car is parked nose out on the side street right under the big window, its
+// front on the crossing. The people from Piritori wander up here too.
 const vaasankatu: Room = {
   id: 'vaasankatu',
   name: 'Vaasankatu',
   background: 'vaasankatu',
-  walk: { left: 2, right: 636, top: 160, bottom: 266 },
+  walk: { left: 2, right: 636, top: 150, bottom: 266 },
   // The shops' wall on the left; the bar's building on the right.
-  bounds: (y) => [Math.max(2, 250 - (y - 165) * 8), y < 186 ? 400 + (y - 166) * 10 : 636],
-  perspective: { horizon: 148, scale: 1.2 },
+  bounds: (y) => [Math.max(2, 280 - (y - 150) * 12), y < 186 ? 400 + (y - 150) * 6.7 : 636],
+  perspective: { horizon: 136, scale: 1 },
   spawn: [40, 255],
   obstacles: [
-    [500, 196, 140, 20], // the car
-    [380, 160, 66, 15], // the terrace tables and chairs
-    [292, 158, 18, 6], // the planters
-    [349, 158, 18, 6],
-    [469, 170, 18, 6], // the bouncer
+    [455, 198, 150, 22], // the car
+    [452, 150, 40, 13], // the terrace tables and chairs
+    [296, 148, 16, 5], // the planters
+    [350, 148, 16, 5],
+    [450, 164, 22, 5], // the bouncer
   ],
   props: [
-    { key: 'vaasa-car', x: 494, y: 144.25, baseline: 214 },
-    { key: 'vaasa-bouncer', x: 471, y: 143, baseline: 175 },
+    { key: 'vaasa-car', x: 442.8, y: 147.9, baseline: 214 },
+    { key: 'vaasa-bouncer', x: 446, y: 116, baseline: 168 },
   ],
   walkers: [
-    { ...KALLIO.shambler, route: [[60, 250], [200, 215], [280, 175], [330, 165]], back: true },
-    { ...KALLIO.puffer, route: [[330, 170], [360, 190], [450, 200], [560, 255]], back: true },
-    { ...KALLIO.oldman, route: [[40, 200], [130, 192], [220, 182]], back: true },
+    { ...KALLIO.shambler, route: [[60, 250], [200, 215], [280, 175], [320, 155]], back: true },
+    { ...KALLIO.puffer, route: [[330, 160], [360, 180], [420, 190], [430, 240], [560, 255]], back: true },
+    { ...KALLIO.oldman, route: [[40, 182], [130, 176], [220, 170]], back: true },
     { ...KALLIO.kid, route: [[630, 262], [480, 240], [320, 248], [150, 262]], back: true },
-    { ...KALLIO.bikeguy, route: [[120, 262], [300, 230], [320, 180], [310, 166]], back: true },
+    { ...KALLIO.bikeguy, route: [[120, 262], [300, 230], [330, 180], [320, 158]], back: true },
   ],
-  rain: { ground: [[0, 155, 640, 115]] },
+  rain: { ground: [[0, 145, 640, 125]] },
 
   hotspots: [
     {
@@ -745,36 +746,45 @@ const vaasankatu: Room = {
       look: 'Back down to Piritori.',
     },
     {
-      id: 'upStreet', name: 'Vaasankatu', area: [270, 118, 80, 40], stand: [315, 166],
+      id: 'upStreet', name: 'Vaasankatu', area: [270, 110, 70, 38], stand: [305, 156],
       look: 'Vaasankatu goes on up the hill. A bar on every corner, and none of them will let me in without ID either.',
       use: "Jomppe's in Iltakoulu. Not up there.",
     },
     {
-      id: 'bollards', name: 'bollards', area: [165, 185, 80, 85], stand: [250, 250],
+      id: 'bollards', name: 'bollards', area: [165, 185, 85, 85], stand: [260, 250],
       look: 'Granite bollards, so nobody parks on the pavement. So they park on the crossing instead.',
       use: "They're not going anywhere. Neither am I, apparently.",
     },
     {
-      id: 'sign', name: 'Iltakoulu sign', area: [515, 95, 58, 28], stand: [455, 190],
+      id: 'oldDoor', name: 'wooden door', area: [596, 126, 44, 50], stand: [560, 232],
+      look: "Somebody's front door. Not the bar's. Nobody's getting in that way either.",
+    },
+    {
+      id: 'sign', name: 'Iltakoulu sign', area: [510, 92, 54, 26], stand: [470, 190],
       look: "Ravintola Iltakoulu. Night school. Jomppe's in there somewhere, buying beers I can't get to.",
     },
     {
-      id: 'terrace', name: 'terrace', area: [378, 145, 70, 32], stand: [410, 185],
+      id: 'window', name: "Iltakoulu's window", area: [462, 100, 102, 46], stand: [470, 190],
+      look: 'Steamed-up windows, warm light, people in there laughing at something. Jomppe could be any of them.',
+      use: 'I knock on the glass. Nobody looks up.',
+    },
+    {
+      id: 'terrace', name: 'terrace', area: [470, 148, 24, 18], stand: [480, 180],
       look: "The terrace. Chairs tipped against the tables, nobody's drinking outside tonight.",
       use: 'Sitting out here in this? I came for the inside.',
     },
     {
-      id: 'car', name: 'black car', area: [496, 152, 144, 62], stand: [470, 228],
-      look: "A tuned BMW, parked in the street with its back wheels on the crossing, right in front of the door. Lowered, black rims, freshly waxed. The rain beads up on it like it's too good to get wet.",
-      use: "I'm not touching that. Somebody would come out of nowhere and break my arm.",
-    },
-    {
-      id: 'door', name: 'Iltakoulu', area: [472, 118, 24, 52], stand: [455, 190],
+      id: 'door', name: 'Iltakoulu', area: [435, 122, 16, 36], stand: [432, 172],
       look: "Iltakoulu's door, propped open. Warm light, the noise of a full bar, and Jomppe somewhere inside.",
       use: 'The bouncer steps across the doorway. "ID."',
     },
     {
-      id: 'bouncer', name: 'bouncer', area: [468, 142, 18, 33], stand: [452, 190],
+      id: 'car', name: 'black car', area: [448, 152, 156, 70], stand: [430, 226],
+      look: "A tuned BMW, parked nose out on the corner, its front wheels on the crossing, right in front of the bar. Lowered, black rims, freshly waxed. The rain beads up on it like it's too good to get wet.",
+      use: "I'm not touching that. Somebody would come out of nowhere and break my arm.",
+    },
+    {
+      id: 'bouncer', name: 'bouncer', area: [446, 116, 28, 52], stand: [436, 182],
       look: "Built like a fridge, soaked like a sponge. A dead cigarette droops off his lip: he's been trying to smoke out here all night. A car key hangs off his belt, its fob facing out. He wants people to see that.",
       use: () => {
         if (flag('askedBouncer')) return '"I\'m twenty." "And I\'m a ballerina. ID."';

@@ -1,5 +1,5 @@
 import type { Room } from '../types';
-import { flag, setFlag, give } from '../state';
+import { flag, setFlag, give, has } from '../state';
 import { rect } from './paint';
 
 // ---------------------------------------------------------------------------
@@ -9,6 +9,13 @@ import { rect } from './paint';
 
 /** The courier's bag sits beside him, except while the player has it. */
 const bagHere = (): boolean => !flag('gotJob') || flag('paid');
+
+/**
+ * The courier's e-bike stands outside Malmin Nova until the player rides it to Makalu,
+ * and is back there once the deliveries are done.
+ */
+const bikeAtNova = (): boolean => !flag('bikeOut') || flag('deliveriesDone');
+const bikeAtMakalu = (): boolean => flag('bikeOut') && !flag('deliveriesDone');
 
 // The Malmi station overpass, painted from a photo (concept-art/malmi-station-walkway-rain.jpg).
 // Floor edges and the vanishing point were measured from the painting.
@@ -231,6 +238,8 @@ const passage: Room = {
           flag('deliveriesDone') ? "I'd better tell him what happened first." : "He lent me that for a reason. Makalu's waiting.",
         mol7bag: () =>
           flag('deliveriesDone') ? "I'd better tell him what happened first." : "He lent me that for a reason. Makalu's waiting.",
+        bikekeys: () =>
+          flag('deliveriesDone') ? "I'd better tell him what happened first." : "He lent me those for a reason. Makalu's waiting.",
         cash: "He's broke too. Let him keep his own half.",
       },
     },
@@ -352,6 +361,8 @@ const square: Room = {
   ],
   // Not under the arcade on the left: that's dry.
   rain: { ground: [[205, 150, 335, 30], [100, 180, 540, 90], [0, 190, 100, 80]] },
+  // The courier's e-bike, on its kickstand right outside the Nova doors, pointing the way to Makalu.
+  bike: { at: [225, 170], facing: -1, here: bikeAtNova },
 
   hotspots: [
     {
@@ -434,12 +445,45 @@ const square: Room = {
       exit: { to: 'makalu', at: [622, 228] },
       look: "Round the corner of Makalu's building, to Pekanraitti.",
     },
+    // With his keys, a double tap gets on and rides round the corner to Makalu.
+    {
+      id: 'ebike', name: 'e-bike', area: [204, 143, 42, 28], stand: [252, 171],
+      visible: bikeAtNova,
+      look: () =>
+        flag('paid')
+          ? "His bike, back where he left it. He'll have to hop over and get it on that ankle."
+          : flag('deliveriesDone')
+            ? 'Back outside Nova, locked, and not a scratch on it. Which is more than I can say for my legs.'
+            : flag('gotJob')
+              ? "The courier's e-bike: matte black, heavy, and a battery the size of a brick. I've got the keys."
+              : "A black e-bike on its kickstand, with a ring lock through the back wheel and a phone holder on the handlebar. Somebody's work bike.",
+      use: () =>
+        flag('paid')
+          ? "Not my bike. And I've done my shift."
+          : flag('deliveriesDone')
+            ? "I'm done riding for today. He needs his keys back."
+            : 'Locked, with a ring lock through the back wheel. And not mine to ride.',
+      useItem: { bikekeys: "I'm done riding for today. He needs his keys back." },
+      ride: {
+        when: () => has('bikekeys') && !flag('bikeOut'),
+        key: 'bikekeys',
+        line: 'Small key for the ring lock, big one for the battery. Click, click. Right: Makalu.',
+        then: () => setFlag('bikeOut'),
+        // Across the square and round the corner of Makalu's building...
+        path: [[160, 186], [100, 204], [30, 222], [-50, 228]],
+        to: 'makalu',
+        // ...and in along Pekanraitti, to the door.
+        arrive: [[690, 236], [380, 232], [262, 228]],
+        getOff: [208, 231],
+        arrived: "Makalu. Bike's parked, and somewhere in there a bag of momos is waiting.",
+      },
+    },
   ],
 };
 
 // Pekanraitti, by Malmitalo: Ravintola Makalu, a decent little Nepalese place on
 // the ground floor of a grimy block. Painted from a photo (concept-art/makalu.jpg).
-// The courier's pickup: with his phone, the door starts the delivery run.
+// The courier's pickup: with his phone, and his e-bike parked outside, the door starts the delivery run.
 const makalu: Room = {
   id: 'makalu',
   name: 'Ravintola Makalu',
@@ -452,6 +496,8 @@ const makalu: Room = {
   spawn: [600, 240],
   obstacles: [[16, 222, 18, 10]], // the sign pole
   props: [{ key: 'makalu-pole', x: 16.5, y: 58.5, baseline: 231 }],
+  // Where the player parks the courier's e-bike, by the door.
+  bike: { at: [262, 228], facing: -1, here: bikeAtMakalu },
   rain: {
     ground: [[0, 212, 640, 58]],
     drips: [{ x1: 94, x2: 251, y: 145, floor: 220 }], // off the front of the awning
@@ -467,13 +513,20 @@ const makalu: Room = {
             ? "Makalu. Next payday I'm coming back and ordering the whole menu."
             : 'Ravintola Makalu. Best momos in Malmi. Warm light, white tablecloths. And me out here, broke.',
       use: () =>
-        flag('deliveriesDone') && !flag('paid')
-          ? "I've done my rounds. Time to give the man his phone back."
-          : flag('paid')
-            ? 'Seven fifty gets me a bus to Kallio and back, or half a plate of momos. Kallio it is.'
-            : "Not with zero euros. I'd just stand there breathing in the garlic naan.",
-      // With the courier's phone and bag: pick up the order and do the run, in the Mol7 app.
-      cutscene: { key: 'deliveries', when: () => flag('gotJob') && !flag('deliveriesDone') },
+        flag('gotJob') && !flag('deliveriesDone')
+          ? "Four deliveries on foot, in this rain? His bike's outside Nova. That's what the keys are for."
+          : flag('deliveriesDone') && !flag('paid')
+            ? "I've done my rounds. Time to give the man his phone back."
+            : flag('paid')
+              ? 'Seven fifty gets me a bus to Kallio and back, or half a plate of momos. Kallio it is.'
+              : "Not with zero euros. I'd just stand there breathing in the garlic naan.",
+      // With the courier's phone, bag and bike: pick up the order and do the run, in the Mol7 app.
+      // Afterwards the bike goes back to Nova, and the game cuts straight to the courier.
+      cutscene: {
+        key: 'deliveries',
+        when: () => flag('gotJob') && flag('bikeOut') && !flag('deliveriesDone'),
+        then: { to: 'passage', at: [252, 226], face: -1 },
+      },
     },
     {
       id: 'awning', name: 'awning', area: [92, 100, 160, 42], stand: [170, 232],
@@ -514,6 +567,12 @@ const makalu: Room = {
       id: 'toSquare', name: 'Ala-Malmintori', area: [598, 96, 42, 120], stand: [624, 228],
       exit: { to: 'square', at: [20, 224] },
       look: 'The passage back to Ala-Malmintori.',
+    },
+    {
+      id: 'ebike', name: 'e-bike', area: [225, 179, 74, 50], stand: [306, 232],
+      visible: bikeAtMakalu,
+      look: "His e-bike, parked by Makalu's door. Momos first, then the rounds.",
+      use: 'The bike can wait. The momos are inside.',
     },
   ],
 };

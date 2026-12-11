@@ -61,8 +61,8 @@ const ORDERS: Order[] = [
   },
 ];
 
-/** Said in the room after the phone is put away. */
-const AFTER = 'Fifteen euros for four deliveries in the rain. Time to give him his phone back.';
+/** Said back at the courier's side, where the game cuts to after the phone is put away (rooms.ts). */
+const AFTER = "Bike's back outside Nova, locked. Fifteen euros for four runs in the rain. Time to give him his things back.";
 
 const euros = (v: number): string => `${v.toFixed(2).replace('.', ',')} €`;
 

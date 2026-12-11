@@ -1,5 +1,5 @@
 import type { Dialogue, DialogueChoice } from '../types';
-import { flag, setFlag, give, remove } from '../state';
+import { flag, setFlag, give, remove, has } from '../state';
 
 // ---------------------------------------------------------------------------
 // Conversations. Each node is what the other person says, followed by what the
@@ -10,11 +10,13 @@ import { flag, setFlag, give, remove } from '../state';
 // The Mol7 courier in the Malmintori passage (story.md, act 1). He twisted his
 // ankle on the way to the last pickup of the day, and as a "partner", not an
 // employee, he has no insurance. The player offers to ride for him: he hands
-// over his phone and bag, the player does a few deliveries until the app wants
-// a selfie, and they split the 15 € fifty-fifty.
+// over his phone, his bag and the keys to his e-bike (parked outside Malmin
+// Nova), the player rides to Makalu and does a few deliveries until the app
+// wants a selfie, and they split the 15 € fifty-fifty.
 //
-// Visits go: first/again (talk) -> deal (after the offer) -> working (while
-// riding) -> payout (after the deliveries) -> after.
+// Visits go: first/again (talk) -> deal (after the offer) -> working (before
+// setting off) / bikeAway (bike left at Makalu) -> payout (after the
+// deliveries) -> after.
 const courierTopics: DialogueChoice[] = [
   { text: 'Rough night?', once: true, next: 'ankle', then: () => setFlag('courierAnkle') },
   {
@@ -55,6 +57,7 @@ const courier: Dialogue = {
   start: () => {
     if (flag('paid')) return 'after';
     if (flag('deliveriesDone')) return 'payout';
+    if (flag('bikeOut')) return 'bikeAway';
     if (flag('gotJob')) return 'working';
     if (flag('courierOffer')) return 'deal';
     const first = !flag('metCourier');
@@ -74,8 +77,8 @@ const courier: Dialogue = {
     order: {
       say: [
         'Last pickup of the day. Makalu, the Nepalese place by Malmitalo.',
-        'Other side of the tracks. I was on my way down the stairs when it happened.',
-        "It's ready by now. Getting cold. And I'm sitting here.",
+        "I'd left the bike outside Malmin Nova and run one down to the buses on foot. Quicker through the station.",
+        "That's when the stairs got me. Makalu's order is ready by now. Getting cold. And I'm sitting here.",
       ],
       choices: courierTopics,
     },
@@ -114,8 +117,8 @@ const courier: Dialogue = {
       say: [
         'Okay. I thought about it.',
         "You ride, we split whatever the app pays. Fifty-fifty.",
-        "Phone's logged in. My bike's chained at the bottom of the stairs, other end of the tube. Code's 0-7-0-7.",
-        'Down the stairs, across Ala-Malmintori, round the corner to Pekanraitti. Makalu is right by Malmitalo.',
+        "Phone's logged in. My bike's outside Malmin Nova, other end of the tube. Black e-bike, ring lock on the back wheel.",
+        'Across Ala-Malmintori, round the corner to Pekanraitti. Makalu is right by Malmitalo.',
       ],
       choices: [
         {
@@ -124,6 +127,7 @@ const courier: Dialogue = {
           then: () => {
             give('phone');
             give('mol7bag');
+            give('bikekeys');
             setFlag('gotJob');
           },
         },
@@ -133,6 +137,7 @@ const courier: Dialogue = {
     think: { say: ["Don't think too long. The momos won't."], choices: [] },
     handover: {
       say: [
+        'Keys. Small one for the lock, big one for the battery.',
         "Don't drop the phone. Don't eat the food.",
         'And if the app asks for anything weird, just... keep riding.',
       ],
@@ -142,21 +147,32 @@ const courier: Dialogue = {
       say: ['Why are you still here? The momos are getting cold.'],
       choices: [
         { text: 'Where was Makalu again?', next: 'directions' },
+        // Only for a game saved before the bike had keys.
+        { text: 'You never gave me the bike keys.', show: () => !has('bikekeys'), next: 'keys', then: () => give('bikekeys') },
         { text: 'On my way.' },
       ],
     },
     directions: {
       say: [
-        'Other end of the tube, down the stairs to Ala-Malmintori, round the corner to Pekanraitti. Makalu is right by Malmitalo.',
-        'Bike code 0-7-0-7. Go.',
+        'My bike is outside Malmin Nova, other end of the tube. Ride across Ala-Malmintori, round the corner to Pekanraitti.',
+        'Makalu is right by Malmitalo. Go.',
       ],
       choices: [],
+    },
+    keys: { say: ["Didn't I? Here. Small one for the lock, big one for the battery."], choices: [] },
+    bikeAway: {
+      say: ['You left my bike outside Makalu? In Malmi? Go back before somebody rides off with it.'],
+      choices: [{ text: 'On my way.' }],
     },
 
     // ---- back from the deliveries
     payout: {
-      say: ["You're back. And?"],
-      choices: [{ text: 'Four deliveries. Then the app wanted a selfie.', next: 'selfie' }],
+      say: ["You're back. How's my bike?"],
+      choices: [{ text: 'Locked up outside Nova. Not a scratch.', next: 'rounds' }],
+    },
+    rounds: {
+      say: ['Good. And the deliveries?'],
+      choices: [{ text: 'Four. Then the app wanted a selfie.', next: 'selfie' }],
     },
     selfie: {
       say: [
@@ -167,11 +183,12 @@ const courier: Dialogue = {
       ],
       choices: [
         {
-          text: 'Fifteen euros, before it froze.',
+          text: 'Fifteen euros, before it froze. Here, your phone and your keys.',
           next: 'split',
           then: () => {
             remove('phone');
             remove('mol7bag');
+            remove('bikekeys');
             give('cash');
             setFlag('paid');
           },

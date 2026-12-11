@@ -13,6 +13,10 @@ export const ITEMS: Record<string, Item> = {
     name: 'Mol7 bag',
     look: 'The Mol7 bag. Big enough to sleep in, and it smells of every dinner it has ever carried.',
   },
+  bikekeys: {
+    name: 'bike keys',
+    look: 'His bike keys, on a ring with a tiny plastic momo. The small one opens the ring lock, the big one the battery.',
+  },
   cash: {
     name: '7,50 €',
     look: "Seven euros fifty. Enough for the bus to Kallio and back. The beer's on my friend.",

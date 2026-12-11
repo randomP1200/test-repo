@@ -29,8 +29,44 @@ export interface Hotspot {
   /**
    * Double tap plays a full-screen scene instead of `use` while `when` is true,
    * e.g. the delivery run on the courier's phone. `key` is the Phaser scene key.
+   * With `then`, the player doesn't come back here afterwards: the game cuts
+   * straight to that room, with the player standing at `at` facing `face`.
    */
-  cutscene?: { key: string; when: () => boolean };
+  cutscene?: { key: string; when: () => boolean; then?: { to: string; at: Point; face: -1 | 1 } };
+  /** Double tap, or dragging `ride.key` onto it, gets on the bike and rides off (while `ride.when()`). */
+  ride?: Ride;
+}
+
+/**
+ * Riding the courier's e-bike out of one room and into another. The player can't
+ * steer: the bike follows `path` out of the room, and `arrive` into the next one.
+ */
+export interface Ride {
+  when: () => boolean;
+  /** Dragging this item onto the bike also sets off, e.g. its keys. */
+  key?: string;
+  /** Said while unlocking it. */
+  line?: string;
+  /** Runs on getting on, e.g. a flag that moves the parked bike to the other room. */
+  then?: () => void;
+  /** From the bike's spot through this room; the last point is off the edge. */
+  path: Point[];
+  /** The next room, and the way in there: from off the edge to where the bike stops (its `bike.at`). */
+  to: string;
+  arrive: Point[];
+  /** Where the player stands after getting off, next to the bike. */
+  getOff: Point;
+  /** Said after getting off. */
+  arrived?: string;
+}
+
+/** The courier's e-bike standing in a room, on its kickstand. */
+export interface ParkedBike {
+  /** On the floor, halfway between the wheels. */
+  at: Point;
+  /** 1: the front wheel is on the right; -1: on the left. */
+  facing: -1 | 1;
+  here: () => boolean;
 }
 
 export interface Room {
@@ -65,6 +101,8 @@ export interface Room {
   intro?: string;
   /** Outdoors: animated rain over the room, and splashes on its wet ground. */
   rain?: Rain;
+  /** Where the courier's e-bike stands in this room, while it's here. */
+  bike?: ParkedBike;
   hotspots: Hotspot[];
 }
 

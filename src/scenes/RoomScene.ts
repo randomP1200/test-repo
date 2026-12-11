@@ -3,7 +3,7 @@ import { STAGE_W, STAGE_H, ROOM_H, RENDER_SCALE } from '../config';
 import { ROOMS } from '../data/rooms';
 import { ITEMS } from '../data/items';
 import { state, save, resetState, hadSave } from '../state';
-import type { Hotspot, Point, Prop, Reaction, Rect, Room } from '../types';
+import type { Hotspot, Point, Prop, Reaction, Rect, Ride, Room } from '../types';
 import { COLORS, FONT } from '../ui';
 import { asset } from '../assets';
 import { Weather } from './weather';
@@ -17,6 +17,13 @@ const HERO_FIGURE_H = 300; // figure height inside a hero.png frame
 const HERO_FOOT_PAD = 3; // empty pixels under the feet in each frame
 const HERO_IDLE = 8;
 const STRIDE = 1.15; // body heights walked per second
+// The e-bike pictures (hero-ebike.png, 8 frames of pedalling, and ebike.png, parked) are
+// 302x302 in the same units as hero.png, so they scale with the room like the hero does.
+// Their bottom edge is just under the tyres, and they're centred between the wheels.
+const BIKE_SIZE = 302;
+const BIKE_FOOT = 300.9 / BIKE_SIZE;
+const BIKE_LENGTH = 0.95; // the bike's length, in the hero's heights
+const RIDE_STRIDE = 2.5; // body heights ridden per second, at full speed
 const INV_SLOTS = 8;
 const PANEL_H = 74; // the inventory drawer
 const TAB = { w: 96, h: 18 }; // the "Inventory" tab at the bottom centre
@@ -34,10 +41,25 @@ interface Pending {
 
 interface SceneData {
   spawn?: Point;
+  /** Which way the player faces on arrival; by default, towards the middle of the room. */
+  face?: -1 | 1;
   message?: string;
   fresh?: boolean;
   /** Arrived by a triple tap: fade in quickly too. */
   quick?: boolean;
+  /** Arriving on the bike: ride in from `spawn` along `path`, then get off at `getOff`. */
+  ride?: { path: Point[]; getOff: Point; arrived?: string };
+}
+
+/** On the bike, on the way somewhere. Nothing else can happen until it gets there. */
+interface Riding {
+  /** Points still to ride through. */
+  path: Point[];
+  /** When it set off: the bike picks up speed. */
+  since: number;
+  /** Brake into the last point, instead of riding on out of the room at full speed. */
+  stop: boolean;
+  done: () => void;
 }
 
 export class RoomScene extends Phaser.Scene {
@@ -45,6 +67,14 @@ export class RoomScene extends Phaser.Scene {
   private bg!: Phaser.GameObjects.Graphics;
   private hero!: Phaser.GameObjects.Sprite;
   private shadow!: Phaser.GameObjects.Ellipse;
+  /** The player on the courier's e-bike, and the bike when it's parked here. */
+  private rider!: Phaser.GameObjects.Sprite;
+  private parked: { img: Phaser.GameObjects.Image; shadow: Phaser.GameObjects.Ellipse } | null = null;
+  private mounted = false;
+  private riding: Riding | null = null;
+  /** Unlocking or riding the bike: taps and drags are ignored. */
+  private busy = false;
+  private nextSpray = 0;
   private debugG: Phaser.GameObjects.Graphics | null = null;
 
   private pos = { x: 0, y: 0 };
@@ -98,10 +128,17 @@ export class RoomScene extends Phaser.Scene {
     this.hintLabels = [];
     this.invObjects = [];
     this.invOpen = false;
+    this.parked = null;
+    this.mounted = false;
+    this.riding = null;
+    this.busy = false;
+    this.nextSpray = 0;
   }
 
   preload(): void {
     this.load.spritesheet('hero', asset('hero.png'), { frameWidth: 146, frameHeight: 306 });
+    this.load.spritesheet('hero-ebike', asset('hero-ebike.png'), { frameWidth: BIKE_SIZE, frameHeight: BIKE_SIZE });
+    this.load.image('ebike', asset('ebike.png'));
     for (const r of Object.values(ROOMS)) {
       if (r.background) this.load.image(`bg-${r.background}`, asset(`${r.background}.jpg`));
       for (const p of r.props ?? []) {
@@ -140,15 +177,38 @@ export class RoomScene extends Phaser.Scene {
         repeat: -1,
       });
     }
+    if (!this.anims.exists('pedal')) {
+      this.anims.create({
+        key: 'pedal',
+        frames: this.anims.generateFrameNumbers('hero-ebike', { start: 0, end: 7 }),
+        frameRate: 10,
+        repeat: -1,
+      });
+    }
+    const bike = this.room.bike;
+    if (bike) {
+      const [bx, by] = bike.at;
+      const h = this.heightAt(by);
+      this.parked = {
+        img: this.add
+          .image(bx, by, 'ebike')
+          .setOrigin(0.5, BIKE_FOOT)
+          .setScale(h / HERO_FIGURE_H)
+          .setFlipX(bike.facing < 0)
+          .setDepth(10 + by / 1000),
+        shadow: this.add.ellipse(bx, by, h * BIKE_LENGTH, h * 0.06, 0x000000, 0.3).setDepth(10 + by / 1000 - 0.0001),
+      };
+    }
     this.shadow = this.add.ellipse(0, 0, 10, 3, 0x000000, 0.35);
     this.hero = this.add.sprite(0, 0, 'hero', HERO_IDLE).setOrigin(0.5, 1 - HERO_FOOT_PAD / 306);
+    this.rider = this.add.sprite(0, 0, 'hero-ebike', 0).setOrigin(0.5, BIKE_FOOT).setVisible(false);
     if (new URLSearchParams(location.search).has('debug')) this.debugG = this.add.graphics().setDepth(50);
 
     const [sx, sy] = this.initData.spawn ?? this.room.spawn;
     this.pos = { x: sx, y: sy };
     this.target = { x: sx, y: sy };
     this.route = [];
-    this.facing = sx > STAGE_W / 2 ? -1 : 1;
+    this.facing = this.initData.face ?? (sx > STAGE_W / 2 ? -1 : 1);
 
     this.lives = this.props.flatMap(({ prop, img }) => bringToLife(this, img, prop) ?? []);
     this.weather = this.room.rain ? new Weather(this, this.room.rain, this.room.perspective) : null;
@@ -174,7 +234,7 @@ export class RoomScene extends Phaser.Scene {
     this.input.dragDistanceThreshold = 6;
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onRoomTap(p));
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
-      this.hovered = this.overUi(p) ? null : this.hit(p.worldX, p.worldY);
+      this.hovered = this.busy || this.overUi(p) ? null : this.hit(p.worldX, p.worldY);
       this.updateSentence();
     });
     this.input.keyboard?.on('keydown-I', () => this.setInventory(!this.invOpen));
@@ -186,6 +246,14 @@ export class RoomScene extends Phaser.Scene {
 
     cam.fadeIn(this.initData.quick ? 120 : 250, 0, 0, 0);
 
+    const ride = this.initData.ride;
+    if (ride) {
+      // Riding in from the edge of the room.
+      this.busy = true;
+      this.mount([sx, sy], ride.path[0][0] < sx ? -1 : 1);
+      this.riding = { path: [...ride.path], since: this.time.now, stop: true, done: () => this.getOff(ride.getOff, ride.arrived) };
+    }
+
     if (this.initData.message) this.say(this.initData.message);
     else if (this.room.intro && (this.initData.fresh || (!hadSave && !this.initData.spawn))) {
       this.say(this.room.intro);
@@ -195,7 +263,7 @@ export class RoomScene extends Phaser.Scene {
   // ---------------------------------------------------------------- input
 
   private onRoomTap(p: Phaser.Input.Pointer): void {
-    if (this.leaving || this.overUi(p)) return;
+    if (this.leaving || this.busy || this.overUi(p)) return;
     RoomScene.tappedOnce = true;
     if (this.invOpen) this.setInventory(false);
     const h = this.hit(p.worldX, p.worldY);
@@ -267,11 +335,21 @@ export class RoomScene extends Phaser.Scene {
    */
   private routeAround(goal: Point): Point[] {
     // A goal inside an obstacle moves to just in front of it.
-    for (const o of this.room.obstacles ?? []) {
+    for (const o of this.obstacles()) {
       const b = this.obstacleBox(o);
       if (Phaser.Geom.Rectangle.Contains(b, goal[0], goal[1])) goal = [goal[0], b.bottom + 1];
     }
     return this.planPath([this.pos.x, this.pos.y], goal, 0);
+  }
+
+  /** The room's obstacles, and the bike while it's parked here: walk round the front of it. */
+  private obstacles(): Rect[] {
+    const fixed = this.room.obstacles ?? [];
+    const bike = this.room.bike;
+    if (!bike || !bike.here() || this.mounted) return fixed;
+    const [bx, by] = bike.at;
+    const len = this.heightAt(by) * BIKE_LENGTH;
+    return [...fixed, [bx - len / 2, by - 3, len, 5]];
   }
 
   /** An obstacle with a little margin around it. */
@@ -286,7 +364,7 @@ export class RoomScene extends Phaser.Scene {
     const line = new Phaser.Geom.Line(from[0], from[1], goal[0], goal[1]);
     let hit: Phaser.Geom.Rectangle | null = null;
     let best = Infinity;
-    for (const o of this.room.obstacles ?? []) {
+    for (const o of this.obstacles()) {
       const b = this.obstacleBox(o);
       if (Phaser.Geom.Rectangle.Contains(b, from[0], from[1])) continue;
       if (!Phaser.Geom.Intersects.LineToRectangle(line, b)) continue;
@@ -316,6 +394,11 @@ export class RoomScene extends Phaser.Scene {
     this.facing = h.area[0] + h.area[2] / 2 >= this.pos.x ? 1 : -1;
     let reaction: Reaction | undefined;
 
+    if (h.ride?.when() && (action === 'use' || (action === 'item' && item === h.ride.key))) {
+      this.setOff(h.ride);
+      return;
+    }
+
     if (action === 'item' && item) {
       reaction = h.useItem?.[item] ?? `I don't think the ${ITEMS[item].name} works on the ${h.name}.`;
     } else if (h.exit) {
@@ -324,7 +407,7 @@ export class RoomScene extends Phaser.Scene {
     } else if (action === 'look') {
       reaction = h.look ?? Phaser.Utils.Array.GetRandom(DEFAULT_LOOK);
     } else if (h.cutscene?.when()) {
-      this.openOverlay(h.cutscene.key);
+      this.openOverlay(h.cutscene.key, {}, h.cutscene.then);
       return;
     } else if (h.talk) {
       this.openOverlay('dialogue', { id: h.talk });
@@ -345,9 +428,10 @@ export class RoomScene extends Phaser.Scene {
   /**
    * Pause the room and open a full-screen scene on top of it: the conversation
    * screen, or a cutscene. When it closes, the room carries on, and the player
-   * says the line the scene left, if any.
+   * says the line the scene left, if any. With `then`, the game cuts straight to
+   * another room instead, and the player says the line there.
    */
-  private openOverlay(key: string, data: object = {}): void {
+  private openOverlay(key: string, data: object = {}, then?: { to: string; at: Point; face: -1 | 1 }): void {
     this.speechUntil = 0;
     this.hideHints();
     this.setInventory(false);
@@ -355,6 +439,13 @@ export class RoomScene extends Phaser.Scene {
     this.scene.pause();
     this.scene.launch(key, data);
     this.scene.get(key).events.once('overlay-closed', (line?: string) => {
+      if (then) {
+        // The scene has faded to black; this room never comes back, the next one fades in.
+        state.room = then.to;
+        save();
+        this.scene.restart({ spawn: then.at, face: then.face, message: line } satisfies SceneData);
+        return;
+      }
       this.scene.resume();
       this.refreshPanel();
       if (state.inventory.some((i) => !had.includes(i))) this.flashTab();
@@ -365,20 +456,99 @@ export class RoomScene extends Phaser.Scene {
     });
   }
 
-  private goToRoom(to: string, at: Point, quick = false): void {
+  private goToRoom(to: string, at: Point, quick = false, ride?: SceneData['ride']): void {
     this.leaving = true;
     const cam = this.cameras.main;
     cam.fadeOut(quick ? 100 : 250, 0, 0, 0);
     cam.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       state.room = to;
       save();
-      this.scene.restart({ spawn: at, quick } satisfies SceneData);
+      this.scene.restart({ spawn: at, quick, ride } satisfies SceneData);
     });
+  }
+
+  // ---------------------------------------------------------------- the bike
+
+  /** Unlock the bike, get on and ride out of the room along the ride's path, into the next room. */
+  private setOff(ride: Ride): void {
+    const bike = this.room.bike;
+    if (!bike) return;
+    this.busy = true;
+    this.hideHints();
+    this.setInventory(false);
+    this.facing = bike.at[0] < this.pos.x ? -1 : 1;
+    if (ride.line) this.say(ride.line);
+    this.time.delayedCall(ride.line ? 1300 : 300, () => {
+      ride.then?.();
+      save();
+      this.refreshPanel();
+      this.updateSentence();
+      this.mount(bike.at, bike.facing);
+      this.riding = {
+        path: [...ride.path],
+        since: this.time.now,
+        stop: false,
+        done: () => this.goToRoom(ride.to, ride.arrive[0], false, { path: ride.arrive.slice(1), getOff: ride.getOff, arrived: ride.arrived }),
+      };
+    });
+  }
+
+  private mount([x, y]: Point, facing: number): void {
+    this.mounted = true;
+    this.pos = { x, y };
+    this.target = { x, y };
+    this.route = [];
+    this.facing = facing;
+  }
+
+  /** The bike has stopped: park it (the room's `bike` shows it) and step off beside it. */
+  private getOff([x, y]: Point, line?: string): void {
+    this.mounted = false;
+    this.busy = false;
+    this.pos = { x, y };
+    this.target = { x, y };
+    save();
+    if (line) this.say(line);
+  }
+
+  private rideOn(time: number, dt: number): void {
+    const r = this.riding!;
+    const [tx, ty] = r.path[0];
+    const dx = tx - this.pos.x;
+    const dy = ty - this.pos.y;
+    const d = Math.hypot(dx, dy);
+    const h = this.heroHeight();
+    // Pushes off slowly, picks up speed, and brakes into the last stretch when stopping.
+    let speed = h * RIDE_STRIDE * Math.min(1, 0.3 + (time - r.since) / 1200);
+    if (r.stop && r.path.length === 1) speed *= Phaser.Math.Clamp(d / (h * 1.4), 0.15, 1);
+    const step = Math.min(speed * dt, d);
+    if (d > 0) {
+      this.pos.x += (dx / d) * step;
+      this.pos.y += (dy / d) * step;
+      if (Math.abs(dx) > 0.5) this.facing = dx > 0 ? 1 : -1;
+    }
+    this.moving = true;
+    if (d - step < 0.5) {
+      r.path.shift();
+      if (!r.path.length) {
+        this.riding = null;
+        this.moving = false;
+        r.done();
+        return;
+      }
+    }
+    // Spray off the back wheel on wet ground.
+    if (this.weather && time >= this.nextSpray) {
+      this.nextSpray = time + 80;
+      this.weather.step(this.pos.x - this.facing * h * 0.34, this.pos.y, h * 0.8, -this.facing, this.rider.depth);
+    }
   }
 
   private say(line: string): void {
     this.speech.setText(line);
-    this.speechUntil = this.time.now + 1800 + line.length * 55;
+    // The game loop's time, not the scene clock: after a pause (an overlay) the clock only
+    // catches up on the next frame, and a line said straight after would be gone at once.
+    this.speechUntil = this.game.loop.time + 1800 + line.length * 55;
   }
 
   // ---------------------------------------------------------------- panel
@@ -509,7 +679,7 @@ export class RoomScene extends Phaser.Scene {
       this.ghost = null;
       this.dragItem = null;
       box.setFillStyle(COLORS.button, 1);
-      if (this.leaving) return;
+      if (this.leaving || this.busy) return;
       if (!this.invOpen) {
         const h = this.hit(p.worldX, p.worldY);
         if (h) {
@@ -620,7 +790,11 @@ export class RoomScene extends Phaser.Scene {
     const dx = this.target.x - this.pos.x;
     const dy = this.target.y - this.pos.y;
     const d = Math.hypot(dx, dy);
-    if (d > 1) {
+    if (this.riding) {
+      this.rideOn(time, dt);
+    } else if (this.mounted || this.busy) {
+      this.moving = false;
+    } else if (d > 1) {
       const step = Math.min(this.heroHeight() * STRIDE * dt, d);
       this.pos.x += (dx / d) * step;
       this.pos.y += (dy / d) * step;
@@ -636,6 +810,9 @@ export class RoomScene extends Phaser.Scene {
     }
 
     for (const { prop, img } of this.props) img.setVisible(!prop.visible || prop.visible());
+    const parkedHere = !!this.room.bike?.here() && !this.mounted;
+    this.parked?.img.setVisible(parkedHere);
+    this.parked?.shadow.setVisible(parkedHere);
     for (const tick of this.lives) tick(time, this.pos);
     this.bg.clear();
     this.room.draw?.(this.bg, time);
@@ -675,16 +852,32 @@ export class RoomScene extends Phaser.Scene {
 
   /** How tall the hero is drawn where he stands: further away (higher up the floor) is smaller. */
   private heroHeight(): number {
+    return this.heightAt(this.pos.y);
+  }
+
+  private heightAt(y: number): number {
     const p = this.room.perspective;
-    if (p) return Math.max(20, p.scale * (this.pos.y - p.horizon));
+    if (p) return Math.max(20, p.scale * (y - p.horizon));
     const w = this.room.walk;
-    return 62 * (1.05 + ((this.pos.y - w.top) / (w.bottom - w.top)) * 0.4);
+    return 62 * (1.05 + ((y - w.top) / (w.bottom - w.top)) * 0.4);
   }
 
   private drawPlayer(): void {
     const h = this.heroHeight();
     const { x, y } = this.pos;
     const depth = 10 + y / 1000;
+    this.hero.setVisible(!this.mounted);
+    this.rider.setVisible(this.mounted);
+    if (this.mounted) {
+      this.rider.setPosition(x, y).setScale(h / HERO_FIGURE_H).setFlipX(this.facing < 0).setDepth(depth);
+      this.shadow.setPosition(x, y).setSize(h * BIKE_LENGTH, h * 0.06).setDepth(depth - 0.0001);
+      if (this.moving) {
+        if (!this.rider.anims.isPlaying) this.rider.play('pedal');
+      } else if (this.rider.anims.isPlaying) {
+        this.rider.stop();
+      }
+      return;
+    }
     this.hero.setPosition(x, y).setScale(h / HERO_FIGURE_H).setFlipX(this.facing < 0).setDepth(depth);
     this.shadow.setPosition(x, y).setSize(h * 0.42, h * 0.07).setDepth(depth - 0.0001);
     if (this.moving) {

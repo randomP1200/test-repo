@@ -103,7 +103,7 @@ How it plays:
    - **(suggestion)** How to set him off: the main character knows from work exactly what gets a drunk going at the counter. He tells him the liquor store is running a free tasting. The guy storms in demanding his free sample.
 7. **Drying.** On the roof, a maintenance tool box has cable ties and pliers. Cable-tie the cardigan to the fan's grille, and five minutes of warm air dries it. Cut it loose with the pliers.
 8. **The shop run.** He puts on the warm, dry cardigan and goes in. A "5 minutes later" card. He comes back with a whole beef tenderloin, and a sirloin for himself as his fee.
-9. **The ankle.** The tenderloin goes round the courier's ankle and the cold takes the worst of the swelling down, but he still can't walk. The main character has to help him home; the bike stays outside Nova until tomorrow, if it's still there.
+9. **The ankle.** The tenderloin goes round the courier's ankle and the cold takes the swelling down enough for him to hobble home from Malmintori. The bike stays outside Nova until tomorrow, if it's still there. The main character heads for the bus stop.
 
 Puzzle structure: the chain is long and mostly linear. **(suggestion)** To give a stuck player something else to work on, the shirtless guy is also barefoot (he sold his shoes), so he could need something on his feet as well: the old ladies' knitted socks left on the passage windowsill. That gives a second branch (feet) next to the cardigan (top), solvable in any order. If this is used, the "nobody looks at feet" line in the draft below changes.
 
@@ -167,7 +167,7 @@ Back at the broken trolley, with the courier:
 > **Courier:** I wasn't going to. *(the hero ties it round the ankle)* It's cold. That's actually... good.  
 > **Courier:** My mum used to put frozen peas on things like this.  
 > **Hero:** Don't ever say that to the guy outside.  
-> **Courier:** *(tries to get up, sits back down)* Better. But I still can't walk. You'll have to help me home.  
+> **Courier:** *(climbs out of the trolley, tests the ankle)* Better. I can make it home from here. Slowly.  
 > **Courier:** The bike can wait till tomorrow. If it's still there.  
 > **Courier:** Thanks. Really. And tomorrow I eat the tenderloin. Best dinner I'll have had all month.
 

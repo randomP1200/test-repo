@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { STAGE_W, STAGE_H, ROOM_H, RENDER_SCALE } from '../config';
 import { ROOMS } from '../data/rooms';
 import { ITEMS } from '../data/items';
-import { state, save, resetState, hadSave, flag } from '../state';
+import { state, save, resetState, hadSave } from '../state';
 import type { Hotspot, Point, Prop, Reaction, Room } from '../types';
 
 const DEFAULT_LOOK = ['Nothing special about it.', "It's exactly what it looks like."];
@@ -403,7 +403,6 @@ export class RoomScene extends Phaser.Scene {
       this.makeDraggable(box, id);
     }
 
-    this.restartLabel.setAlpha(flag('won') ? 1 : 0.6).setColor(flag('won') ? COLORS.speech : COLORS.text);
   }
 
   /** A little bounce on the tab when something new goes into the inventory. */

@@ -1,7 +1,7 @@
 # Adventure test
 
 A small point-and-click adventure engine test: TypeScript + [Phaser 4](https://phaser.io), built with [Vite](https://vite.dev).
-Four rooms, an inventory and one short puzzle. The Malmi station walkway and the stairwell behind its staff door have painted backgrounds and an animated character; the study and hallway are placeholder shapes drawn in code.
+Two rooms painted from photos (the Malmi station walkway and the stairwell behind its staff door), an animated character, and one thing to pick up.
 
 Works with mouse and touch. Best played in landscape on phones.
 
@@ -25,7 +25,7 @@ npm run dev
 
 Then open the address it prints. `npm run dev` also prints a network address you can open on a phone on the same Wi-Fi.
 
-Add `?debug` to the address to see the clickable areas (green) and the walkable floor (pink).
+Add `?debug` to the address to see the clickable areas (green), the walkable floor (pink and yellow) and obstacles (orange).
 
 ## Where things are
 
@@ -40,7 +40,7 @@ Add `?debug` to the address to see the clickable areas (green) and the walkable 
 
 ## Next steps
 
-- Replace the remaining placeholder art with painted backgrounds.
-- Walk areas as polygons instead of rectangles, and pathfinding around furniture.
+- More rooms: the street below the stairwell, Vaasankatu, Sipoonkorpi.
+- Walk areas as polygons instead of rectangles, and proper pathfinding.
 - Sound, music and dialogue trees.
 - Wrap for Android with Capacitor.

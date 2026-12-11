@@ -1,5 +1,5 @@
 // Everything that changes during play lives here, so saving is one JSON blob.
-const SAVE_KEY = 'adventure-test-save-v2';
+const SAVE_KEY = 'adventure-test-save-v3';
 
 export interface GameState {
   room: string;

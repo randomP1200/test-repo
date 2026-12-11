@@ -68,7 +68,7 @@ Puzzle ideas for getting the bus fare (suggestions):
   - How it plays: after hearing about the ankle, the order and the insurance, the main character offers to do the delivery. The courier thinks it over, then agrees to split the pay fifty-fifty and hands over his phone (logged into the Mol7 app), his bag and the keys to his e-bike, which stands outside Malmin Nova. The main character unlocks it and rides it across Ala-Malmintori and round the corner to Makalu; the ride plays by itself.
   - Makalu's door starts the run, once the bike is there (four deliveries on foot in the rain is out of the question): the order is picked up there. The deliveries play out on the phone, in the Mol7 app, since the delivery addresses don't have rooms: four orders from Makalu (Pihlajamäki, Tapanila, Ala-Malmi, Pukinmäki), 15 € in all, no tips. Then the app asks for a selfie to check that the account holder is the one doing the deliveries. The face doesn't match, and the account is paused.
   - Then the game cuts straight back to the passage: the bike is locked up outside Nova again, he hands back the phone, the bag and the keys, and they split the 15 €: 7,50 € each. That's enough for the bus to Kallio and back, and the friend he meets there buys the beer. The courier is left with a paused account and a call to Partner Support, on a busted ankle.
-  - The courier still can't walk home on the ankle, which starts the next puzzle chain: **the courier's ankle (the shop run)**, below.
+  - The courier still can't walk home on the ankle. The main character finds a shopping trolley, loads him into it and sets off to wheel him home, but the trolley breaks down right outside Malmintori's entrance, by the three guys, and the courier is stuck there. That starts the next puzzle chain: **helping the courier home (the shop run)**, below.
 - Two or three of these, solvable in any order, make a good first puzzle.
 - **His bike:** the rain gives it a flat tyre, another reason he takes the bus. Fixing it can be a small side task, so it's ready for Thursday's ride.
 
@@ -84,13 +84,13 @@ Malmi station as built so far in the test game, and what's planned:
 - **Planned: inside Malmin Nova.** One spot where the liquor store, the public restrooms and the stairwell up to the roof are all close together, as they really are. Photo coming. A mall security guard keeps an eye on the stairwell door.
 - **Planned: Malmin Nova's roof.** Not a public space and nobody has seen it, so it doesn't need to match reality. Wet roofing, vents and a big exhaust fan blowing warm air out of the building. A maintenance tool box with cable ties and pliers.
 
-### Act 1, Wednesday: the courier's ankle (the shop run)
+### Act 1, Wednesday: helping the courier home (the shop run)
 
-After the Makalu deliveries and the 7,50 € split, the courier is still sitting in the passage. The ankle is swelling and he can't walk to his bike, let alone get home. The main character has his bus fare, but he won't leave him there. **(suggestion)** He feels responsible: it was his face that got the account paused.
+After the Makalu deliveries and the 7,50 € split, the courier still can't walk. The main character gets a shopping trolley, puts him in it and starts wheeling him home, but outside Malmintori's entrance a wheel comes off and the trolley breaks down, right by the three guys. The courier is stuck in it, the ankle swelling. The main character has his bus fare, but he won't leave him there. **(suggestion)** He feels responsible: it was his face that got the account paused.
 
 How it plays:
 
-1. **The goal.** Asking the courier how he'll get home sets it: get the swelling down. The 7,50 € is bus fare and can't be spent.
+1. **The goal.** Stuck in the broken trolley, the courier needs the swelling down before he can hobble on: that's the goal. The 7,50 € is bus fare and can't be spent.
 2. **The three guys.** Their conversations unlock once the deliveries are done. Asked how to get swelling down, the jittery shirtless guy with the flaming beanie says raw steak, and offers to get one from the grocery store for free. But a shirtless guy in October gets spotted from the car park, so first he needs a top.
 3. **The cardigan.** The clothes on the hooks in the passage (the lost-and-found nobody runs) have a cardigan that fits him. He won't take it: it's dirty and smells of the station.
 4. **Washing it.** In the public restroom inside Malmin Nova: hand soap from the dispenser, and the sink. Now it's clean but soaking wet, and he won't take it wet either. The hand dryer is broken.
@@ -152,11 +152,11 @@ Giving it to him dry:
 > **Hero:** That's a whole tenderloin.  
 > **Beanie guy:** Didn't know what size an ankle is.  
 > **Hero:** That's fifty euros of meat.  
-> **Beanie guy:** Bit of a waste on a foot, honestly. *(pats a second bulge)* The sirloin's mine. Delivery fee.  
+> **Beanie guy:** Bit of a waste on a foot, honestly. *(pats a second bulge)* The sirloin's mine. Delivery fee. *(steals it, in other words)*  
 > **Beanie guy:** They had peas, by the way. Frozen aisle. Didn't even look at them. Out of principle.  
 > **Beanie guy:** *(checks over his shoulder)* Right. I've got somewhere to be. In a cardigan.
 
-Back in the passage, with the courier:
+Back at the broken trolley, with the courier:
 
 > **Courier:** Is that... a whole beef tenderloin?  
 > **Hero:** Don't ask where it came from.  

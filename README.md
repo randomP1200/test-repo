@@ -9,7 +9,8 @@ Works with mouse and touch. Best played in landscape on phones.
 
 - **Tap** the floor to walk. Tap something to walk over and look at it. Tap a way out to leave.
 - **Double-tap** something to use it: pick it up, open it, talk to it, whatever makes sense.
-- **Drag** an item from the inventory onto something in the room to use it there. Tap an item to look at it.
+- The inventory is hidden behind the **Inventory** tab at the bottom centre (or the I key). Tap it to slide the inventory up.
+- **Drag** an item from the inventory onto something in the room to use it there; the inventory slides away as you drag. Tap an item to look at it.
 - The **?** button in the top-right corner (or the space bar) lights up everything you can click, with names, for a few seconds.
 - Progress is saved automatically in the browser. **Restart** starts over.
 
@@ -35,7 +36,7 @@ Add `?debug` to the address to see the clickable areas (green) and the walkable 
 | `src/state.ts` | Everything that changes during play (current room, flags, inventory), saved to the browser. |
 | `src/scenes/RoomScene.ts` | The engine: walking, taps and double-taps, drag-and-drop inventory, hints, speech, room changes. |
 | `public/assets/` | Painted backgrounds and the character's sprite sheet. |
-| `src/config.ts` | Screen size. The game is designed on a 640×360 stage, drawn at 2× for sharpness. |
+| `src/config.ts` | Screen size. The game is designed on a 640×270 stage (the shape of a phone held sideways), drawn at 2× for sharpness. |
 
 ## Next steps
 

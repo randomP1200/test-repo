@@ -26,6 +26,8 @@ const HERO_FOOT_PAD = 3; // empty pixels under the feet in each frame
 const HERO_IDLE = 8;
 const STRIDE = 1.15; // body heights walked per second
 const INV_SLOTS = 8;
+const PANEL_H = 74; // the inventory drawer
+const TAB = { w: 96, h: 18 }; // the "Inventory" tab at the bottom centre
 const DOUBLE_TAP_MS = 320;
 const HINT_MS = 3000;
 const HELP = { x: STAGE_W - 17, y: 17, r: 12 }; // the "?" button in the room's top-right corner
@@ -71,6 +73,11 @@ export class RoomScene extends Phaser.Scene {
   private speechUntil = 0;
   private invObjects: Phaser.GameObjects.GameObject[] = [];
   private restartLabel!: Phaser.GameObjects.Text;
+  private panel!: Phaser.GameObjects.Container;
+  private tab!: Phaser.GameObjects.Rectangle;
+  private tabLabel!: Phaser.GameObjects.Text;
+  private invOpen = false;
+  private static tappedOnce = false; // hide the controls hint after the first tap
 
   private initData: SceneData = {};
 
@@ -89,6 +96,7 @@ export class RoomScene extends Phaser.Scene {
     this.hintUntil = 0;
     this.hintLabels = [];
     this.invObjects = [];
+    this.invOpen = false;
   }
 
   preload(): void {
@@ -101,7 +109,7 @@ export class RoomScene extends Phaser.Scene {
   create(): void {
     this.room = ROOMS[state.room] ?? ROOMS.tube;
 
-    // Draw everything on a 640x360 stage; the 2x camera keeps it sharp.
+    // Draw everything on a 640x270 stage; the 2x camera keeps it sharp.
     const cam = this.cameras.main;
     cam.setZoom(RENDER_SCALE);
     cam.centerOn(STAGE_W / 2, STAGE_H / 2);
@@ -141,9 +149,10 @@ export class RoomScene extends Phaser.Scene {
     this.input.dragDistanceThreshold = 6;
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onRoomTap(p));
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
-      this.hovered = p.worldY < ROOM_H ? this.hit(p.worldX, p.worldY) : null;
+      this.hovered = this.overUi(p) ? null : this.hit(p.worldX, p.worldY);
       this.updateSentence();
     });
+    this.input.keyboard?.on('keydown-I', () => this.setInventory(!this.invOpen));
     this.input.keyboard?.on('keydown-SPACE', () => this.showHints());
     this.input.on('gameout', () => {
       this.hovered = null;
@@ -161,8 +170,9 @@ export class RoomScene extends Phaser.Scene {
   // ---------------------------------------------------------------- input
 
   private onRoomTap(p: Phaser.Input.Pointer): void {
-    if (this.leaving || p.worldY >= ROOM_H) return;
-    if (Math.hypot(p.worldX - HELP.x, p.worldY - HELP.y) <= HELP.r + 4) return; // the "?" button
+    if (this.leaving || this.overUi(p)) return;
+    RoomScene.tappedOnce = true;
+    if (this.invOpen) this.setInventory(false);
     const h = this.hit(p.worldX, p.worldY);
     const now = this.time.now;
     this.hovered = h;
@@ -183,6 +193,11 @@ export class RoomScene extends Phaser.Scene {
       this.walkTo(h.stand[0], h.stand[1]);
     }
     this.updateSentence();
+  }
+
+  /** Is the pointer on a button, the inventory tab or the open drawer? */
+  private overUi(p: Phaser.Input.Pointer): boolean {
+    return this.input.hitTestPointer(p).length > 0;
   }
 
   private hit(x: number, y: number): Hotspot | null {
@@ -226,7 +241,9 @@ export class RoomScene extends Phaser.Scene {
       reaction = h.use ?? Phaser.Utils.Array.GetRandom(DEFAULT_USE);
     }
 
+    const before = state.inventory.length;
     const line = typeof reaction === 'function' ? reaction() : reaction;
+    if (state.inventory.length > before && !this.invOpen) this.flashTab();
     save();
     this.refreshPanel();
     this.updateSentence();
@@ -257,16 +274,29 @@ export class RoomScene extends Phaser.Scene {
       .setResolution(RENDER_SCALE * Math.max(1, window.devicePixelRatio || 1));
   }
 
+  /**
+   * The inventory is a drawer: closed, only its tab shows at the bottom centre;
+   * open, it slides up over the bottom of the room.
+   */
   private buildPanel(): void {
-    this.add.rectangle(0, ROOM_H, STAGE_W, STAGE_H - ROOM_H, COLORS.panel).setOrigin(0).setDepth(90);
-    this.add.rectangle(0, ROOM_H, STAGE_W, 2, COLORS.edge).setOrigin(0).setDepth(90);
+    this.panel = this.add.container(0, ROOM_H).setDepth(90);
 
-    this.sentence = this.text(10, ROOM_H + 7, '', 14, COLORS.sentence).setDepth(91);
+    this.tab = this.add
+      .rectangle(STAGE_W / 2, -TAB.h / 2, TAB.w, TAB.h, COLORS.panel, 0.85)
+      .setStrokeStyle(1.5, COLORS.edge)
+      .setInteractive({ useHandCursor: true });
+    this.tabLabel = this.text(STAGE_W / 2, -TAB.h / 2, 'Inventory ▲', 12, COLORS.text).setOrigin(0.5);
+    this.tab.on('pointerdown', () => this.setInventory(!this.invOpen));
 
-    this.restartLabel = this.text(STAGE_W - 10, ROOM_H + 7, 'Restart', 13, COLORS.text)
+    const bg = this.add
+      .rectangle(0, 0, STAGE_W, PANEL_H, COLORS.panel, 0.94)
+      .setOrigin(0)
+      .setInteractive(); // swallows taps so they don't walk the player
+    const edge = this.add.rectangle(0, 0, STAGE_W, 1.5, COLORS.edge).setOrigin(0);
+
+    this.restartLabel = this.text(STAGE_W - 10, 4, 'Restart', 12, COLORS.text)
       .setOrigin(1, 0)
       .setAlpha(0.6)
-      .setDepth(91)
       .setInteractive({ useHandCursor: true });
     this.restartLabel.on('pointerdown', () => {
       resetState();
@@ -276,12 +306,28 @@ export class RoomScene extends Phaser.Scene {
       );
     });
 
+    this.panel.add([bg, edge, this.tab, this.tabLabel, this.restartLabel]);
+
+    this.sentence = this.text(STAGE_W / 2, 0, '', 13, COLORS.sentence)
+      .setOrigin(0.5, 1)
+      .setStroke('#000000', 3)
+      .setDepth(91);
+
     this.refreshPanel();
     this.updateSentence();
   }
 
+  private setInventory(open: boolean): void {
+    if (open === this.invOpen) return;
+    this.invOpen = open;
+    this.tabLabel.setText(open ? 'Inventory ▼' : 'Inventory ▲');
+    this.tweens.killTweensOf(this.panel);
+    this.tweens.add({ targets: this.panel, y: open ? ROOM_H - PANEL_H : ROOM_H, duration: 180, ease: 'Cubic.Out' });
+  }
+
+  /** Slot position inside the drawer. */
   private slotRect(i: number): [number, number, number, number] {
-    return [8 + i * 78.5, ROOM_H + 30, 74, 52];
+    return [8 + i * 78.5, 20, 74, 48];
   }
 
   private refreshPanel(): void {
@@ -293,20 +339,31 @@ export class RoomScene extends Phaser.Scene {
       const box = this.add
         .rectangle(x, y, w, h, COLORS.button, id ? 1 : 0.4)
         .setOrigin(0)
-        .setStrokeStyle(1.5, COLORS.edge, id ? 1 : 0.4)
-        .setDepth(91);
+        .setStrokeStyle(1.5, COLORS.edge, id ? 1 : 0.4);
+      this.panel.add(box);
       this.invObjects.push(box);
       if (!id) continue;
       const label = this.text(x + w / 2, y + h / 2, ITEMS[id].name, 13, COLORS.text)
         .setOrigin(0.5)
         .setAlign('center')
-        .setWordWrapWidth(w - 8)
-        .setDepth(92);
+        .setWordWrapWidth(w - 8);
+      this.panel.add(label);
       this.invObjects.push(label);
       this.makeDraggable(box, id);
     }
 
     this.restartLabel.setAlpha(flag('won') ? 1 : 0.6).setColor(flag('won') ? COLORS.speech : COLORS.text);
+  }
+
+  /** A little bounce on the tab when something new goes into the inventory. */
+  private flashTab(): void {
+    this.tab.setFillStyle(COLORS.buttonOn, 1);
+    this.tabLabel.setColor(COLORS.textOn);
+    this.tweens.add({ targets: [this.tab, this.tabLabel], scale: 1.18, duration: 160, yoyo: true, repeat: 2 });
+    this.time.delayedCall(1100, () => {
+      this.tab.setFillStyle(COLORS.panel, 0.85);
+      this.tabLabel.setColor(COLORS.text);
+    });
   }
 
   /** Tap an item to look at it; drag it onto something to use it there. */
@@ -328,7 +385,9 @@ export class RoomScene extends Phaser.Scene {
     });
     box.on('drag', (p: Phaser.Input.Pointer) => {
       this.ghost?.setPosition(p.worldX, p.worldY);
-      this.hovered = p.worldY < ROOM_H ? this.hit(p.worldX, p.worldY) : null;
+      // Dragged up out of the drawer: slide it away so the whole room is free.
+      if (this.invOpen && p.worldY < ROOM_H - PANEL_H - 4) this.setInventory(false);
+      this.hovered = this.invOpen ? null : this.hit(p.worldX, p.worldY);
       this.updateSentence();
     });
     box.on('dragend', (p: Phaser.Input.Pointer) => {
@@ -337,7 +396,7 @@ export class RoomScene extends Phaser.Scene {
       this.dragItem = null;
       box.setFillStyle(COLORS.button, 1);
       if (this.leaving) return;
-      if (p.worldY < ROOM_H) {
+      if (!this.invOpen) {
         const h = this.hit(p.worldX, p.worldY);
         if (h) {
           this.pending = { hotspot: h, action: 'item', item: id, readyAt: 0 };
@@ -346,7 +405,8 @@ export class RoomScene extends Phaser.Scene {
         }
       } else {
         const other = state.inventory.find((_, i) => {
-          const [x, y, w, h] = this.slotRect(i);
+          const [x, sy, w, h] = this.slotRect(i);
+          const y = sy + this.panel.y;
           return p.worldX >= x && p.worldX <= x + w && p.worldY >= y && p.worldY <= y + h;
         });
         if (other && other !== id) this.say("Those two don't go together.");
@@ -420,15 +480,15 @@ export class RoomScene extends Phaser.Scene {
 
   private updateSentence(): void {
     const target = this.hovered ?? this.pending?.hotspot ?? null;
-    let s: string;
+    let s = '';
     if (this.dragItem) {
       s = `Use ${ITEMS[this.dragItem].name} on ${target ? target.name : '…'}`;
     } else if (target) {
       s = target.exit ? `Go to ${target.name}` : target.name[0].toUpperCase() + target.name.slice(1);
-    } else {
+    } else if (!RoomScene.tappedOnce) {
       s = HINT;
     }
-    this.sentence.setText(s).setAlpha(target || this.dragItem ? 1 : 0.55);
+    this.sentence.setText(s).setAlpha(target || this.dragItem ? 1 : 0.75);
   }
 
   // ---------------------------------------------------------------- frame
@@ -457,6 +517,8 @@ export class RoomScene extends Phaser.Scene {
     this.room.draw?.(this.bg, time);
     this.drawPlayer();
     this.drawHints(time);
+    // The sentence line sits just above the inventory tab, wherever the drawer is.
+    this.sentence.setY(this.panel.y - TAB.h - 3);
 
     // Speech floats above the player's head and stays on screen.
     const headY = this.pos.y - this.heroHeight();

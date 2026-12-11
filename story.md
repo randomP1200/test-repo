@@ -73,6 +73,12 @@ Puzzle ideas for getting the bus fare (suggestions):
 
 Possible locations: Veijon Viini ja Kalja, his flat, the stairwell and neighbours, Malmi station, the shopping centre, the old Malmi airport.
 
+Malmi station as built so far in the test game, and what's planned:
+- **The tube** (the overpass), leading to Malmin Nova at its far end. Its staff door goes down to the **stairwell** (umbrella in the bin).
+- **The passage towards Malmintori**, at the tube's near end: the Mol7 courier. A jab at the authorities in the knitted things left on the windowsills: the old ladies who sold socks and mittens there were kicked out for not having a permit.
+- **Malmintori's front entrance**, at the end of the passage. Three guys hang around the doors in the rain, smoking and drinking beer: a gopnik in a full three-stripe tracksuit and white sneakers with a buzz cut, in a slav squat; a guy with long greasy hair, a green bomber jacket, ripped jeans and boots; and a skinny guy with no shirt, a black flame-pattern beanie, early-2000s sport sunglasses and sweatpants, barefoot because he sold his shoes. Their part in the puzzles is still open.
+- **Planned:** the area between the two tubes, with a kiosk, a pub and a fruit and veg stand; and the inside of Malmintori.
+
 ### Act 1, Wednesday evening: beers on Vaasankatu
 
 - At the bar the friend tells him his band has landed a gig on Friday as the warm-up act for a bigger band, and record company people are supposed to be in the crowd.
@@ -259,6 +265,7 @@ So the monks link the wine regions, the Templars and the Trappist breweries. I l
   - `malmi-station-walkway-rain.jpg`: the same place, grimier and more dramatic, on a rainy evening. Fits Wednesday, when he has to take the bus in the rain.
   - `malmi-station-stairwell.jpg`: the stairwell behind the tube's staff door. Graffiti, one warm lamp, an umbrella in the bin.
   - `malmi-station-passage.jpg`: the passage at the near end of the tube, towards Malmintori, with the Mol7 courier and his bag.
+  - `malmintori-front.jpg`: the Malmintori shopping centre's front entrance on a rainy evening. The three guys by the doors were added to the game as separate pictures.
 
 ## Design notes
 

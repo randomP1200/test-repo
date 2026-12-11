@@ -176,8 +176,8 @@ const passage: Room = {
     },
     {
       id: 'knits', name: 'knitted things', area: [4, 134, 130, 26], stand: [80, 240],
-      look: 'Somebody sells hand-knitted socks here in the daytime. A few got left behind.',
-      use: "They're not mine. And they're damp.",
+      look: 'Old ladies used to sell hand-knitted socks and mittens up here, until the authorities kicked them out for not having a permit. Malmi is finally safe from mittens.',
+      use: 'A few got left behind. Contraband socks. Better not.',
     },
     {
       id: 'sign', name: 'sign', area: [14, 4, 288, 50], stand: [160, 246],
@@ -201,8 +201,8 @@ const passage: Room = {
     },
     {
       id: 'farEnd', name: 'Malmintori', area: [336, 92, 62, 30], stand: [370, 152],
+      exit: { to: 'malmintori', at: [24, 240] },
       look: 'Down there: Malmintori. Shops, buses, and the kebab place.',
-      use: "Shops I can't afford and buses I can't take. Not yet.",
     },
     {
       id: 'bag', name: 'delivery bag', area: [76, 166, 64, 62], stand: [150, 238],
@@ -222,4 +222,69 @@ const passage: Room = {
   ],
 };
 
-export const ROOMS: Record<string, Room> = { tube, stairs, passage };
+// The front of the Malmintori shopping centre, at the end of the passage, painted from a photo.
+// The three guys by the doors are separate pictures, shrunk to match the doors.
+const malmintori: Room = {
+  id: 'malmintori',
+  name: 'Malmintori',
+  background: 'malmintori',
+  walk: { left: 8, right: 632, top: 206, bottom: 262 },
+  perspective: { horizon: 175, scale: 1.2 },
+  spawn: [24, 240],
+  obstacles: [
+    [28, 206, 30, 16], // the free-standing pillar on the left
+    [172, 206, 26, 6], // the entrance's white columns
+    [440, 206, 26, 6],
+    [222, 214, 96, 15], // the three guys
+  ],
+  props: [
+    { key: 'tori-gopnik', x: 223.5, y: 184.5, baseline: 227 },
+    { key: 'tori-bomber', x: 260.5, y: 163, baseline: 227 },
+    { key: 'tori-flames', x: 292, y: 162.5, baseline: 227 },
+  ],
+
+  hotspots: [
+    {
+      id: 'sign', name: 'Malmintori sign', area: [206, 106, 226, 28], stand: [370, 236],
+      look: "Malmintori. Malmi's beating heart. Arrhythmic, but beating.",
+      use: "The letters are bigger than me. And they're bolted on. I checked once. Don't ask.",
+    },
+    {
+      id: 'doors', name: 'entrance', area: [196, 140, 244, 64], stand: [370, 210],
+      look: 'Warm, dry, and full of things I can\'t afford.',
+      use: 'Not tonight. Nothing in there for a guy with zero euros.',
+    },
+    {
+      id: 'shopList', name: 'shop sign', area: [530, 0, 44, 110], stand: [520, 230],
+      look: 'The list of shops. Half of them closed years ago, and nobody has updated the sign.',
+      use: 'Way up there. Not my job.',
+    },
+    {
+      id: 'bin', name: 'rubbish bin', area: [158, 194, 12, 16], stand: [150, 232],
+      look: "Overflowing with empty cans. I can guess who's been filling it.",
+      use: 'No deposit cans in there. Somebody beat me to it.',
+    },
+    {
+      id: 'gopnik', name: 'guy in a tracksuit', area: [224, 188, 34, 40], stand: [208, 232],
+      look: "Full tracksuit, white sneakers, buzz cut, and a perfect squat. He's been in that squat since 2004.",
+      use: '"Evening." He looks at me like I\'m the problem with this country.',
+    },
+    {
+      id: 'bomber', name: 'guy in a bomber jacket', area: [262, 164, 26, 64], stand: [258, 248],
+      look: 'Long greasy hair, green bomber jacket, ripped jeans. Smells like a Tuesday that never ended.',
+      use: '"Alright?" He nods once. That\'s all I\'m getting.',
+    },
+    {
+      id: 'flames', name: 'shirtless guy', area: [293, 162, 26, 66], stand: [334, 232],
+      look: 'No shirt, no shoes, flaming beanie and sport sunglasses. In this rain.',
+      use: '"Where are your shoes?" "Sold \'em." He says it like it was a great deal.',
+    },
+    {
+      id: 'toPassage', name: 'station', area: [0, 120, 64, 100], stand: [12, 232],
+      exit: { to: 'passage', at: [370, 156] },
+      look: 'Back through the arcade to the station.',
+    },
+  ],
+};
+
+export const ROOMS: Record<string, Room> = { tube, stairs, passage, malmintori };

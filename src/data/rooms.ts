@@ -300,10 +300,10 @@ const malmintori: Room = {
 };
 
 // Ala-Malmintori, looking from the corner of Makalu's building towards Malmin Nova.
-// Painted from a photo (concept-art/ala-malmintori.jpg). The square's regulars sit
-// on the granite benches, and CIN-CIN's terrace crowd is having a better night:
-// all of them scenery with a line each, not people to talk to. Each regular is
-// his own layer, so the player can pass behind them.
+// Painted from a photo (concept-art/ala-malmintori.jpg). One of the square's ghosts, a
+// hooded junkie, sits on a granite bench, and CIN-CIN, a dive bar, has its regulars out
+// on the terrace: scenery with a line each, not people to talk to. The hooded guy is
+// his own layer, so the player can pass behind him.
 const square: Room = {
   id: 'square',
   name: 'Ala-Malmintori',
@@ -314,8 +314,7 @@ const square: Room = {
   perspective: { horizon: 134, scale: 1.125 },
   spawn: [216, 164],
   obstacles: [
-    [316, 178, 229, 58], // the granite benches and the regulars on them
-    [292, 208, 32, 12], // the man in the long coat
+    [316, 178, 229, 58], // the granite benches, and the hooded guy on one
     [160, 215, 67, 36], // the smaller planter (round, so its front reaches lower)
     [390, 150, 175, 30], // CIN-CIN's terrace
   ],
@@ -323,11 +322,7 @@ const square: Room = {
     { key: 'square-pillar1', x: 54.5, y: 88, baseline: 190 },
     { key: 'square-pillar2', x: 143, y: 110.5, baseline: 166 },
     { key: 'square-pillar3', x: 173.5, y: 118.5, baseline: 157 },
-    { key: 'square-parka', x: 317, y: 125, baseline: 189 },
-    { key: 'square-beard', x: 336, y: 136, baseline: 199 },
-    { key: 'square-drinker', x: 374, y: 139.5, baseline: 205 },
-    { key: 'square-hood', x: 429.5, y: 160, baseline: 218 },
-    { key: 'square-coat', x: 291, y: 126, baseline: 218 },
+    { key: 'square-hood', x: 426, y: 158, baseline: 218 },
     { key: 'square-longbench', x: 408.5, y: 183.5, baseline: 236 },
     { key: 'square-planter2', x: 158, y: 198, baseline: 245 },
     { key: 'square-planter1', x: 88.5, y: 219.5, baseline: 275 },
@@ -369,43 +364,33 @@ const square: Room = {
       use: 'Not my building. Not my problem.',
     },
     {
-      id: 'pub', name: 'CIN-CIN', area: [404, 104, 160, 32], stand: [382, 172],
-      look: "CIN-CIN. It's been here forever. The heaters are on full, and so is the karaoke.",
+      id: 'pub', name: 'CIN-CIN', area: [404, 112, 150, 38], stand: [382, 172],
+      look: "CIN-CIN. It's been here forever, and it looks it: Karhu bears in the windows, one window taped up, one boarded over.",
       use: () =>
         flag('paid')
           ? "Seven fifty buys one pint in there. Or a bus to Kallio and back, and a friend who's buying. Easy maths."
           : "With zero euros? They'd sell me a glass of tap water and a lecture.",
     },
     {
-      id: 'terrace', name: 'terrace crowd', area: [462, 136, 90, 32], stand: [382, 172],
-      look: "CIN-CIN's terrace regulars. Pints up, singing something that's either a football song or a love song. Possibly both.",
+      id: 'karhu', name: 'Karhu poster', area: [434, 132, 22, 17], stand: [382, 172],
+      look: 'The Karhu bear. He looks exactly how the regulars are going to feel tomorrow.',
+      use: "It's a poster. Even the bear looks like he'd rather be somewhere else.",
+    },
+    {
+      id: 'brokenWindow', name: 'broken window', area: [482, 131, 32, 16], stand: [382, 172],
+      look: "A spider-web crack and a cross of duct tape. Somebody's head, or somebody's bar stool. Possibly both.",
+      use: "I'm not touching that. The tape is holding the window and the whole place together.",
+    },
+    {
+      id: 'terrace', name: 'terrace crowd', area: [478, 140, 52, 22], stand: [382, 172],
+      look: "CIN-CIN's regulars, out on the terrace in the rain. Pints up, singing something that's either a football song or a love song. Possibly both.",
       use: '"Come on in, first round\'s on—" "On you?" "On YOU!" They laugh until one of them chokes on a peanut.',
     },
-    // The square's regulars, left to right. Not people to talk to: a line each.
+    // The square's ghost. Not someone to talk to: a line or two.
     {
-      id: 'coat', name: 'man in a long coat', area: [291, 126, 31, 92], stand: [306, 232],
-      look: 'Long coat, cigarette, and the look of a man who has watched every bus in Malmi leave without him.',
-      use: '"Got a smoke?" "Don\'t smoke." "Smart. Got a euro, then?" "Not that smart."',
-    },
-    {
-      id: 'parka', name: 'man in a parka', area: [318, 125, 20, 64], stand: [330, 243],
-      look: 'Parka, hands in pockets, half an eye on the hooded kid. The square\'s own night watchman.',
-      use: '"Nothing to see here," he says. He\'s right, to be fair.',
-    },
-    {
-      id: 'beard', name: 'bearded man', area: [338, 136, 36, 64], stand: [356, 243],
-      look: "A beard you could lose a sandwich in. He's been staring at the same can for a while.",
-      use: '"Got a euro?" he asks. "I was about to ask you the same thing." He nods. Fair.',
-    },
-    {
-      id: 'drinker', name: 'man with a can', area: [376, 139, 44, 66], stand: [398, 243],
-      look: "Head back, can up, like it's a sunny terrace and not a granite bench in the rain.",
-      use: '"Cheers," he says, raising the can. I raise an empty hand back.',
-    },
-    {
-      id: 'hood', name: 'hooded guy', area: [431, 160, 29, 58], stand: [450, 243],
-      look: "Thin as a rake, nodding off on the bench. He's breathing. The guy in the parka keeps an eye on him.",
-      use: "I'll let him sleep. Whatever he's on, it's taking him somewhere warmer than this.",
+      id: 'hood', name: 'hooded guy', area: [426, 158, 30, 60], stand: [398, 244],
+      look: 'Thin as a rake, hood up, staring at nothing. One of the ghosts of this square: always here, never quite here.',
+      use: "I'll leave him be. Whatever he's on, it's taking him somewhere warmer than this.",
     },
     {
       id: 'bench', name: 'granite bench', area: [462, 196, 80, 42], stand: [500, 243],

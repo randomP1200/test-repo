@@ -327,4 +327,41 @@ const roadie: Dialogue = {
   },
 };
 
-export const DIALOGUES: Record<string, Dialogue> = { courier, beanie, roadie };
+// The gopnik in the squat, the game's recurring statue character (story.md).
+// Polite, closed off, and he only speaks Russian: a word or two, in Cyrillic, and
+// the player is left to work out what. A Soviet army conscript once, then
+// Chechnya, and maybe more than that. He doesn't talk about it.
+const gopnikTopics: DialogueChoice[] = [
+  { text: 'Do you speak Finnish?', once: true, next: 'finnish' },
+  { text: 'English?', once: true, next: 'english' },
+  { text: 'Where are you from?', once: true, next: 'from' },
+  { text: 'Cold night.', once: true, next: 'cold' },
+  { text: 'Were you in the army?', once: true, next: 'army', then: () => setFlag('gopnikServed') },
+  { text: 'Where did you serve?', once: true, show: () => flag('gopnikServed'), next: 'where' },
+  { text: 'Um... spasibo?', once: true, next: 'spasibo' },
+  { text: 'Goodbye.', next: 'bye' },
+];
+
+const gopnik: Dialogue = {
+  name: 'Gopnik',
+  portrait: 'portrait-gopnik',
+  start: () => {
+    const first = !flag('metGopnik');
+    setFlag('metGopnik');
+    return first ? 'first' : 'again';
+  },
+  nodes: {
+    first: { say: ['Добрый вечер.'], choices: gopnikTopics }, // Good evening.
+    again: { say: ['Да?'], choices: gopnikTopics }, // Yes?
+    finnish: { say: ['Нет. Извините.'], choices: gopnikTopics }, // No. Sorry.
+    english: { say: ['Нет.'], choices: gopnikTopics }, // No.
+    from: { say: ['Издалека.'], choices: gopnikTopics }, // From far away.
+    cold: { say: ['Да.'], choices: gopnikTopics }, // Yes.
+    army: { say: ['Служил.'], choices: gopnikTopics }, // I served.
+    where: { say: ['...', 'Не надо.'], choices: gopnikTopics }, // Don't.
+    spasibo: { say: ['Пожалуйста.'], choices: gopnikTopics }, // You're welcome.
+    bye: { say: ['До свидания.'], choices: [] }, // Goodbye.
+  },
+};
+
+export const DIALOGUES: Record<string, Dialogue> = { courier, beanie, roadie, gopnik };

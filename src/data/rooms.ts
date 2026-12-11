@@ -304,8 +304,9 @@ const malmintori: Room = {
     },
     {
       id: 'gopnik', name: 'guy in a tracksuit', area: [224, 188, 34, 40], stand: [208, 232],
-      look: "Full tracksuit, white sneakers, buzz cut, a cigarette cupped against the rain, and a perfect squat. He's been in that squat since 2004.",
-      use: '"Evening." He looks at me like I\'m the problem with this country.',
+      look: "Full tracksuit, white sneakers, buzz cut, a cigarette cupped against the rain, and a perfect squat. A face like a quarry wall, and eyes like ice. Whatever he's seen, he isn't telling.",
+      use: '"Добрый вечер." He nods, polite as anything, and looks straight through me.',
+      talk: 'gopnik',
     },
     {
       id: 'bomber', name: 'guy in a bomber jacket', area: [262, 164, 26, 64], stand: [258, 248],

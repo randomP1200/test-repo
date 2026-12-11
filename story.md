@@ -68,7 +68,7 @@ Puzzle ideas for getting the bus fare (suggestions):
   - How it plays: after hearing about the ankle, the order and the insurance, the main character offers to do the delivery. The courier thinks it over, then agrees to split the pay fifty-fifty and hands over his phone (logged into the Mol7 app) and his bag; his bike is chained at the bottom of the stairs.
   - Makalu's door starts the run: the order is picked up there. The deliveries play out on the phone, in the Mol7 app, since the delivery addresses don't have rooms: four orders from Makalu (Pihlajamäki, Tapanila, Ala-Malmi, Pukinmäki), 15 € in all, no tips. Then the app asks for a selfie to check that the account holder is the one doing the deliveries. The face doesn't match, and the account is paused.
   - Back in the passage, he hands back the phone and bag, and they split the 15 €: 7,50 € each. That's enough for the bus to Kallio and back, and the friend he meets there buys the beer. The courier is left with a paused account and a call to Partner Support, on a busted ankle.
-  - Later, the main character could put him in a shopping trolley and roll him back to his bike.
+  - The courier still can't walk home on the ankle, which starts the next puzzle chain: **the courier's ankle (the shop run)**, below.
 - Two or three of these, solvable in any order, make a good first puzzle.
 - **His bike:** the rain gives it a flat tyre, another reason he takes the bus. Fixing it can be a small side task, so it's ready for Thursday's ride.
 
@@ -79,8 +79,92 @@ Malmi station as built so far in the test game, and what's planned:
 - **Ala-Malmintori**, the square at the bottom of the stairs from the tube's far end, seen from the corner of Makalu's building: the red-brick block with its arcade on the left, Malmin Nova's main entrance at the far end, and on the right the brown-and-white block with **CIN-CIN**, a dive bar that has been there forever: red sign boards, big Karhu bears in the windows, one window taped up and another boarded over, and its regulars having a loud night out on the terrace whatever the weather. On a granite block bench in the middle sits a hooded junkie, one of the ghosts that always hang around this square. Nothing on him moves but his head: his eyes follow the main character around the square like an owl's. They are all scenery with a line or two each, not people to talk to. Pekanraitti and Makalu are round the corner of the building on the left.
 - **Ravintola Makalu** on Pekanraitti, by Malmitalo: a decent, cared-for little Nepalese place (warm light, white tablecloths, prayer flags) on the ground floor of a grimy block of flats, next to an empty shop. The courier's pickup.
 - **The passage towards Malmintori**, at the tube's near end: the Mol7 courier, rocking back and forth holding his ankle. A jab at the authorities in the knitted things left on the windowsills: the old ladies who sold socks and mittens there were kicked out for not having a permit.
-- **Malmintori's front entrance**, at the end of the passage. Three guys hang around the doors in the rain, smoking and drinking beer: a gopnik in a full three-stripe tracksuit and white sneakers with a buzz cut, in a slav squat; a guy with long greasy hair, a green bomber jacket, ripped jeans and boots; and a skinny guy with no shirt, a black flame-pattern beanie, early-2000s sport sunglasses and sweatpants, barefoot because he sold his shoes. The gopnik smokes, the bomber-jacket guy sips from a can, and the shirtless one can't keep still and keeps checking over his shoulder like someone's after him. Their part in the puzzles is still open.
+- **Malmintori's front entrance**, at the end of the passage. Three guys hang around the doors in the rain, smoking and drinking beer: a gopnik in a full three-stripe tracksuit and white sneakers with a buzz cut, in a slav squat; a guy with long greasy hair, a green bomber jacket, ripped jeans and boots; and a skinny guy with no shirt, a black flame-pattern beanie, early-2000s sport sunglasses and sweatpants, barefoot because he sold his shoes. The gopnik smokes, the bomber-jacket guy sips from a can, and the shirtless one can't keep still and keeps checking over his shoulder like someone's after him. Talking to them unlocks only after the Makalu deliveries. In the courier's ankle chain below, the shirtless guy does the shop run and the bomber-jacket guy causes the scene in the liquor store. The gopnik's part is still open.
 - **Planned:** the area between the two tubes, with a kiosk, a pub and a fruit and veg stand; and the inside of Malmintori.
+- **Planned: inside Malmin Nova.** One spot where the liquor store, the public restrooms and the stairwell up to the roof are all close together, as they really are. Photo coming. A mall security guard keeps an eye on the stairwell door.
+- **Planned: Malmin Nova's roof.** Not a public space and nobody has seen it, so it doesn't need to match reality. Wet roofing, vents and a big exhaust fan blowing warm air out of the building. A maintenance tool box with cable ties and pliers.
+
+### Act 1, Wednesday: the courier's ankle (the shop run)
+
+After the Makalu deliveries and the 7,50 € split, the courier is still sitting in the passage. The ankle is swelling and he can't walk to his bike, let alone get home. The main character has his bus fare, but he won't leave him there. **(suggestion)** He feels responsible: it was his face that got the account paused.
+
+How it plays:
+
+1. **The goal.** Asking the courier how he'll get home sets it: get the swelling down. The 7,50 € is bus fare and can't be spent.
+2. **The three guys.** Their conversations unlock once the deliveries are done. Asked how to get swelling down, the jittery shirtless guy with the flaming beanie says raw steak, and offers to get one from the grocery store for free. But a shirtless guy in October gets spotted from the car park, so first he needs a top.
+3. **The cardigan.** The clothes on the hooks in the passage (the lost-and-found nobody runs) have a cardigan that fits him. He won't take it: it's dirty and smells of the station.
+4. **Washing it.** In the public restroom inside Malmin Nova: hand soap from the dispenser, and the sink. Now it's clean but soaking wet, and he won't take it wet either. The hand dryer is broken.
+5. **The roof.** There's a big warm-air exhaust fan on Malmin Nova's roof, and a stairwell up to it right by the restrooms. The first time the player tries the stairwell door, a mall security guard stops him.
+6. **The distraction.** Being stopped by the guard unlocks the conversation with the greasy-haired guy in the bomber jacket. He goes into the liquor store and causes a scene, the guard runs over, and the stairwell is free.
+   - **(suggestion)** How to set him off: the main character knows from work exactly what gets a drunk going at the counter. He tells him the liquor store is running a free tasting. The guy storms in demanding his free sample.
+7. **Drying.** On the roof, a maintenance tool box has cable ties and pliers. Cable-tie the cardigan to the fan's grille, and five minutes of warm air dries it. Cut it loose with the pliers.
+8. **The shop run.** He puts on the warm, dry cardigan and goes in. A "5 minutes later" card. He comes back with a whole beef tenderloin, and a sirloin for himself as his fee.
+9. **The ankle.** The tenderloin goes round the courier's ankle, the cold takes the swelling down, and he can hobble to his bike and get home.
+
+Puzzle structure: the chain is long and mostly linear. **(suggestion)** To give a stuck player something else to work on, the shirtless guy is also barefoot (he sold his shoes), so he could need something on his feet as well: the old ladies' knitted socks left on the passage windowsill. That gives a second branch (feet) next to the cardigan (top), solvable in any order. If this is used, the "nobody looks at feet" line in the draft below changes.
+
+**(suggestion)** The gopnik's part is still open. He could know the roof is there ("my cousin cleaned the vents up there"), or give the player something small along the way.
+
+**(suggestion)** The leftover cable ties go into the inventory. They tie the tenderloin round the ankle, and could come in handy later in the game.
+
+#### Draft dialogue: the shop run
+
+Talking to the shirtless guy after the deliveries:
+
+> **Hero:** Any of you know how to get swelling down? My mate's ankle is the size of a melon.  
+> **Beanie guy:** *(glances over his shoulder)* Steak. Raw steak. Slap it on, it pulls the swelling right out. Science.  
+> **Hero:** Isn't it usually frozen peas?  
+> **Beanie guy:** *(stares at him)* Peas. You don't put peas on a man.  
+> **Hero:** I've got seven fifty, and that's my bus fare.  
+> **Beanie guy:** Who said anything about money? I can get you a steak. Best cut in the place.  
+> **Hero:** And you'd do that why?  
+> **Beanie guy:** Because I'm a nice guy. And I'm hungry. And there's a guard in there who knows me.  
+> **Beanie guy:** Well. Knows my chest. No shirt in October, they spot you from the car park. I need a top. Something with buttons. Respectable.  
+> **Hero:** And shoes?  
+> **Beanie guy:** Nobody looks at feet. First thing you learn.
+
+The clothes on the hooks in the passage, after this:
+
+> **Hero:** That cardigan. Not my size. Might be his.
+
+Giving him the cardigan unwashed:
+
+> **Beanie guy:** *(sniffs it, recoils)* That smells like the tube.  
+> **Hero:** It's from the tube.  
+> **Beanie guy:** I'm walking into a food shop, man. I've got standards. Low ones, but I've got them. Wash it.
+
+Giving it to him washed but wet:
+
+> **Beanie guy:** It's dripping.  
+> **Hero:** It's clean.  
+> **Beanie guy:** Guy walks into a supermarket dripping wet. Who do they watch? Dripping guy. Dry it.
+
+Giving it to him dry:
+
+> **Beanie guy:** *(pulls it on)* Oh. Oh, that's warm. Where did you dry this?  
+> **Hero:** On a roof.  
+> **Beanie guy:** Respect. *(buttons it up to the neck)* Wait here. Don't talk to anyone. *(over his shoulder)* Especially not anyone.
+
+*5 minutes later.*
+
+> **Beanie guy:** *(walking back fast, the cardigan bulging)* Didn't run. Never run. Running is how they know.  
+> *He pulls out a whole beef tenderloin, still in its plastic.*  
+> **Hero:** That's a whole tenderloin.  
+> **Beanie guy:** Didn't know what size an ankle is.  
+> **Hero:** That's fifty euros of meat.  
+> **Beanie guy:** Bit of a waste on a foot, honestly. *(pats a second bulge)* The sirloin's mine. Delivery fee.  
+> **Beanie guy:** They had peas, by the way. Frozen aisle. Didn't even look at them. Out of principle.  
+> **Beanie guy:** *(checks over his shoulder)* Right. I've got somewhere to be. In a cardigan.
+
+Back in the passage, with the courier:
+
+> **Courier:** Is that... a whole beef tenderloin?  
+> **Hero:** Don't ask where it came from.  
+> **Courier:** I wasn't going to. *(the hero ties it round the ankle)* It's cold. That's actually... good.  
+> **Courier:** My mum used to put frozen peas on things like this.  
+> **Hero:** Don't ever say that to the guy outside.  
+> **Courier:** *(gets up, tests the ankle)* I can stand. I can get to the bike.  
+> **Courier:** Thanks. Really. And tomorrow I eat the tenderloin. Best dinner I'll have had all month.
 
 ### Act 1, Wednesday evening: beers on Vaasankatu
 

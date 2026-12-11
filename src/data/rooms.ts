@@ -13,6 +13,81 @@ const STARS: [number, number][] = [
   [272, 52], [292, 64], [284, 98], [306, 112], [322, 58], [350, 110], [356, 84], [268, 118], [300, 88], [340, 50],
 ];
 
+// The Malmi station overpass, painted from a photo (concept-art/malmi-station-walkway-rain.jpg).
+// Floor edges and the vanishing point were measured from the painting.
+const tube: Room = {
+  id: 'tube',
+  name: 'Malmi station',
+  background: 'tube',
+  intro: 'Wednesday evening at Malmi station. Pouring rain, two days to payday, and not a cent for the bus.',
+  walk: { left: 41, right: 463, top: 170, bottom: 228 },
+  bounds: (y) => [(242 - y) * (319 / 119) + 14, 343 + (y - 123) * (182 / 148) - 14],
+  perspective: { horizon: 121, scale: 1.46 },
+  spawn: [120, 222],
+
+  // One fluorescent tube flickers on and off.
+  draw(g, t) {
+    const phase = t % 4200;
+    const off = (phase > 3000 && phase < 3080) || (phase > 3200 && phase < 3260) || (phase > 3500 && phase < 3900);
+    if (off) rect(g, 0x05080a, 326, 0, 26, 26, 0.75);
+  },
+
+  hotspots: [
+    {
+      id: 'leftWindows', name: 'windows', area: [8, 57, 85, 97], stand: [110, 222],
+      look: 'Rain, dark, and the lights of Malmi. Mostly rain.',
+      use: "They don't open. Probably for the best.",
+      talk: '"Stop raining." It doesn\'t.',
+    },
+    {
+      id: 'bin', name: 'rubbish bin', area: [162, 127, 28, 39], stand: [215, 180],
+      look: "Overflowing. I don't think anyone has emptied it since 1989.",
+      take: "I'm broke, not desperate.",
+      use: 'I could add to the pile, but I have nothing to throw away. I have nothing, full stop.',
+      talk: 'It smells like it would answer back.',
+    },
+    {
+      id: 'staffDoor', name: 'staff door', area: [229, 99, 18, 50], stand: [245, 172],
+      look: 'A grey door with a faded sign. Staff only, and the staff went home in the nineties.',
+      use: 'Locked.',
+      talk: '"Hello?" Not even an echo.',
+    },
+    {
+      id: 'light', name: 'fluorescent light', area: [322, 0, 34, 28], stand: [330, 180],
+      look: 'It flickers like it has something to say. In Morse code. Rude words, probably.',
+      use: "It's well out of reach. And fixing lights isn't in my job description.",
+      take: 'Out of reach.',
+    },
+    {
+      id: 'farEnd', name: 'far end', area: [308, 104, 42, 24], stand: [318, 171],
+      exit: { to: 'study', at: [200, 236] },
+      look: "The other end of the tube. Stairs down to the buses, and the long way home.",
+    },
+    {
+      id: 'rightWindows', name: 'windows', area: [428, 36, 212, 97], stand: [405, 205],
+      look: 'Rain hammering the glass. No way am I cycling to Kallio in that.',
+      use: 'Painted shut. Or rusted shut. Both, probably.',
+      talk: '"Stop raining." Still raining.',
+    },
+    {
+      id: 'cupMiddle', name: 'paper cup', area: [172, 196, 20, 16], stand: [185, 205],
+      look: 'An empty coffee cup. Even the coffee gave up.',
+      take: "No deposit on paper cups. I checked. Mentally.",
+    },
+    {
+      id: 'puddle', name: 'puddle', area: [16, 226, 113, 26], stand: [100, 228],
+      look: 'A puddle with a cigarette butt doing slow laps in it.',
+      use: 'My boots are waterproof. My patience is not.',
+      talk: 'The puddle keeps its thoughts to itself.',
+    },
+    {
+      id: 'cupRight', name: 'paper cup', area: [434, 223, 22, 15], stand: [440, 228],
+      look: 'Another abandoned cup. There is a theme here.',
+      take: 'I will not start a cup collection.',
+    },
+  ],
+};
+
 const study: Room = {
   id: 'study',
   name: 'Study',
@@ -293,4 +368,4 @@ const hallway: Room = {
   ],
 };
 
-export const ROOMS: Record<string, Room> = { study, hallway };
+export const ROOMS: Record<string, Room> = { tube, study, hallway };

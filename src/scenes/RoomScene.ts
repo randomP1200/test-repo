@@ -31,7 +31,10 @@ const COLORS = {
 };
 
 const FONT = 'Georgia, "Times New Roman", serif';
-const WALK_SPEED = 120; // stage pixels per second
+const HERO_FIGURE_H = 300; // figure height inside a hero.png frame
+const HERO_FOOT_PAD = 3; // empty pixels under the feet in each frame
+const HERO_IDLE = 8;
+const STRIDE = 1.15; // body heights walked per second
 const INV_SLOTS = 6;
 
 interface Pending {
@@ -49,13 +52,13 @@ interface SceneData {
 export class RoomScene extends Phaser.Scene {
   private room!: Room;
   private bg!: Phaser.GameObjects.Graphics;
-  private playerG!: Phaser.GameObjects.Graphics;
+  private hero!: Phaser.GameObjects.Sprite;
+  private shadow!: Phaser.GameObjects.Ellipse;
   private debugG: Phaser.GameObjects.Graphics | null = null;
 
   private pos = { x: 0, y: 0 };
   private target = { x: 0, y: 0 };
   private facing = 1;
-  private stepPhase = 0;
   private moving = false;
   private pending: Pending | null = null;
   private leaving = false;
@@ -87,8 +90,15 @@ export class RoomScene extends Phaser.Scene {
     this.invObjects = [];
   }
 
+  preload(): void {
+    this.load.spritesheet('hero', 'assets/hero.png', { frameWidth: 146, frameHeight: 306 });
+    for (const r of Object.values(ROOMS)) {
+      if (r.background) this.load.image(`bg-${r.background}`, `assets/${r.background}.jpg`);
+    }
+  }
+
   create(): void {
-    this.room = ROOMS[state.room] ?? ROOMS.study;
+    this.room = ROOMS[state.room] ?? ROOMS.tube;
 
     // Draw everything on a 640x360 stage; the 2x camera keeps it sharp.
     const cam = this.cameras.main;
@@ -96,8 +106,21 @@ export class RoomScene extends Phaser.Scene {
     cam.centerOn(STAGE_W / 2, STAGE_H / 2);
     cam.setBackgroundColor('#000000');
 
-    this.bg = this.add.graphics().setDepth(0);
-    this.playerG = this.add.graphics().setDepth(10);
+    if (this.room.background) {
+      this.add.image(0, 0, `bg-${this.room.background}`).setOrigin(0).setDisplaySize(STAGE_W, ROOM_H).setDepth(0);
+    }
+    this.bg = this.add.graphics().setDepth(1);
+
+    if (!this.anims.exists('walk')) {
+      this.anims.create({
+        key: 'walk',
+        frames: this.anims.generateFrameNumbers('hero', { start: 0, end: 7 }),
+        frameRate: 10,
+        repeat: -1,
+      });
+    }
+    this.shadow = this.add.ellipse(0, 0, 10, 3, 0x000000, 0.35);
+    this.hero = this.add.sprite(0, 0, 'hero', HERO_IDLE).setOrigin(0.5, 1 - HERO_FOOT_PAD / 306);
     if (new URLSearchParams(location.search).has('debug')) this.debugG = this.add.graphics().setDepth(50);
 
     const [sx, sy] = this.initData.spawn ?? this.room.spawn;
@@ -126,8 +149,8 @@ export class RoomScene extends Phaser.Scene {
     cam.fadeIn(250, 0, 0, 0);
 
     if (this.initData.message) this.say(this.initData.message);
-    else if (this.initData.fresh || (!hadSave && !this.initData.spawn)) {
-      this.say("Locked in for the night again. The front door is down the hall, but where's its key?");
+    else if (this.room.intro && (this.initData.fresh || (!hadSave && !this.initData.spawn))) {
+      this.say(this.room.intro);
     }
   }
 
@@ -164,8 +187,15 @@ export class RoomScene extends Phaser.Scene {
 
   private walkTo(x: number, y: number): void {
     const w = this.room.walk;
-    this.target.x = Phaser.Math.Clamp(x, w.left, w.right);
-    this.target.y = Phaser.Math.Clamp(y, w.top, w.bottom);
+    const ty = Phaser.Math.Clamp(y, w.top, w.bottom);
+    let [lo, hi] = [w.left, w.right];
+    if (this.room.bounds) {
+      const [bl, br] = this.room.bounds(ty);
+      lo = Math.max(lo, bl);
+      hi = Math.min(hi, br);
+    }
+    this.target.x = Phaser.Math.Clamp(x, lo, hi);
+    this.target.y = ty;
   }
 
   // ---------------------------------------------------------------- actions
@@ -323,12 +353,11 @@ export class RoomScene extends Phaser.Scene {
     const dy = this.target.y - this.pos.y;
     const d = Math.hypot(dx, dy);
     if (d > 1) {
-      const step = Math.min(WALK_SPEED * dt, d);
+      const step = Math.min(this.heroHeight() * STRIDE * dt, d);
       this.pos.x += (dx / d) * step;
       this.pos.y += (dy / d) * step;
       if (Math.abs(dx) > 1) this.facing = dx > 0 ? 1 : -1;
       this.moving = true;
-      this.stepPhase += dt * 12;
     } else {
       this.moving = false;
       if (this.pending && !this.leaving) {
@@ -339,11 +368,11 @@ export class RoomScene extends Phaser.Scene {
     }
 
     this.bg.clear();
-    this.room.draw(this.bg, time);
+    this.room.draw?.(this.bg, time);
     this.drawPlayer();
 
     // Speech floats above the player's head and stays on screen.
-    const headY = this.pos.y - 58 * this.depthScale();
+    const headY = this.pos.y - this.heroHeight();
     this.speech.setVisible(this.time.now < this.speechUntil);
     this.speech.setPosition(
       Phaser.Math.Clamp(this.pos.x, 160, STAGE_W - 160),
@@ -359,44 +388,36 @@ export class RoomScene extends Phaser.Scene {
       }
       const w = this.room.walk;
       this.debugG.lineStyle(1, 0xff4488, 0.9).strokeRect(w.left, w.top, w.right - w.left, w.bottom - w.top);
+      if (this.room.bounds) {
+        const [tl, tr] = this.room.bounds(w.top);
+        const [bl, br] = this.room.bounds(w.bottom);
+        this.debugG
+          .lineStyle(1, 0xffdd00, 0.9)
+          .lineBetween(tl, w.top, bl, w.bottom)
+          .lineBetween(tr, w.top, br, w.bottom);
+      }
     }
   }
 
-  /** People further away (higher up the floor) are drawn smaller. */
-  private depthScale(): number {
+  /** How tall the hero is drawn where he stands: further away (higher up the floor) is smaller. */
+  private heroHeight(): number {
+    const p = this.room.perspective;
+    if (p) return Math.max(20, p.scale * (this.pos.y - p.horizon));
     const w = this.room.walk;
-    return 1.05 + ((this.pos.y - w.top) / (w.bottom - w.top)) * 0.4;
+    return 62 * (1.05 + ((this.pos.y - w.top) / (w.bottom - w.top)) * 0.4);
   }
 
   private drawPlayer(): void {
-    const g = this.playerG;
-    const k = this.depthScale();
-    const f = this.facing;
+    const h = this.heroHeight();
     const { x, y } = this.pos;
-    g.clear();
-    g.setDepth(10 + y / 1000);
-    // Draws a box in "character space" (feet at 0,0; facing right), mirrored when facing left.
-    const R = (color: number, bx: number, by: number, bw: number, bh: number) => {
-      g.fillStyle(color, 1);
-      const left = f > 0 ? x + bx * k : x - (bx + bw) * k;
-      g.fillRect(left, y + by * k, bw * k, bh * k);
-    };
-
-    g.fillStyle(0x000000, 0.3);
-    g.fillEllipse(x, y, 26 * k, 6 * k);
-
-    const swing = this.moving ? Math.sin(this.stepPhase) * 4 : 0;
-    const bob = this.moving ? Math.abs(Math.sin(this.stepPhase)) * 1.5 : 0;
-    R(0x2a2a44, -6, -18 + swing / 2, 5, 18 - swing / 2); // back leg
-    R(0x2a2a44, 1, -18 - swing / 2, 5, 18 + swing / 2); // front leg
-    R(0x1a1a22, -7, -3, 7, 3);
-    R(0x1a1a22, 1, -3, 8, 3);
-    R(0x3a7bd5, -8, -38 - bob, 17, 22); // body
-    R(0x2c5ea8, -11, -36 - bob, 4, 16 + swing / 2); // back arm
-    R(0x2c5ea8, 8, -36 - bob, 4, 16 - swing / 2); // front arm
-    R(0xf0c8a0, -6, -52 - bob, 13, 14); // head
-    R(0x5a3a1a, -7, -55 - bob, 14, 6); // hair
-    R(0x5a3a1a, -7, -52 - bob, 4, 6);
-    R(0x222222, 4, -47 - bob, 2, 2); // eye
+    const depth = 10 + y / 1000;
+    this.hero.setPosition(x, y).setScale(h / HERO_FIGURE_H).setFlipX(this.facing < 0).setDepth(depth);
+    this.shadow.setPosition(x, y).setSize(h * 0.42, h * 0.07).setDepth(depth - 0.0001);
+    if (this.moving) {
+      if (!this.hero.anims.isPlaying) this.hero.play('walk');
+    } else if (this.hero.anims.isPlaying || String(this.hero.frame.name) !== String(HERO_IDLE)) {
+      this.hero.stop();
+      this.hero.setFrame(HERO_IDLE);
+    }
   }
 }

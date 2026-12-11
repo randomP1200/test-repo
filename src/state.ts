@@ -1,5 +1,5 @@
 // Everything that changes during play lives here, so saving is one JSON blob.
-const SAVE_KEY = 'adventure-test-save-v1';
+const SAVE_KEY = 'adventure-test-save-v2';
 
 export interface GameState {
   room: string;
@@ -7,7 +7,7 @@ export interface GameState {
   inventory: string[];
 }
 
-const fresh = (): GameState => ({ room: 'study', flags: {}, inventory: [] });
+const fresh = (): GameState => ({ room: 'tube', flags: {}, inventory: [] });
 
 function load(): GameState | null {
   try {

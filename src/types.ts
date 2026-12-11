@@ -31,15 +31,29 @@ export interface Hotspot {
 export interface Room {
   id: string;
   name: string;
-  /** The floor area the player can walk on. Smaller near the top = further away. */
+  /** The floor area the player can walk on: its top and bottom edge, and its widest left/right. */
   walk: { left: number; right: number; top: number; bottom: number };
+  /**
+   * Optional narrower floor, e.g. a corridor that shrinks towards the back.
+   * Returns the walkable [minX, maxX] at a given y.
+   */
+  bounds?: (y: number) => [number, number];
+  /**
+   * Real perspective: the player's height in stage pixels is `scale * (y - horizon)`.
+   * Without it, the player is drawn at a fixed size that grows a little towards the front.
+   */
+  perspective?: { horizon: number; scale: number };
   /** Where the player starts if they don't come through a door. */
   spawn: Point;
+  /** Painted background: an image in public/assets/, drawn to fill the 640x270 room. */
+  background?: string;
   /**
-   * Placeholder art, drawn with code every frame. Later this is replaced by a
-   * painted background image plus a few small sprites for things that change.
+   * Placeholder art drawn with code every frame, or extra effects on top of a
+   * painted background (flickering lights, rain).
    */
-  draw: (g: Phaser.GameObjects.Graphics, time: number) => void;
+  draw?: (g: Phaser.GameObjects.Graphics, time: number) => void;
+  /** Said when the game starts in this room. */
+  intro?: string;
   hotspots: Hotspot[];
 }
 

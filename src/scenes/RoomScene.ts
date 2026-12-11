@@ -5,6 +5,7 @@ import { ITEMS } from '../data/items';
 import { state, save, resetState, hadSave } from '../state';
 import type { Hotspot, Point, Prop, Reaction, Rect, Room } from '../types';
 import { COLORS, FONT } from '../ui';
+import { asset } from '../assets';
 
 const DEFAULT_LOOK = ['Nothing special about it.', "It's exactly what it looks like."];
 const DEFAULT_USE = ["I can't think of anything to do with that.", 'Nothing happens.', "I'd rather not."];
@@ -95,10 +96,10 @@ export class RoomScene extends Phaser.Scene {
   }
 
   preload(): void {
-    this.load.spritesheet('hero', 'assets/hero.png', { frameWidth: 146, frameHeight: 306 });
+    this.load.spritesheet('hero', asset('hero.png'), { frameWidth: 146, frameHeight: 306 });
     for (const r of Object.values(ROOMS)) {
-      if (r.background) this.load.image(`bg-${r.background}`, `assets/${r.background}.jpg`);
-      for (const p of r.props ?? []) this.load.image(`prop-${p.key}`, `assets/${p.key}.png`);
+      if (r.background) this.load.image(`bg-${r.background}`, asset(`${r.background}.jpg`));
+      for (const p of r.props ?? []) this.load.image(`prop-${p.key}`, asset(`${p.key}.png`));
     }
   }
 

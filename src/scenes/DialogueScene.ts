@@ -3,6 +3,7 @@ import { STAGE_W, STAGE_H, RENDER_SCALE } from '../config';
 import { DIALOGUES } from '../data/dialogues';
 import { flag, setFlag, save } from '../state';
 import { COLORS, FONT } from '../ui';
+import { asset } from '../assets';
 import type { Dialogue, DialogueChoice } from '../types';
 
 // The conversation screen, opened on top of the paused room:
@@ -54,7 +55,7 @@ export class DialogueScene extends Phaser.Scene {
 
   preload(): void {
     const key = `portrait-${this.dlg.portrait}`;
-    if (!this.textures.exists(key)) this.load.image(key, `assets/${this.dlg.portrait}.jpg`);
+    if (!this.textures.exists(key)) this.load.image(key, asset(`${this.dlg.portrait}.jpg`));
   }
 
   create(): void {

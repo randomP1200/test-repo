@@ -53,7 +53,8 @@ Items picked up early and used much later.
 - **A very good stick.** Found in Sipoonkorpi. Becomes useful down the road.
   - **(suggestion)** A running gag: he refuses to throw it away, and looking at it always gets a fond line ("Still a very good stick.").
   - Possible uses later (suggestions): fishing a key out of somewhere on the ship, propping open a window or jamming a door during the Rouen museum break-in, or reaching something high in an old monastery.
-- **A broken umbrella.** From the bin in the Malmi station stairwell (in the test game). Three bent spokes, one torn panel. Use still open.
+- **A broken umbrella.** From the bin in the Malmi station stairwell (in the test game). Three bent spokes, one torn panel. Optional: the player can walk past it. Fixed with the cable ties and pliers, it's one of the two ways past the bouncer in Kallio (Act 1, Wednesday evening).
+- **Cable ties and pliers.** From the tool box on Malmin Nova's roof (Act 1). Used to dry the cardigan, and kept: they fix the umbrella in Kallio. Since the roof is part of the main chain, the player always has them.
 - **A bunch of US dollars.** Payment for the rare bottle from the Norwegian professor, on the cruise. Kept for a future puzzle.
   - Likely to end up burned at some point. **(suggestion)** The money nobody in Europe accepts finally becomes useful as kindling: to light a fire, make smoke for a distraction, or send a signal.
 
@@ -118,7 +119,7 @@ Puzzle structure: the chain is long and mostly linear. **(suggestion)** To give 
 
 The gopnik has no part in this chain. He squats and smokes, the first appearance of the game's recurring statue character (see Characters). **(suggestion)** Talking to him gets one word: asked how to get swelling down, he blows out smoke and says "Нет." ("No.")
 
-**(suggestion)** The leftover cable ties go into the inventory. They tie the tenderloin round the ankle, and could come in handy later in the game.
+The cable ties and pliers stay in the inventory: they fix the umbrella in Kallio. **(suggestion)** The ties also tie the tenderloin round the ankle.
 
 #### Draft dialogue: the shop run
 
@@ -231,7 +232,53 @@ Inside Malmin Nova, heard from by the restrooms:
 > **Hero:** It's the law. You can't sell to someone who's had too much.  
 > **Roadie:** Then where am I supposed to get more?
 
-### Act 1, Wednesday evening: beers on Vaasankatu
+### Act 1, Wednesday evening: Kallio and beers on Vaasankatu
+
+**Getting into the bar.** He gets to Kallio and finds he's left his ID at home. He's 20, but the bouncer won't let him in without it.
+
+Two rooms:
+- **Piritori**, the square by Sörnäinen metro. Busy, people everywhere, drug deals going on in plain sight. Like Ala-Malmintori's ghosts, the people are scenery with a line or two each. A parking warden is working this end, bored, with a rain cover over her ticket machine.
+- **Vaasankatu**, outside the bar: the door, the bouncer, and the bouncer's car parked right in front. The bar's awning is torn, so the bouncer stands in the rain, soaked. A BMW badge keychain hangs out of his chest pocket.
+
+Two ways in. Either one works on its own, so a player who never picked up the umbrella isn't stuck:
+
+1. **The fixed umbrella.** If he has the broken umbrella from the Malmi stairwell, he fixes it with the pliers and cable ties from Malmin Nova's roof: the pliers straighten the spokes, the cable ties hold the broken ones and the torn panel. He gives it to the soaked bouncer, who still can't see an ID, but suddenly doesn't see him walk in either.
+2. **The BMW.** A tuned BMW stands in the loading zone right in front of the bar. The keychain in the bouncer's chest pocket says whose it is. He tells the parking warden at Piritori about it; she starts writing a ticket, the bouncer storms over to argue with his back to the door, and the hero slips in.
+
+**(suggestion)** The bar gets a made-up name. A bouncer letting someone in without ID is a poor look for a real business.
+
+**(suggestion)** The gopnik's first cameo: squatting in Piritori, smoking. No explanation.
+
+Draft lines:
+
+> **Bouncer:** ID.  
+> **Hero:** *(pats his pockets)* It's in my other jacket. At home. In Malmi.  
+> **Bouncer:** Then so are you.  
+> **Hero:** I'm twenty.  
+> **Bouncer:** And I'm a ballerina. ID.
+
+Looking at the bouncer: *"Built like a fridge, soaked like a sponge. A BMW keychain hangs out of his chest pocket, badge facing out. He wants people to see that."*
+
+Looking at the car: *"A tuned BMW in the loading zone, right in front of the door. Lowered, black rims, freshly waxed. The rain beads up on it like it's too good to get wet."*
+
+The fixed umbrella:
+
+> **Hero:** Here. For you.  
+> **Bouncer:** *(opens it, and it holds)* ...Cable ties?  
+> **Hero:** Engineering.  
+> **Bouncer:** *(under the umbrella, staring straight ahead)* I'm going to look at the street for a minute. A long minute.
+
+The BMW:
+
+> **Hero:** There's a BMW in the loading zone on Vaasankatu.  
+> **Warden:** *(lights up)* Loading zone, you say.
+
+> **Bouncer:** HEY! I'm WORKING! I'm right THERE!  
+> **Warden:** Then you can see the sign too.
+
+*The hero slips in behind his back.*
+
+**At the bar:**
 
 - At the bar the friend tells him his band has landed a gig on Friday as the warm-up act for a bigger band, and record company people are supposed to be in the crowd.
 - The problem: nobody has heard from the bigger band in a day, and nobody knows where they are. No headliner, no gig, no record company people.

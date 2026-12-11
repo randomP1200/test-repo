@@ -212,4 +212,119 @@ const courier: Dialogue = {
   },
 };
 
-export const DIALOGUES: Record<string, Dialogue> = { courier };
+// The two guys outside Malmintori who matter for the courier's ankle chain
+// (story.md, "helping the courier home"). They only talk once the courier has
+// been paid; before that, double tap gives the hotspot's one-liner. For now it's
+// small talk that sets them up: the shop run and the liquor store scene come
+// with the broken trolley.
+
+// The jittery, shirtless one in the flaming beanie. A shoplifter by trade.
+const beanieTopics: DialogueChoice[] = [
+  { text: 'With who?', once: true, next: 'them' },
+  { text: 'Where are your shoes?', once: true, next: 'shoes' },
+  { text: "Aren't you cold?", once: true, next: 'cold' },
+  { text: 'Nice sunglasses.', once: true, next: 'shades' },
+  { text: 'What are you doing out here?', once: true, next: 'business', then: () => setFlag('beanieBusiness') },
+  { text: 'Could you get me something, then?', once: true, show: () => flag('beanieBusiness'), next: 'anything' },
+  { text: 'See you around.', next: 'bye' },
+];
+
+const beanie: Dialogue = {
+  name: 'Beanie guy',
+  portrait: 'portrait-beanie',
+  start: () => {
+    const first = !flag('metBeanie');
+    setFlag('metBeanie');
+    return first ? 'first' : 'again';
+  },
+  nodes: {
+    first: { say: ["You're not with them, are you?"], choices: beanieTopics },
+    again: { say: ["Oh. It's you. Thought you were someone."], choices: beanieTopics },
+    them: {
+      say: ['Them. You know.', "If you don't know, you're not with them. Good. That's good."],
+      choices: beanieTopics,
+    },
+    shoes: { say: ["Sold 'em. Twenty euros. Great deal.", 'Well. Great deal for about an hour.'], choices: beanieTopics },
+    cold: { say: ['Cold is a state of mind, man.', "A state of mind I'm in right now. But still."], choices: beanieTopics },
+    shades: {
+      say: ["It's not sunny. That's not what they're for.", "They're so nobody can see where I'm looking.", '...Nice pockets, by the way.'],
+      choices: beanieTopics,
+    },
+    business: {
+      say: [
+        'Business. Little bit of this, little bit of that. Mostly that.',
+        "If you ever need something from in there, I'm your man. Prices nobody can beat.",
+        'Zero. My prices are zero.',
+      ],
+      choices: beanieTopics,
+    },
+    anything: {
+      say: ['Depends. What do you need?', "Nothing? Come back when you know. Everybody needs something, sooner or later.", 'Usually sooner.'],
+      choices: beanieTopics,
+    },
+    bye: { say: ['Not if I see you first.'], choices: [] },
+  },
+};
+
+// The greasy-haired one in the bomber jacket: out-of-work roadie for Kiskopora,
+// an old local metal band (our own invention). Already drunk, and running dry.
+const roadieTopics: DialogueChoice[] = [
+  { text: "How's it going?", once: true, next: 'juice', then: () => setFlag('roadieJuice') },
+  {
+    text: "I've got seven fifty, and it's my bus fare.",
+    once: true,
+    show: () => flag('roadieJuice'),
+    next: 'busFare',
+    then: () => setFlag('heardKiskopora'),
+  },
+  { text: 'Kiskopora?', once: true, show: () => flag('heardKiskopora'), next: 'band' },
+  { text: 'What happened to your forehead?', once: true, next: 'scar', then: () => setFlag('roadieScar') },
+  { text: 'And your face?', once: true, show: () => flag('roadieScar'), next: 'face' },
+  { text: 'Nice patches.', once: true, next: 'patches' },
+  { text: "You've had a few, haven't you?", once: true, next: 'drunk' },
+  { text: 'See you.', next: 'bye' },
+];
+
+const roadie: Dialogue = {
+  name: 'Roadie',
+  portrait: 'portrait-roadie',
+  start: () => {
+    const first = !flag('metRoadie');
+    setFlag('metRoadie');
+    return first ? 'first' : 'again';
+  },
+  nodes: {
+    first: { say: ['Do I know you?', "Doesn't matter. Nobody knows anybody anymore."], choices: roadieTopics },
+    again: { say: ['You again.'], choices: roadieTopics },
+    juice: {
+      say: [
+        "Running out of juice. That's how it's going.",
+        "This stuff's water anyway. I need something with a bit of a kick.",
+        'You buying?',
+      ],
+      choices: roadieTopics,
+    },
+    busFare: {
+      say: ['Bus fare. Ha.', 'Twelve years on the road with Kiskopora, and I never once paid for a bus.'],
+      choices: roadieTopics,
+    },
+    band: {
+      say: [
+        'Best band Malmi ever had. Loud as a freight train, and about as subtle.',
+        'I humped their amps from ninety-one till they split. Every gig, every van, every ferry.',
+        "Then they split, and nobody needs a roadie for a band that doesn't exist.",
+      ],
+      choices: roadieTopics,
+    },
+    scar: { say: ['Kuopio, ninety-four. Monitor wedge.', 'The wedge won.'], choices: roadieTopics },
+    face: { say: ["That's from Tuesday. Shorter story."], choices: roadieTopics },
+    patches: {
+      say: ['Lemmy shook my hand once. Helsinki. Didn\'t wash it for a week.', 'The other one I just like.'],
+      choices: roadieTopics,
+    },
+    drunk: { say: ['A few what?', 'This is my first.', 'Of this one.'], choices: roadieTopics },
+    bye: { say: ["Cheers. If there's any left."], choices: [] },
+  },
+};
+
+export const DIALOGUES: Record<string, Dialogue> = { courier, beanie, roadie };

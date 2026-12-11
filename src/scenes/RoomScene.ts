@@ -425,7 +425,7 @@ export class RoomScene extends Phaser.Scene {
     } else if (h.cutscene?.when()) {
       this.openOverlay(h.cutscene.key, {}, h.cutscene.then);
       return;
-    } else if (h.talk) {
+    } else if (h.talk && (!h.talkWhen || h.talkWhen())) {
       this.openOverlay('dialogue', { id: h.talk });
       return;
     } else {

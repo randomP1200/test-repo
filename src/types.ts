@@ -22,6 +22,8 @@ export interface Hotspot {
   use?: Reaction;
   /** Double tap opens this conversation (an id in src/data/dialogues.ts) instead of `use`. */
   talk?: string;
+  /** With `talk`: only talk while this returns true; otherwise double tap gives `use`. */
+  talkWhen?: () => boolean;
   /** Dragging an inventory item onto this hotspot, keyed by item id. */
   useItem?: Record<string, Reaction>;
   /** Tapping this hotspot walks the player out to another room. */

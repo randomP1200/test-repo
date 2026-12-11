@@ -309,13 +309,21 @@ const malmintori: Room = {
     },
     {
       id: 'bomber', name: 'guy in a bomber jacket', area: [262, 164, 26, 64], stand: [258, 248],
-      look: 'Long greasy hair, green bomber jacket, ripped jeans, and a can of the cheapest stuff there is. Smells like a Tuesday that never ended.',
+      look: () =>
+        flag('heardKiskopora')
+          ? "Kiskopora's old roadie. Visibly drunk. No shop's allowed to serve him like that; I'd refuse him myself."
+          : 'Long greasy hair, green bomber jacket, ripped jeans, and a can of the cheapest stuff there is. Smells like a Tuesday that never ended.',
       use: '"Alright?" He nods once. That\'s all I\'m getting.',
+      // Not in the mood for chat until the courier business is done (story.md).
+      talk: 'roadie',
+      talkWhen: () => flag('paid'),
     },
     {
       id: 'flames', name: 'shirtless guy', area: [293, 162, 26, 66], stand: [334, 232],
-      look: "No shirt, no shoes, flaming beanie and sport sunglasses. In this rain. And he keeps checking over his shoulder, like someone's after him.",
+      look: "Skin and bones, and pale as a ghost. No shirt, no shoes, flaming beanie and sport sunglasses. In this rain. And he keeps checking over his shoulder, like someone's after him.",
       use: '"Where are your shoes?" "Sold \'em." He says it like it was a great deal.',
+      talk: 'beanie',
+      talkWhen: () => flag('paid'),
     },
   ],
 };

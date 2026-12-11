@@ -99,7 +99,7 @@ How it plays:
    - **(suggestion)** How to set him off: the main character knows from work exactly what gets a drunk going at the counter. He tells him the liquor store is running a free tasting. The guy storms in demanding his free sample.
 7. **Drying.** On the roof, a maintenance tool box has cable ties and pliers. Cable-tie the cardigan to the fan's grille, and five minutes of warm air dries it. Cut it loose with the pliers.
 8. **The shop run.** He puts on the warm, dry cardigan and goes in. A "5 minutes later" card. He comes back with a whole beef tenderloin, and a sirloin for himself as his fee.
-9. **The ankle.** The tenderloin goes round the courier's ankle, the cold takes the swelling down, and he can hobble to his bike and get home.
+9. **The ankle.** The tenderloin goes round the courier's ankle and the cold takes the worst of the swelling down, but he still can't walk. The main character has to help him home; the bike stays outside Nova until tomorrow, if it's still there.
 
 Puzzle structure: the chain is long and mostly linear. **(suggestion)** To give a stuck player something else to work on, the shirtless guy is also barefoot (he sold his shoes), so he could need something on his feet as well: the old ladies' knitted socks left on the passage windowsill. That gives a second branch (feet) next to the cardigan (top), solvable in any order. If this is used, the "nobody looks at feet" line in the draft below changes.
 

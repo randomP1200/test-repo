@@ -169,7 +169,7 @@ const passage: Room = {
   props: [
     // The bag goes with the player while they do his deliveries.
     { key: 'passage-bag', x: 68.5, y: 159, baseline: 226, visible: bagHere },
-    { key: 'passage-courier', x: 138.5, y: 141, baseline: 211 },
+    { key: 'passage-courier', x: 127.5, y: 144, baseline: 211 },
   ],
 
   hotspots: [
@@ -215,7 +215,7 @@ const passage: Room = {
       use: '"Hands off the bag." He didn\'t even look up. Okay. Noted.',
     },
     {
-      id: 'courier', name: 'courier', area: [140, 144, 98, 74], stand: [252, 226],
+      id: 'courier', name: 'courier', area: [138, 150, 98, 70], stand: [252, 226],
       look: 'A Mol7 courier, sitting on the wet floor like the floor owes him money.',
       talk: 'courier',
       useItem: {

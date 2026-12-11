@@ -3,7 +3,7 @@ import { STAGE_W, STAGE_H, ROOM_H, RENDER_SCALE } from '../config';
 import { ROOMS } from '../data/rooms';
 import { ITEMS } from '../data/items';
 import { state, save, resetState, hadSave } from '../state';
-import type { Hotspot, Point, Prop, Reaction, Room } from '../types';
+import type { Hotspot, Point, Prop, Reaction, Rect, Room } from '../types';
 import { COLORS, FONT } from '../ui';
 
 const DEFAULT_LOOK = ['Nothing special about it.', "It's exactly what it looks like."];
@@ -241,27 +241,53 @@ export class RoomScene extends Phaser.Scene {
   }
 
   /**
-   * Walks around an obstacle by passing in front of it (obstacles stand on the floor,
-   * so going round the front is always possible). Good enough for a pillar or a bench.
+   * Walks around obstacles by passing in front of them (obstacles stand on the floor,
+   * so going round the front is always possible). Several obstacles in a row are
+   * handled one after another, nearest first.
    */
   private routeAround(goal: Point): Point[] {
-    const m = 5;
-    for (const [ox, oy, ow, oh] of this.room.obstacles ?? []) {
-      const left = ox - m;
-      const right = ox + ow + m;
-      const front = oy + oh + m;
-      const box = new Phaser.Geom.Rectangle(left, oy - m, right - left, front - (oy - m));
-      // A goal inside the obstacle moves to just in front of it.
-      if (box.contains(goal[0], goal[1])) goal = [goal[0], front + 1];
-      const line = new Phaser.Geom.Line(this.pos.x, this.pos.y, goal[0], goal[1]);
-      if (!Phaser.Geom.Intersects.LineToRectangle(line, box)) continue;
-      const L: Point = [left, front + 1];
-      const R: Point = [right, front + 1];
-      if (this.pos.x < left && goal[0] > right) return [L, R, goal];
-      if (this.pos.x > right && goal[0] < left) return [R, L, goal];
-      return [goal[0] < ox + ow / 2 ? L : R, goal];
+    // A goal inside an obstacle moves to just in front of it.
+    for (const o of this.room.obstacles ?? []) {
+      const b = this.obstacleBox(o);
+      if (Phaser.Geom.Rectangle.Contains(b, goal[0], goal[1])) goal = [goal[0], b.bottom + 1];
     }
-    return [goal];
+    return this.planPath([this.pos.x, this.pos.y], goal, 0);
+  }
+
+  /** An obstacle with a little margin around it. */
+  private obstacleBox([ox, oy, ow, oh]: Rect): Phaser.Geom.Rectangle {
+    const m = 5;
+    return new Phaser.Geom.Rectangle(ox - m, oy - m, ow + 2 * m, oh + 2 * m);
+  }
+
+  private planPath(from: Point, goal: Point, depth: number): Point[] {
+    if (depth > 6) return [goal];
+    // The first obstacle in the way: the nearest one the straight line crosses.
+    const line = new Phaser.Geom.Line(from[0], from[1], goal[0], goal[1]);
+    let hit: Phaser.Geom.Rectangle | null = null;
+    let best = Infinity;
+    for (const o of this.room.obstacles ?? []) {
+      const b = this.obstacleBox(o);
+      if (Phaser.Geom.Rectangle.Contains(b, from[0], from[1])) continue;
+      if (!Phaser.Geom.Intersects.LineToRectangle(line, b)) continue;
+      const d = Phaser.Math.Distance.Between(from[0], from[1], b.centerX, b.centerY);
+      if (d < best) [best, hit] = [d, b];
+    }
+    if (!hit) return [goal];
+    const L: Point = [hit.left, hit.bottom + 1];
+    const R: Point = [hit.right, hit.bottom + 1];
+    let way: Point[];
+    if (from[0] < hit.left && goal[0] > hit.right) way = [L, R];
+    else if (from[0] > hit.right && goal[0] < hit.left) way = [R, L];
+    else way = [goal[0] < hit.centerX ? L : R];
+    // Each leg of the detour may cross another obstacle in turn.
+    const out: Point[] = [];
+    let a = from;
+    for (const p of [...way, goal]) {
+      out.push(...this.planPath(a, p, depth + 1));
+      a = p;
+    }
+    return out;
   }
 
   // ---------------------------------------------------------------- actions

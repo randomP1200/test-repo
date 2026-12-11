@@ -52,7 +52,7 @@ const tube: Room = {
     },
     {
       id: 'farEnd', name: 'stairs to Malmin Nova', area: [308, 104, 42, 24], stand: [318, 171],
-      exit: { to: 'square', at: [10, 206] },
+      exit: { to: 'square', at: [216, 164] },
       look: 'The other end of the tube. Stairs down to Ala-Malmintori and Malmin Nova.',
     },
     {
@@ -299,37 +299,49 @@ const malmintori: Room = {
   ],
 };
 
-// Ala-Malmintori, the square outside Malmin Nova's main entrance, at the bottom of
-// the stairs from the tube's far end. Painted from a photo
-// (concept-art/ala-malmintori.jpg). The square's regulars are painted into the
-// background: they're scenery to look at and poke, not people to talk to.
+// Ala-Malmintori, looking from the corner of Makalu's building towards Malmin Nova.
+// Painted from a photo (concept-art/ala-malmintori.jpg). The square's regulars sit
+// on the granite benches, and CIN-CIN's terrace crowd is having a better night:
+// all of them scenery with a line each, not people to talk to. Each regular is
+// his own layer, so the player can pass behind them.
 const square: Room = {
   id: 'square',
   name: 'Ala-Malmintori',
   background: 'square',
-  walk: { left: 4, right: 636, top: 196, bottom: 262 },
-  // The planters in both front corners: keep out of them.
-  bounds: (y) => (y > 214 ? [84, 505] : [4, 636]),
-  perspective: { horizon: 180, scale: 1.61 },
-  spawn: [460, 258],
-  // The long bench and the regulars around the benches behind it, as one block:
-  // the player always passes in front of them.
-  obstacles: [[86, 194, 326, 58]],
+  walk: { left: 4, right: 540, top: 160, bottom: 262 },
+  // Keep out of the arcade behind its pillars, and of the big planter in the left corner.
+  bounds: (y) => [y < 190 ? 105 + (190 - y) * 2.6 : y > 232 ? 176 : 4, 540],
+  perspective: { horizon: 134, scale: 1.125 },
+  spawn: [216, 164],
+  obstacles: [
+    [316, 178, 229, 58], // the granite benches and the regulars on them
+    [292, 208, 32, 12], // the man in the long coat
+    [160, 215, 67, 36], // the smaller planter (round, so its front reaches lower)
+    [390, 150, 175, 30], // CIN-CIN's terrace
+  ],
   props: [
-    { key: 'square-bench', x: 81.5, y: 204.5, baseline: 251 },
-    { key: 'square-benchR', x: 482, y: 179, baseline: 221 },
-    { key: 'square-planter', x: 0, y: 217.5, baseline: 275 },
-    { key: 'square-right', x: 508.5, y: 0, baseline: 275 },
+    { key: 'square-pillar1', x: 54.5, y: 88, baseline: 190 },
+    { key: 'square-pillar2', x: 143, y: 110.5, baseline: 166 },
+    { key: 'square-pillar3', x: 173.5, y: 118.5, baseline: 157 },
+    { key: 'square-parka', x: 317, y: 125, baseline: 189 },
+    { key: 'square-beard', x: 336, y: 136, baseline: 199 },
+    { key: 'square-drinker', x: 374, y: 139.5, baseline: 205 },
+    { key: 'square-hood', x: 429.5, y: 160, baseline: 218 },
+    { key: 'square-coat', x: 291, y: 126, baseline: 218 },
+    { key: 'square-longbench', x: 408.5, y: 183.5, baseline: 236 },
+    { key: 'square-planter2', x: 158, y: 198, baseline: 245 },
+    { key: 'square-planter1', x: 88.5, y: 219.5, baseline: 275 },
+    { key: 'square-right', x: 540, y: 0, baseline: 275 },
   ],
 
   hotspots: [
     {
-      id: 'novaSign', name: 'Malmin Nova', area: [80, 48, 98, 38], stand: [60, 206],
+      id: 'novaSign', name: 'Malmin Nova', area: [232, 106, 57, 16], stand: [250, 164],
       look: 'Malmin Nova. "New Malmi". It was new once.',
-      use: 'I could go and stand inside where it\'s dry. Then the guard would come and stand next to me.',
+      use: "I could go and stand inside where it's dry. Then the guard would come and stand next to me.",
     },
     {
-      id: 'novaDoors', name: 'Malmin Nova entrance', area: [76, 135, 106, 47], stand: [60, 206],
+      id: 'novaDoors', name: 'Malmin Nova entrance', area: [234, 122, 49, 24], stand: [258, 164],
       look: 'Glass doors, warm light, the smell of a bakery that closed an hour ago.',
       use: () =>
         flag('paid')
@@ -337,76 +349,88 @@ const square: Room = {
           : 'Not tonight. Nothing in there for a guy with zero euros.',
     },
     {
-      id: 'supermarket', name: 'supermarket', area: [238, 77, 90, 58], stand: [430, 250],
+      id: 'supermarket', name: 'supermarket', area: [315, 82, 75, 42], stand: [300, 168],
       look: 'The supermarket. Fluorescent lights and three kinds of rye bread.',
       use: "With zero euros I'd just be window shopping. With a basket.",
     },
     {
-      id: 'street', name: 'street', area: [408, 133, 68, 49], stand: [450, 206],
-      look: 'The street runs on between the blocks of flats. Nothing for me that way tonight.',
-      use: 'Not that way. Kallio is the other direction, and so is my bus.',
+      id: 'arcade', name: 'arcade', area: [0, 96, 160, 86], stand: [70, 200],
+      look: "The arcade under Makalu's building. Dry, at least. It smells like it's been dry since 1985.",
+      use: 'Shelter from the rain, and nothing else. Every shop under here is closed.',
     },
     {
-      id: 'pub', name: 'pub', area: [521, 151, 77, 30], stand: [560, 206],
-      look: 'The pub under the flats. Every chair has a regular, and every regular has a chair.',
-      use: "If I go in there, I'm not coming out before closing time. And I can't pay.",
-    },
-    {
-      id: 'flats', name: 'block of flats', area: [480, 0, 118, 145], stand: [560, 206],
-      look: 'Eight floors of balconies. Half of them are storage, the other half are smoking rooms.',
+      id: 'flatsLeft', name: 'block of flats', area: [0, 0, 202, 92], stand: [120, 200],
+      look: "Makalu's building, from the square side. Red brick bands and streaks of rust. Somebody up there is frying onions.",
       use: "I don't know anyone up there. And nobody's buzzing in a wet stranger at this hour.",
     },
     {
-      id: 'bench', name: 'stone bench', area: [82, 205, 118, 45], stand: [140, 260],
-      look: 'A stone bench. Cold, wet, and decorated with cigarette butts.',
-      use: 'Sit on a wet stone bench in this weather? I want to get to Kallio, not to the doctor.',
+      id: 'flatsRight', name: 'block of flats', area: [408, 0, 132, 100], stand: [380, 172],
+      look: 'Brown brick below, white balconies above. Half of them are storage, the other half are smoking rooms.',
+      use: 'Not my building. Not my problem.',
     },
     {
-      id: 'planterL', name: 'planter', area: [0, 175, 75, 95], stand: [86, 260],
-      look: 'The flowers gave up sometime in October. The cans keep coming.',
-      use: 'Nothing in there but dead stalks and an empty can. Not even a deposit one.',
+      id: 'pub', name: 'CIN-CIN', area: [404, 104, 160, 32], stand: [382, 172],
+      look: "CIN-CIN. It's been here forever. The heaters are on full, and so is the karaoke.",
+      use: () =>
+        flag('paid')
+          ? "Seven fifty buys one pint in there. Or a bus to Kallio and back, and a friend who's buying. Easy maths."
+          : "With zero euros? They'd sell me a glass of tap water and a lecture.",
     },
     {
-      id: 'planterR', name: 'planter', area: [510, 212, 80, 58], stand: [498, 252],
-      look: 'Another planter full of dead stalks. Malmi\'s winter garden.',
-      use: 'I poke around in the dirt. Cigarette butts. I stop poking around in the dirt.',
+      id: 'terrace', name: 'terrace crowd', area: [462, 136, 90, 32], stand: [382, 172],
+      look: "CIN-CIN's terrace regulars. Pints up, singing something that's either a football song or a love song. Possibly both.",
+      use: '"Come on in, first round\'s on—" "On you?" "On YOU!" They laugh until one of them chokes on a peanut.',
     },
-    // The regulars, from left to right. Not people to talk to: a line each.
+    // The square's regulars, left to right. Not people to talk to: a line each.
     {
-      id: 'beard', name: 'bearded man', area: [181, 156, 50, 80], stand: [206, 258],
-      look: "A beard you could lose a sandwich in. He's been staring at the same can for a while.",
-      use: '"Got a euro?" he asks. "I was about to ask you the same thing." He nods. Fair.',
-    },
-    {
-      id: 'drinker', name: 'man with a can', area: [232, 150, 55, 76], stand: [258, 258],
-      look: 'Head back, can up, like it\'s a sunny terrace and not a rainy Wednesday.',
-      use: '"Cheers," he says, raising the can. I raise an empty hand back.',
-    },
-    {
-      id: 'hood', name: 'hooded guy', area: [276, 155, 36, 62], stand: [294, 258],
-      look: "Thin as a rake, nodding off on the bench. He's breathing. The guy in the parka keeps an eye on him.",
-      use: "I'll let him sleep. Whatever he's on, it's taking him somewhere warmer than this.",
-    },
-    {
-      id: 'parka', name: 'man in a parka', area: [328, 130, 32, 93], stand: [344, 258],
-      look: 'Parka, hands in pockets, half an eye on the sleeping one. The square\'s own night watchman.',
-      use: '"Nothing to see here," he says. He\'s right, to be fair.',
-    },
-    {
-      id: 'coat', name: 'man in a long coat', area: [367, 128, 43, 120], stand: [430, 250],
+      id: 'coat', name: 'man in a long coat', area: [291, 126, 31, 92], stand: [306, 232],
       look: 'Long coat, cigarette, and the look of a man who has watched every bus in Malmi leave without him.',
       use: '"Got a smoke?" "Don\'t smoke." "Smart. Got a euro, then?" "Not that smart."',
     },
     {
-      id: 'toStation', name: 'stairs to the station', area: [0, 140, 22, 76], stand: [8, 206],
-      exit: { to: 'tube', at: [318, 171] },
-      look: 'Back up the stairs to the station.',
+      id: 'parka', name: 'man in a parka', area: [318, 125, 20, 64], stand: [330, 243],
+      look: 'Parka, hands in pockets, half an eye on the hooded kid. The square\'s own night watchman.',
+      use: '"Nothing to see here," he says. He\'s right, to be fair.',
     },
     {
-      id: 'toMakalu', name: 'passage to Pekanraitti', area: [380, 254, 125, 16], stand: [460, 262],
+      id: 'beard', name: 'bearded man', area: [338, 136, 36, 64], stand: [356, 243],
+      look: "A beard you could lose a sandwich in. He's been staring at the same can for a while.",
+      use: '"Got a euro?" he asks. "I was about to ask you the same thing." He nods. Fair.',
+    },
+    {
+      id: 'drinker', name: 'man with a can', area: [376, 139, 44, 66], stand: [398, 243],
+      look: "Head back, can up, like it's a sunny terrace and not a granite bench in the rain.",
+      use: '"Cheers," he says, raising the can. I raise an empty hand back.',
+    },
+    {
+      id: 'hood', name: 'hooded guy', area: [431, 160, 29, 58], stand: [450, 243],
+      look: "Thin as a rake, nodding off on the bench. He's breathing. The guy in the parka keeps an eye on him.",
+      use: "I'll let him sleep. Whatever he's on, it's taking him somewhere warmer than this.",
+    },
+    {
+      id: 'bench', name: 'granite bench', area: [462, 196, 80, 42], stand: [500, 243],
+      look: 'A granite block. The city calls it a bench. Cold, wet, and decorated with cigarette butts.',
+      use: 'Sit on wet granite in this weather? I want to get to Kallio, not to the doctor.',
+    },
+    {
+      id: 'planter', name: 'planter', area: [89, 181, 138, 90], stand: [200, 258],
+      look: 'The flowers gave up sometime in October. The cans keep coming.',
+      use: 'Nothing in there but dead stalks and an empty can. Not even a deposit one.',
+    },
+    {
+      id: 'bin', name: 'rubbish bin', area: [543, 189, 43, 65], stand: [530, 250],
+      look: 'A bin with forty years of stickers on it. Overflowing, like everything else here.',
+      use: 'Nothing in there I want. Nothing in there anyone wants.',
+    },
+    {
+      id: 'toStation', name: 'way to the station', area: [204, 128, 26, 34], stand: [216, 164],
+      exit: { to: 'tube', at: [318, 171] },
+      look: 'Past Malmin Nova, back up the stairs to the station.',
+    },
+    {
+      id: 'toMakalu', name: 'Pekanraitti', area: [0, 190, 40, 80], stand: [14, 224],
       exit: { to: 'makalu', at: [622, 228] },
-      // Behind the viewer, at the near edge of the square (clear of the Inventory tab).
-      look: 'The passage to Pekanraitti, behind me. Makalu is right through there.',
+      look: "Round the corner of Makalu's building, to Pekanraitti.",
     },
   ],
 };
@@ -480,7 +504,7 @@ const makalu: Room = {
     },
     {
       id: 'toSquare', name: 'Ala-Malmintori', area: [598, 96, 42, 120], stand: [624, 228],
-      exit: { to: 'square', at: [460, 258] },
+      exit: { to: 'square', at: [20, 224] },
       look: 'The passage back to Ala-Malmintori.',
     },
   ],

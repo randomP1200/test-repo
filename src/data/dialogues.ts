@@ -115,7 +115,7 @@ const courier: Dialogue = {
         'Okay. I thought about it.',
         "You ride, we split whatever the app pays. Fifty-fifty.",
         "Phone's logged in. My bike's chained at the bottom of the stairs, other end of the tube. Code's 0-7-0-7.",
-        'Down the stairs, across Ala-Malmintori, through the passage. Makalu is right by Malmitalo.',
+        'Down the stairs, across Ala-Malmintori, round the corner to Pekanraitti. Makalu is right by Malmitalo.',
       ],
       choices: [
         {
@@ -147,7 +147,7 @@ const courier: Dialogue = {
     },
     directions: {
       say: [
-        'Other end of the tube, down the stairs to Ala-Malmintori, through the passage to Pekanraitti. Makalu is right by Malmitalo.',
+        'Other end of the tube, down the stairs to Ala-Malmintori, round the corner to Pekanraitti. Makalu is right by Malmitalo.',
         'Bike code 0-7-0-7. Go.',
       ],
       choices: [],

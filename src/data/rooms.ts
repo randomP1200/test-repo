@@ -45,8 +45,8 @@ const tube: Room = {
     },
     {
       id: 'staffDoor', name: 'staff door', area: [229, 99, 18, 50], stand: [245, 172],
+      exit: { to: 'stairs', at: [560, 246] },
       look: 'A grey door with a faded sign. Staff only, and the staff went home in the nineties.',
-      use: 'Locked. "Hello?" Not even an echo.',
     },
     {
       id: 'light', name: 'fluorescent light', area: [322, 0, 34, 28], stand: [330, 180],
@@ -77,6 +77,76 @@ const tube: Room = {
       id: 'cupRight', name: 'paper cup', area: [434, 223, 22, 15], stand: [440, 228],
       look: 'Another abandoned cup. There is a theme here.',
       use: 'I will not start a cup collection.',
+    },
+  ],
+};
+
+// The stairwell behind the staff door, painted from a photo of the real one.
+// The pillar is cut out as a separate picture so the player can walk behind it.
+const stairs: Room = {
+  id: 'stairs',
+  name: 'Stairwell',
+  background: 'stairs',
+  walk: { left: 8, right: 628, top: 222, bottom: 262 },
+  bounds: (y) => [Math.max(8, 178 - (y - 202) * (178 / 38) + 10), 628],
+  perspective: { horizon: 40, scale: 0.8 },
+  spawn: [560, 246],
+  obstacles: [[396, 210, 52, 29]],
+  props: [
+    { key: 'stairs-umbrella', x: 204, y: 90.5, visible: () => !flag('gotUmbrella') },
+    { key: 'stairs-pillar', x: 388, y: 0, baseline: 239 },
+  ],
+
+  hotspots: [
+    {
+      id: 'leftWindows', name: 'windows', area: [0, 0, 172, 132], stand: [120, 240],
+      look: 'Layers of tags on top of layers of tags. Give it a few more years and it counts as a museum.',
+      use: "Somebody's already said everything there is to say on this glass.",
+    },
+    {
+      id: 'stairWindows', name: 'windows', area: [218, 28, 113, 100], stand: [300, 226],
+      look: 'Rain running down the outside, tags all over the inside.',
+      use: 'I could add my own tag. I could also not.',
+    },
+    {
+      id: 'bin', name: 'rubbish bin', area: [172, 132, 56, 70], stand: [215, 226],
+      look: () =>
+        flag('gotUmbrella') ? 'A bin. Just a bin again.' : 'A bin covered in stickers, with an umbrella sticking out of it.',
+      use: () =>
+        flag('gotUmbrella') ? 'One umbrella was all the treasure this bin had.' : "Apart from the umbrella, nothing in there I'd touch.",
+    },
+    {
+      id: 'umbrella', name: 'umbrella', area: [210, 94, 44, 58], stand: [215, 226],
+      visible: () => !flag('gotUmbrella'),
+      look: 'A broken umbrella, upside down in the bin. Somebody gave up on it.',
+      use: () => {
+        setFlag('gotUmbrella');
+        give('umbrella');
+        return 'Three bent spokes and a torn panel. Beats getting soaked. Mine now.';
+      },
+    },
+    {
+      id: 'lamp', name: 'lamp', area: [402, 8, 36, 52], stand: [385, 226],
+      look: 'The only warm thing in this whole station.',
+      use: 'I hold my hands up to it for a second. Ahh. Okay, that\'s enough.',
+    },
+    {
+      id: 'pillar', name: 'pillar', area: [399, 60, 46, 178], stand: [380, 246],
+      look: 'Concrete, stains, and a tag that looks like a sad dog.',
+      use: "It's holding up the station. I'll leave it to it.",
+    },
+    {
+      id: 'stairsDown', name: 'stairs down', area: [331, 120, 66, 92], stand: [362, 226],
+      look: 'Down to the street and the bus stop. And the rain.',
+      use: () =>
+        flag('gotUmbrella')
+          ? "With this umbrella I'd almost dare. But that's a room nobody has built yet."
+          : 'Out into that rain? Not without an umbrella.',
+    },
+    {
+      id: 'stairsUp', name: 'tube', area: [478, 20, 162, 188], stand: [580, 240],
+      exit: { to: 'tube', at: [245, 172] },
+      look: 'Back up to the tube.',
     },
   ],
 };
@@ -344,4 +414,4 @@ const hallway: Room = {
   ],
 };
 
-export const ROOMS: Record<string, Room> = { tube, study, hallway };
+export const ROOMS: Record<string, Room> = { tube, stairs, study, hallway };

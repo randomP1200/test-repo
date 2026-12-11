@@ -50,9 +50,27 @@ export interface Room {
    * painted background (flickering lights, rain).
    */
   draw?: (g: Phaser.GameObjects.Graphics, time: number) => void;
+  /** Pictures on top of the background: things that can disappear, or that the player walks behind. */
+  props?: Prop[];
+  /** Floor areas the player walks around instead of through, e.g. the foot of a pillar. */
+  obstacles?: Rect[];
   /** Said when the game starts in this room. */
   intro?: string;
   hotspots: Hotspot[];
+}
+
+export interface Prop {
+  /** Image file in public/assets/ (without .png), painted at 2x like the backgrounds. */
+  key: string;
+  /** Top-left corner on the 640x270 room. */
+  x: number;
+  y: number;
+  /**
+   * Where the thing meets the floor. The player is hidden behind it while standing
+   * further back than this. Leave it out for things that are always behind the player.
+   */
+  baseline?: number;
+  visible?: () => boolean;
 }
 
 export interface Item {

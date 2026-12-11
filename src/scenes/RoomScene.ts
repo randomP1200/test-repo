@@ -3,7 +3,7 @@ import { STAGE_W, STAGE_H, ROOM_H, RENDER_SCALE } from '../config';
 import { ROOMS } from '../data/rooms';
 import { ITEMS } from '../data/items';
 import { state, save, resetState, hadSave, flag } from '../state';
-import type { Hotspot, Point, Reaction, Room } from '../types';
+import type { Hotspot, Point, Prop, Reaction, Room } from '../types';
 
 const DEFAULT_LOOK = ['Nothing special about it.', "It's exactly what it looks like."];
 const DEFAULT_USE = ["I can't think of anything to do with that.", 'Nothing happens.', "I'd rather not."];
@@ -55,6 +55,9 @@ export class RoomScene extends Phaser.Scene {
 
   private pos = { x: 0, y: 0 };
   private target = { x: 0, y: 0 };
+  /** Waypoints still to walk after `target`, e.g. around a pillar. */
+  private route: Point[] = [];
+  private props: { prop: Prop; img: Phaser.GameObjects.Image }[] = [];
   private facing = 1;
   private moving = false;
   private pending: Pending | null = null;
@@ -103,6 +106,7 @@ export class RoomScene extends Phaser.Scene {
     this.load.spritesheet('hero', 'assets/hero.png', { frameWidth: 146, frameHeight: 306 });
     for (const r of Object.values(ROOMS)) {
       if (r.background) this.load.image(`bg-${r.background}`, `assets/${r.background}.jpg`);
+      for (const p of r.props ?? []) this.load.image(`prop-${p.key}`, `assets/${p.key}.png`);
     }
   }
 
@@ -119,6 +123,14 @@ export class RoomScene extends Phaser.Scene {
       this.add.image(0, 0, `bg-${this.room.background}`).setOrigin(0).setDisplaySize(STAGE_W, ROOM_H).setDepth(0);
     }
     this.bg = this.add.graphics().setDepth(1);
+    this.props = (this.room.props ?? []).map((prop) => ({
+      prop,
+      img: this.add
+        .image(prop.x, prop.y, `prop-${prop.key}`)
+        .setOrigin(0)
+        .setScale(1 / RENDER_SCALE)
+        .setDepth(prop.baseline !== undefined ? 10 + prop.baseline / 1000 : 2),
+    }));
 
     if (!this.anims.exists('walk')) {
       this.anims.create({
@@ -135,6 +147,7 @@ export class RoomScene extends Phaser.Scene {
     const [sx, sy] = this.initData.spawn ?? this.room.spawn;
     this.pos = { x: sx, y: sy };
     this.target = { x: sx, y: sy };
+    this.route = [];
     this.facing = sx > STAGE_W / 2 ? -1 : 1;
 
     this.buildPanel();
@@ -220,8 +233,34 @@ export class RoomScene extends Phaser.Scene {
       lo = Math.max(lo, bl);
       hi = Math.min(hi, br);
     }
-    this.target.x = Phaser.Math.Clamp(x, lo, hi);
-    this.target.y = ty;
+    const goal: Point = [Phaser.Math.Clamp(x, lo, hi), ty];
+    this.route = this.routeAround(goal);
+    const [fx, fy] = this.route.shift()!;
+    this.target = { x: fx, y: fy };
+  }
+
+  /**
+   * Walks around an obstacle by passing in front of it (obstacles stand on the floor,
+   * so going round the front is always possible). Good enough for a pillar or a bench.
+   */
+  private routeAround(goal: Point): Point[] {
+    const m = 5;
+    for (const [ox, oy, ow, oh] of this.room.obstacles ?? []) {
+      const left = ox - m;
+      const right = ox + ow + m;
+      const front = oy + oh + m;
+      const box = new Phaser.Geom.Rectangle(left, oy - m, right - left, front - (oy - m));
+      // A goal inside the obstacle moves to just in front of it.
+      if (box.contains(goal[0], goal[1])) goal = [goal[0], front + 1];
+      const line = new Phaser.Geom.Line(this.pos.x, this.pos.y, goal[0], goal[1]);
+      if (!Phaser.Geom.Intersects.LineToRectangle(line, box)) continue;
+      const L: Point = [left, front + 1];
+      const R: Point = [right, front + 1];
+      if (this.pos.x < left && goal[0] > right) return [L, R, goal];
+      if (this.pos.x > right && goal[0] < left) return [R, L, goal];
+      return [goal[0] < ox + ow / 2 ? L : R, goal];
+    }
+    return [goal];
   }
 
   // ---------------------------------------------------------------- actions
@@ -479,7 +518,8 @@ export class RoomScene extends Phaser.Scene {
   }
 
   private updateSentence(): void {
-    const target = this.hovered ?? this.pending?.hotspot ?? null;
+    const shown = (h: Hotspot | null | undefined) => (h && (!h.visible || h.visible()) ? h : null);
+    const target = shown(this.hovered) ?? shown(this.pending?.hotspot);
     let s = '';
     if (this.dragItem) {
       s = `Use ${ITEMS[this.dragItem].name} on ${target ? target.name : '…'}`;
@@ -495,6 +535,11 @@ export class RoomScene extends Phaser.Scene {
 
   update(time: number, delta: number): void {
     const dt = Math.min(delta, 50) / 1000;
+    // Reached a waypoint: head for the next one.
+    while (this.route.length && Math.hypot(this.target.x - this.pos.x, this.target.y - this.pos.y) <= 1) {
+      const [nx, ny] = this.route.shift()!;
+      this.target = { x: nx, y: ny };
+    }
     const dx = this.target.x - this.pos.x;
     const dy = this.target.y - this.pos.y;
     const d = Math.hypot(dx, dy);
@@ -513,6 +558,7 @@ export class RoomScene extends Phaser.Scene {
       }
     }
 
+    for (const { prop, img } of this.props) img.setVisible(!prop.visible || prop.visible());
     this.bg.clear();
     this.room.draw?.(this.bg, time);
     this.drawPlayer();
@@ -537,6 +583,7 @@ export class RoomScene extends Phaser.Scene {
       }
       const w = this.room.walk;
       this.debugG.lineStyle(1, 0xff4488, 0.9).strokeRect(w.left, w.top, w.right - w.left, w.bottom - w.top);
+      for (const o of this.room.obstacles ?? []) this.debugG.lineStyle(1, 0xff8800, 0.9).strokeRect(...o);
       if (this.room.bounds) {
         const [tl, tr] = this.room.bounds(w.top);
         const [bl, br] = this.room.bounds(w.bottom);

@@ -1,7 +1,7 @@
 # Adventure test
 
 A small point-and-click adventure engine test: TypeScript + [Phaser 4](https://phaser.io), built with [Vite](https://vite.dev).
-Three rooms, an inventory and one short puzzle. The first room (the Malmi station walkway) has a painted background and an animated character; the other two are placeholder shapes drawn in code.
+Four rooms, an inventory and one short puzzle. The Malmi station walkway and the stairwell behind its staff door have painted backgrounds and an animated character; the study and hallway are placeholder shapes drawn in code.
 
 Works with mouse and touch. Best played in landscape on phones.
 

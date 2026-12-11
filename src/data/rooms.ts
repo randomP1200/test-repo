@@ -708,8 +708,8 @@ const piritori: Room = {
 // balcony block and the bollards on the left, the cobbled crossing, and Ravintola Iltakoulu on the
 // right. From the corner inwards: the bar's big window, its second window with the terrace
 // tables, the door, then two more windows. The bouncer stands by the door in the rain, trying to
-// smoke. His tuned car is parked nose out on the side street right under the big window, its
-// front on the crossing. The people from Piritori wander up here too.
+// smoke. His tuned car is parked on the side street coming in on the right, its front wheels
+// on the crossing. The people from Piritori wander up here too.
 const vaasankatu: Room = {
   id: 'vaasankatu',
   name: 'Vaasankatu',
@@ -720,21 +720,21 @@ const vaasankatu: Room = {
   perspective: { horizon: 136, scale: 1 },
   spawn: [40, 255],
   obstacles: [
-    [455, 198, 150, 22], // the car
+    [475, 232, 165, 34], // the car
     [452, 150, 40, 13], // the terrace tables and chairs
     [296, 148, 16, 5], // the planters
     [350, 148, 16, 5],
-    [450, 164, 22, 5], // the bouncer
+    [452, 172, 22, 5], // the bouncer
   ],
   props: [
-    { key: 'vaasa-car', x: 442.8, y: 147.9, baseline: 214 },
-    { key: 'vaasa-bouncer', x: 446, y: 116, baseline: 168 },
+    { key: 'vaasa-car', x: 470, y: 158, baseline: 245 },
+    { key: 'vaasa-bouncer', x: 444, y: 124, baseline: 176 },
   ],
   walkers: [
     { ...KALLIO.shambler, route: [[60, 250], [200, 215], [280, 175], [320, 155]], back: true },
-    { ...KALLIO.puffer, route: [[330, 160], [360, 180], [420, 190], [430, 240], [560, 255]], back: true },
+    { ...KALLIO.puffer, route: [[330, 160], [360, 180], [480, 200], [600, 215], [430, 240]], back: true },
     { ...KALLIO.oldman, route: [[40, 182], [130, 176], [220, 170]], back: true },
-    { ...KALLIO.kid, route: [[630, 262], [480, 240], [320, 248], [150, 262]], back: true },
+    { ...KALLIO.kid, route: [[440, 255], [330, 240], [150, 262]], back: true },
     { ...KALLIO.bikeguy, route: [[120, 262], [300, 230], [330, 180], [320, 158]], back: true },
   ],
   rain: { ground: [[0, 145, 640, 125]] },
@@ -756,7 +756,7 @@ const vaasankatu: Room = {
       use: "They're not going anywhere. Neither am I, apparently.",
     },
     {
-      id: 'oldDoor', name: 'wooden door', area: [596, 126, 44, 50], stand: [560, 232],
+      id: 'oldDoor', name: 'wooden door', area: [596, 126, 44, 50], stand: [560, 222],
       look: "Somebody's front door. Not the bar's. Nobody's getting in that way either.",
     },
     {
@@ -774,17 +774,17 @@ const vaasankatu: Room = {
       use: 'Sitting out here in this? I came for the inside.',
     },
     {
-      id: 'door', name: 'Iltakoulu', area: [435, 122, 16, 36], stand: [432, 172],
+      id: 'door', name: 'Iltakoulu', area: [433, 122, 15, 36], stand: [430, 180],
       look: "Iltakoulu's door, propped open. Warm light, the noise of a full bar, and Jomppe somewhere inside.",
       use: 'The bouncer steps across the doorway. "ID."',
     },
     {
-      id: 'car', name: 'black car', area: [448, 152, 156, 70], stand: [430, 226],
-      look: "A tuned BMW, parked nose out on the corner, its front wheels on the crossing, right in front of the bar. Lowered, black rims, freshly waxed. The rain beads up on it like it's too good to get wet.",
+      id: 'car', name: 'black car', area: [470, 160, 170, 102], stand: [450, 240],
+      look: "A tuned BMW, parked on the corner with its front wheels right on the crossing. That's a ticket waiting to happen. Lowered, black rims, freshly waxed. The rain beads up on it like it's too good to get wet.",
       use: "I'm not touching that. Somebody would come out of nowhere and break my arm.",
     },
     {
-      id: 'bouncer', name: 'bouncer', area: [446, 116, 28, 52], stand: [436, 182],
+      id: 'bouncer', name: 'bouncer', area: [448, 124, 26, 52], stand: [438, 188],
       look: "Built like a fridge, soaked like a sponge. A dead cigarette droops off his lip: he's been trying to smoke out here all night. A car key hangs off his belt, its fob facing out. He wants people to see that.",
       use: () => {
         if (flag('askedBouncer')) return '"I\'m twenty." "And I\'m a ballerina. ID."';

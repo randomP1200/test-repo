@@ -36,6 +36,8 @@ export class Wanderer {
     private w: Walker,
     private heightAt: (y: number) => number,
     private weather: Weather | null,
+    /** Can the player stand here? */
+    private free: (x: number, y: number) => boolean,
   ) {
     // Start somewhere along the route, so they don't all set off from their first corner.
     const start = Phaser.Math.Between(0, w.route.length - 1);
@@ -77,10 +79,16 @@ export class Wanderer {
 
     // A stiff, lurching shuffle: down onto each foot in turn, swaying from side to side
     // around the feet. Standing still, a slow drunken sway.
+    // Wheeling a bike, it all rolls along level.
     const t = (time + this.seed) / 1000;
     const phase = moving ? this.walked / (h * STEP) : 0;
-    const dip = moving ? Math.sin(phase * Math.PI) * h * 0.012 : 0;
-    const sway = moving ? (this.step % 2 ? 1 : -1) * Math.sin(phase * Math.PI) * 0.035 : Math.sin(t * 0.9) * 0.015;
+    const push = this.w.gait === 'push';
+    const dip = moving && !push ? Math.sin(phase * Math.PI) * h * 0.012 : 0;
+    const sway = push
+      ? 0
+      : moving
+        ? (this.step % 2 ? 1 : -1) * Math.sin(phase * Math.PI) * 0.035
+        : Math.sin(t * 0.9) * 0.015;
     const pic = this.w.steps[moving ? this.step % this.w.steps.length : 0];
     const depth = 10 + this.y / 1000;
     this.img
@@ -92,11 +100,18 @@ export class Wanderer {
       .setDepth(depth);
     this.shadow.setPosition(this.x, this.y).setSize(h * 0.36, h * 0.06).setDepth(depth - 0.0001);
 
-    const width = h * 0.4;
+    const width = h * (this.w.width ?? 0.4);
     this.hotspot.area = [this.x - width / 2, this.y - h * 0.95, width, h * 0.95];
-    // Stand beside them, on the player's side.
+    // Stand beside them, on the player's side if there's room, else on the other side or in front.
     const side = hero.x < this.x ? -1 : 1;
-    this.hotspot.stand = [this.x + side * h * 0.45, this.y + 1];
+    const off = width / 2 + h * 0.25;
+    const spots: [number, number][] = [
+      [this.x + side * off, this.y + 1],
+      [this.x - side * off, this.y + 1],
+      [this.x, this.y + h * 0.2],
+      [this.x + side * off, this.y - h * 0.1],
+    ];
+    this.hotspot.stand = spots.find(([x, y]) => this.free(x, y)) ?? spots[0];
   }
 
   private arrive(time: number): void {

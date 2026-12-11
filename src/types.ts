@@ -152,6 +152,13 @@ export interface Walker {
   back?: boolean;
   /** Walking speed against the player's. Default 0.4: a shuffle. */
   speed?: number;
+  /**
+   * `shuffle` (the default): down onto each foot, swaying. `push`: wheeling a bike, which rolls
+   * along level.
+   */
+  gait?: 'shuffle' | 'push';
+  /** How wide their picture's tappable area is, in body heights. Default 0.4; wider with a bike. */
+  width?: number;
   /** How long they sometimes stand still at a corner, in ms. */
   rest?: [min: number, max: number];
   look?: Reaction;

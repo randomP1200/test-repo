@@ -635,6 +635,17 @@ const piritori: Room = {
       look: "Twitchy kid with a backpack, eyes on the ground. He's looking for something. Or someone.",
       use: '"Hey." "Not buying, not selling," he mutters, without looking up.',
     },
+    {
+      // The flaming beanie, like the shirtless guy's in Malmi, and a bike that isn't his.
+      id: 'bikeguy', name: 'guy with a time trial bike', steps: ['piri-bike'], gait: 'push', width: 1.15,
+      route: [[40, 252], [250, 244], [330, 214], [520, 206], [610, 236]], back: true, speed: 0.5, rest: [1000, 4000],
+      look: "A flaming beanie, like the guy's back in Malmi. And a time trial bike worth more than everything I own: a Denaturello, disc wheel, aero bars, the lot. I'm guessing it isn't his.",
+      use: () => {
+        if (flag('denaturelloOffer')) return '"I\'ve got seven fifty." He looks at me like I just insulted his mother.';
+        setFlag('denaturelloOffer');
+        return '"Nice bike." "Two hundred. Cash. Today only." He doesn\'t slow down.';
+      },
+    },
   ],
   rain: { ground: [[0, 160, 640, 110]] },
 

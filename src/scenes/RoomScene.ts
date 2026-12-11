@@ -232,7 +232,9 @@ export class RoomScene extends Phaser.Scene {
 
     this.lives = this.props.flatMap(({ prop, img }) => bringToLife(this, img, prop) ?? []);
     this.weather = this.room.rain ? new Weather(this, this.room.rain, this.room.perspective) : null;
-    this.wanderers = (this.room.walkers ?? []).map((w) => new Wanderer(this, w, (y) => this.heightAt(y), this.weather));
+    this.wanderers = (this.room.walkers ?? []).map(
+      (w) => new Wanderer(this, w, (y) => this.heightAt(y), this.weather, (x, y) => this.canStand(x, y)),
+    );
     // Every other frame of the walk, a boot comes down: splash, out in the rain.
     this.hero.on(
       Phaser.Animations.Events.ANIMATION_UPDATE,
@@ -368,6 +370,17 @@ export class RoomScene extends Phaser.Scene {
       if (Phaser.Geom.Rectangle.Contains(b, goal[0], goal[1])) goal = [goal[0], b.bottom + 1];
     }
     return this.planPath([this.pos.x, this.pos.y], goal, 0);
+  }
+
+  /** On the walkable floor, and not inside an obstacle (with a little room to spare). */
+  private canStand(x: number, y: number): boolean {
+    const w = this.room.walk;
+    if (y < w.top || y > w.bottom || x < w.left || x > w.right) return false;
+    if (this.room.bounds) {
+      const [lo, hi] = this.room.bounds(y);
+      if (x < lo || x > hi) return false;
+    }
+    return !this.obstacles().some(([ox, oy, ow, oh]) => x > ox - 4 && x < ox + ow + 4 && y > oy - 2 && y < oy + oh + 2);
   }
 
   /** The room's obstacles, and the bike while it's parked here: walk round the front of it. */

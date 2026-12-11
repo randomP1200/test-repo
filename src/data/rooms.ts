@@ -708,8 +708,8 @@ const piritori: Room = {
 // balcony block and the bollards on the left, the cobbled crossing, and Ravintola Iltakoulu on the
 // right. From the corner inwards: the bar's big window, its second window with the terrace
 // tables, the door, then two more windows. The bouncer stands by the door in the rain, trying to
-// smoke. His tuned car is parked on the side street coming in on the right, its front wheels
-// on the crossing. The people from Piritori wander up here too.
+// smoke. His tuned car is parked along the kerb in front of the bar, its front wheels on the
+// crossing. The people from Piritori wander up here too.
 const vaasankatu: Room = {
   id: 'vaasankatu',
   name: 'Vaasankatu',
@@ -720,19 +720,19 @@ const vaasankatu: Room = {
   perspective: { horizon: 136, scale: 1 },
   spawn: [40, 255],
   obstacles: [
-    [475, 232, 165, 34], // the car
+    [478, 188, 150, 14], // the car
     [452, 150, 40, 13], // the terrace tables and chairs
     [296, 148, 16, 5], // the planters
     [350, 148, 16, 5],
     [452, 172, 22, 5], // the bouncer
   ],
   props: [
-    { key: 'vaasa-car', x: 470, y: 158, baseline: 245 },
+    { key: 'vaasa-car', x: 476, y: 143, baseline: 201 },
     { key: 'vaasa-bouncer', x: 444, y: 124, baseline: 176 },
   ],
   walkers: [
     { ...KALLIO.shambler, route: [[60, 250], [200, 215], [280, 175], [320, 155]], back: true },
-    { ...KALLIO.puffer, route: [[330, 160], [360, 180], [480, 200], [600, 215], [430, 240]], back: true },
+    { ...KALLIO.puffer, route: [[330, 160], [360, 180], [440, 212], [600, 218], [430, 240]], back: true },
     { ...KALLIO.oldman, route: [[40, 182], [130, 176], [220, 170]], back: true },
     { ...KALLIO.kid, route: [[440, 255], [330, 240], [150, 262]], back: true },
     { ...KALLIO.bikeguy, route: [[120, 262], [300, 230], [330, 180], [320, 158]], back: true },
@@ -779,7 +779,7 @@ const vaasankatu: Room = {
       use: 'The bouncer steps across the doorway. "ID."',
     },
     {
-      id: 'car', name: 'black car', area: [470, 160, 170, 102], stand: [450, 240],
+      id: 'car', name: 'black car', area: [478, 145, 152, 56], stand: [470, 222],
       look: "A tuned BMW, parked on the corner with its front wheels right on the crossing. That's a ticket waiting to happen. Lowered, black rims, freshly waxed. The rain beads up on it like it's too good to get wet.",
       use: "I'm not touching that. Somebody would come out of nowhere and break my arm.",
     },

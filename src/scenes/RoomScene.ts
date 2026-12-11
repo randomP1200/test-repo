@@ -8,7 +8,7 @@ import { COLORS, FONT } from '../ui';
 import { asset } from '../assets';
 import { Weather } from './weather';
 import { bringToLife, lifePictures, type Tick } from './life';
-import { Wanderer, walkerPictures } from './walkers';
+import { Wanderer, walkerPictures, walkersIn } from './walkers';
 
 const DEFAULT_LOOK = ['Nothing special about it.', "It's exactly what it looks like."];
 const DEFAULT_USE = ["I can't think of anything to do with that.", 'Nothing happens.', "I'd rather not."];
@@ -232,7 +232,7 @@ export class RoomScene extends Phaser.Scene {
 
     this.lives = this.props.flatMap(({ prop, img }) => bringToLife(this, img, prop) ?? []);
     this.weather = this.room.rain ? new Weather(this, this.room.rain, this.room.perspective) : null;
-    this.wanderers = (this.room.walkers ?? []).map(
+    this.wanderers = walkersIn(this.room, Object.values(ROOMS)).map(
       (w) => new Wanderer(this, w, (y) => this.heightAt(y), this.weather, (x, y) => this.canStand(x, y)),
     );
     // Every other frame of the walk, a boot comes down: splash, out in the rain.

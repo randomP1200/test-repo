@@ -239,12 +239,13 @@ Inside Malmin Nova, heard from by the restrooms:
 Two rooms:
 - **Piritori**, the square by Sörnäinen metro. Busy, people everywhere, drug deals going on in plain sight. Like Ala-Malmintori's ghosts, the people are scenery with a line or two each. A parking warden is working this end, bored, with a rain cover over her ticket machine.
   - In the test game (painted from a Street View capture): Vaasanhalli and a pawnshop on the left, the metro's round air vent and the dead planters in the middle, the metro entrance on the right, Vaasankatu leading off up the middle. Bleaker and dirtier than Malmi: cardboard, broken glass, a soggy sleeping bag. An old person's rollator stands abandoned in the rain in the foreground, nobody anywhere near it. Four zombie-like people shuffle round the square on their own: a grey-faced man in a hood with his mouth hanging open, a woman in a pink puffer jacket clutching a plastic bag, an old man with a bottle in a paper bag, and a twitchy kid with a backpack. Each has a line; they stop while the main character comes over. A fifth man pushes a bike round the square: a flaming beanie like the shirtless guy's in Malmi, but fully dressed (zipped-up tracksuit, sport sunglasses), wheeling an ultra-modern black-and-red carbon time trial bike, a **Denaturello** (our parody name: disc wheel, three-spoke front wheel, aero bars), worth more than everything the main character owns and very obviously not his. He'll sell it for two hundred, cash, today only. **(suggestion)** The same flaming beanie on two men in two parts of town could be a running gag, or a hint that they know each other. Not reachable in the story yet (the bus isn't built); `?room=piritori` starts there. The parking warden and the gopnik cameo aren't in yet.
-- **Vaasankatu**, outside Iltakoulu: the door, the bouncer, and the bouncer's car parked right in front. Iltakoulu's awning is torn, so the bouncer stands in the rain, soaked. A BMW badge keychain hangs out of his chest pocket.
+- **Vaasankatu**, outside Iltakoulu: the door, the bouncer, and the bouncer's car parked right in front. The bouncer stands out in the rain, soaked, trying to smoke; his cigarettes keep going out, so a dead one droops off his lip. His car key hangs off his belt, fob facing out.
+  - In the test game (painted from a Street View capture looking up Vaasankatu from the corner of Piritori): the yellow-brick block with balconies and the row of granite bollards on the left, the cobbled crossing in the foreground, and Iltakoulu on the right, its door just past the terrace tables, propped open with warm light spilling out. The bouncer's black car is parked in the street right in front, its back wheels on the crossing: ticket bait. The Piritori people wander up here too: each one is in only one of the two places at a time, and sometimes moves on when you come back. `?room=vaasankatu` starts there.
 
 Two ways in. Either one works on its own, so a player who never picked up the umbrella isn't stuck:
 
-1. **The fixed umbrella.** If he has the broken umbrella from the Malmi stairwell, he fixes it with the pliers and cable ties from Malmin Nova's roof: the pliers straighten the spokes, the cable ties hold the broken ones and the torn panel. He gives it to the soaked bouncer, who still can't see an ID, but suddenly doesn't see him walk in either.
-2. **The BMW.** A tuned BMW stands in the loading zone right in front of Iltakoulu. The keychain in the bouncer's chest pocket says whose it is. He tells the parking warden at Piritori about it; she starts writing a ticket, the bouncer storms over to argue with his back to the door, and the hero slips in.
+1. **The fixed umbrella.** If he has the broken umbrella from the Malmi stairwell, he fixes it with the pliers and cable ties from Malmin Nova's roof: the pliers straighten the spokes, the cable ties hold the broken ones and the torn panel. He gives it to the soaked bouncer, who can finally light a cigarette under it. He still can't see an ID, but suddenly doesn't see him walk in either.
+2. **The BMW.** A tuned BMW is parked with its back wheels on the pedestrian crossing right in front of Iltakoulu. The key on the bouncer's belt says whose it is. He tells the parking warden at Piritori about it; she starts writing a ticket, the bouncer storms over to argue with his back to the door, and the hero slips in.
 
 **(suggestion)** The gopnik's first cameo: squatting in Piritori, smoking. No explanation.
 
@@ -256,9 +257,9 @@ Draft lines:
 > **Hero:** I'm twenty.  
 > **Bouncer:** And I'm a ballerina. ID.
 
-Looking at the bouncer: *"Built like a fridge, soaked like a sponge. A BMW keychain hangs out of his chest pocket, badge facing out. He wants people to see that."*
+Looking at the bouncer: *"Built like a fridge, soaked like a sponge. A dead cigarette droops off his lip: he's been trying to smoke out here all night. A car key hangs off his belt, its fob facing out. He wants people to see that."*
 
-Looking at the car: *"A tuned BMW in the loading zone, right in front of the door. Lowered, black rims, freshly waxed. The rain beads up on it like it's too good to get wet."*
+Looking at the car: *"A tuned BMW, parked in the street with its back wheels on the crossing, right in front of the door. Lowered, black rims, freshly waxed. The rain beads up on it like it's too good to get wet."*
 
 The fixed umbrella:
 
@@ -269,7 +270,7 @@ The fixed umbrella:
 
 The BMW:
 
-> **Hero:** There's a BMW in the loading zone on Vaasankatu.  
+> **Hero:** There's a BMW parked on the crossing on Vaasankatu.  
 > **Warden:** *(lights up)* Loading zone, you say.
 
 > **Bouncer:** HEY! I'm WORKING! I'm right THERE!  

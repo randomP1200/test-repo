@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import type { Hotspot, Walker } from '../types';
+import type { Hotspot, Room, Walker } from '../types';
 import type { Weather } from './weather';
 
 // People who walk around a room on their own, like the shamblers on Piritori. They're scenery
@@ -15,6 +15,26 @@ const STEP = 0.3;
 
 export function walkerPictures(w: Walker): string[] {
   return w.steps;
+}
+
+/** Which room each person who walks in more than one room is in at the moment. */
+const whereabouts = new Map<string, string>();
+
+/**
+ * The walkers in `room` right now. Someone listed in several rooms (by the same id) is only
+ * ever in one of them: each time the player comes into a room, some of them have wandered
+ * over to another.
+ */
+export function walkersIn(room: Room, rooms: Room[]): Walker[] {
+  return (room.walkers ?? []).filter((w) => {
+    const places = rooms.filter((r) => r.walkers?.some((o) => o.id === w.id)).map((r) => r.id);
+    if (places.length < 2) return true;
+    const now = whereabouts.get(w.id);
+    if (!now || !places.includes(now) || Math.random() < 0.35) {
+      whereabouts.set(w.id, Phaser.Utils.Array.GetRandom(places));
+    }
+    return whereabouts.get(w.id) === room.id;
+  });
 }
 
 export class Wanderer {

@@ -1,4 +1,4 @@
-import type { Room } from '../types';
+import type { Room, Walker } from '../types';
 import { flag, setFlag, give, has } from '../state';
 import { rect } from './paint';
 
@@ -584,6 +584,42 @@ const makalu: Room = {
   ],
 };
 
+// The people of Piritori and Vaasankatu: they wander between the two (src/scenes/walkers.ts),
+// each room giving them their own route. Zombie-like, with a line each.
+const KALLIO = {
+  shambler: {
+    id: 'shambler', name: 'man in a hood', steps: ['piri-hood-a', 'piri-hood-b'], speed: 0.3,
+    look: "Grey face, mouth hanging open, arms dangling. He doesn't know where he is. Or what year it is.",
+    use: '"Hey, you okay?" He keeps shuffling. I\'m not sure he heard me. I\'m not sure he hears anything.',
+  },
+  puffer: {
+    id: 'puffer', name: 'woman in a pink jacket', steps: ['piri-puffer-a', 'piri-puffer-b'], speed: 0.35,
+    look: "Clutching a plastic bag like it's the last thing she owns. Maybe it is.",
+    use: '"Excuse me..." She flinches, hugs the bag tighter and shuffles on.',
+  },
+  oldman: {
+    id: 'oldman', name: 'old man with a bottle', steps: ['piri-coat-a', 'piri-coat-b'], speed: 0.22, rest: [1500, 5000],
+    look: "A long coat, a bottle in a paper bag, and a nose like a stop light. He's been walking in circles since before I got here.",
+    use: '"Evening." He raises the bottle to me, solemn as a priest, and staggers on.',
+  },
+  kid: {
+    id: 'kid', name: 'kid with a backpack', steps: ['piri-cap-a', 'piri-cap-b'], speed: 0.5, rest: [0, 1200],
+    look: "Twitchy kid with a backpack, eyes on the ground. He's looking for something. Or someone.",
+    use: '"Hey." "Not buying, not selling," he mutters, without looking up.',
+  },
+  // The flaming beanie, like the shirtless guy's in Malmi, and a bike that isn't his.
+  bikeguy: {
+    id: 'bikeguy', name: 'guy with a time trial bike', steps: ['piri-bike'], gait: 'push', width: 1.15, speed: 0.5,
+    rest: [1000, 4000],
+    look: "A flaming beanie, like the guy's back in Malmi. And a time trial bike worth more than everything I own: a Denaturello, disc wheel, aero bars, the lot. I'm guessing it isn't his.",
+    use: () => {
+      if (flag('denaturelloOffer')) return '"I\'ve got seven fifty." He looks at me like I just insulted his mother.';
+      setFlag('denaturelloOffer');
+      return '"Nice bike." "Two hundred. Cash. Today only." He doesn\'t slow down.';
+    },
+  },
+} satisfies Record<string, Omit<Walker, 'route'>>;
+
 // Piritori (Vaasanaukio), the square by Sörnäinen metro in Kallio, painted from a photo:
 // Vaasanhalli on the left, the metro's round air vent in the middle, the metro entrance on the
 // right, and an old person's rollator abandoned in the foreground. Bleaker and dirtier than
@@ -611,41 +647,11 @@ const piritori: Room = {
     { key: 'piri-paypost', x: 528, y: 164, baseline: 235 },
   ],
   walkers: [
-    {
-      id: 'shambler', name: 'man in a hood', steps: ['piri-hood-a', 'piri-hood-b'],
-      route: [[30, 232], [180, 218], [330, 214], [350, 190], [455, 188]], back: true, speed: 0.3,
-      look: "Grey face, mouth hanging open, arms dangling. He doesn't know where he is. Or what year it is.",
-      use: '"Hey, you okay?" He keeps shuffling. I\'m not sure he heard me. I\'m not sure he hears anything.',
-    },
-    {
-      id: 'puffer', name: 'woman in a pink jacket', steps: ['piri-puffer-a', 'piri-puffer-b'],
-      route: [[600, 205], [480, 195], [380, 178], [330, 175], [470, 190], [560, 240]], speed: 0.35,
-      look: "Clutching a plastic bag like it's the last thing she owns. Maybe it is.",
-      use: '"Excuse me..." She flinches, hugs the bag tighter and shuffles on.',
-    },
-    {
-      id: 'oldman', name: 'old man with a bottle', steps: ['piri-coat-a', 'piri-coat-b'],
-      route: [[20, 248], [110, 236], [190, 252], [250, 240], [200, 226]], back: true, speed: 0.22, rest: [1500, 5000],
-      look: 'A long coat, a bottle in a paper bag, and a nose like a stop light. He\'s been walking in circles since before I got here.',
-      use: '"Evening." He raises the bottle to me, solemn as a priest, and staggers on.',
-    },
-    {
-      id: 'kid', name: 'kid with a backpack', steps: ['piri-cap-a', 'piri-cap-b'],
-      route: [[630, 252], [520, 246], [455, 205], [340, 212], [250, 222], [150, 214]], back: true, speed: 0.5, rest: [0, 1200],
-      look: "Twitchy kid with a backpack, eyes on the ground. He's looking for something. Or someone.",
-      use: '"Hey." "Not buying, not selling," he mutters, without looking up.',
-    },
-    {
-      // The flaming beanie, like the shirtless guy's in Malmi, and a bike that isn't his.
-      id: 'bikeguy', name: 'guy with a time trial bike', steps: ['piri-bike'], gait: 'push', width: 1.15,
-      route: [[40, 252], [250, 244], [330, 214], [520, 206], [610, 236]], back: true, speed: 0.5, rest: [1000, 4000],
-      look: "A flaming beanie, like the guy's back in Malmi. And a time trial bike worth more than everything I own: a Denaturello, disc wheel, aero bars, the lot. I'm guessing it isn't his.",
-      use: () => {
-        if (flag('denaturelloOffer')) return '"I\'ve got seven fifty." He looks at me like I just insulted his mother.';
-        setFlag('denaturelloOffer');
-        return '"Nice bike." "Two hundred. Cash. Today only." He doesn\'t slow down.';
-      },
-    },
+    { ...KALLIO.shambler, route: [[30, 232], [180, 218], [330, 214], [350, 190], [455, 188]], back: true },
+    { ...KALLIO.puffer, route: [[600, 205], [480, 195], [380, 178], [330, 175], [470, 190], [560, 240]] },
+    { ...KALLIO.oldman, route: [[20, 248], [110, 236], [190, 252], [250, 240], [200, 226]], back: true },
+    { ...KALLIO.kid, route: [[630, 252], [520, 246], [455, 205], [340, 212], [250, 222], [150, 214]], back: true },
+    { ...KALLIO.bikeguy, route: [[40, 252], [250, 244], [330, 214], [520, 206], [610, 236]], back: true },
   ],
   rain: { ground: [[0, 160, 640, 110]] },
 
@@ -682,8 +688,8 @@ const piritori: Room = {
     },
     {
       id: 'street', name: 'Vaasankatu', area: [262, 122, 48, 44], stand: [290, 172],
-      look: "Vaasankatu, up that way. Jomppe's bar is somewhere along there.",
-      use: "Jomppe's waiting somewhere up Vaasankatu. I should go and find him.",
+      exit: { to: 'vaasankatu', at: [40, 255] },
+      look: 'Vaasankatu. Iltakoulu is just up there, and Jomppe with it.',
     },
     {
       id: 'metro', name: 'Sörnäinen metro', area: [465, 128, 175, 52], stand: [500, 192],
@@ -698,4 +704,85 @@ const piritori: Room = {
   ],
 };
 
-export const ROOMS: Record<string, Room> = { tube, stairs, passage, malmintori, square, makalu, piritori };
+// Vaasankatu, looking up the street from the corner of Piritori, painted from a photo: the
+// balcony block and the bollards on the left, the cobbled crossing, and Ravintola Iltakoulu on the
+// right, its door just past the terrace tables. The bouncer stands in the doorway in the rain,
+// trying to smoke. His tuned car is parked in the street right in front, back wheels on the
+// crossing. The people from Piritori wander up here too.
+const vaasankatu: Room = {
+  id: 'vaasankatu',
+  name: 'Vaasankatu',
+  background: 'vaasankatu',
+  walk: { left: 2, right: 636, top: 160, bottom: 266 },
+  // The shops' wall on the left; the bar's building on the right.
+  bounds: (y) => [Math.max(2, 250 - (y - 165) * 8), y < 186 ? 400 + (y - 166) * 10 : 636],
+  perspective: { horizon: 148, scale: 1.2 },
+  spawn: [40, 255],
+  obstacles: [
+    [500, 196, 140, 20], // the car
+    [380, 160, 66, 15], // the terrace tables and chairs
+    [292, 158, 18, 6], // the planters
+    [349, 158, 18, 6],
+    [469, 170, 18, 6], // the bouncer
+  ],
+  props: [
+    { key: 'vaasa-car', x: 494, y: 144.25, baseline: 214 },
+    { key: 'vaasa-bouncer', x: 471, y: 143, baseline: 175 },
+  ],
+  walkers: [
+    { ...KALLIO.shambler, route: [[60, 250], [200, 215], [280, 175], [330, 165]], back: true },
+    { ...KALLIO.puffer, route: [[330, 170], [360, 190], [450, 200], [560, 255]], back: true },
+    { ...KALLIO.oldman, route: [[40, 200], [130, 192], [220, 182]], back: true },
+    { ...KALLIO.kid, route: [[630, 262], [480, 240], [320, 248], [150, 262]], back: true },
+    { ...KALLIO.bikeguy, route: [[120, 262], [300, 230], [320, 180], [310, 166]], back: true },
+  ],
+  rain: { ground: [[0, 155, 640, 115]] },
+
+  hotspots: [
+    {
+      id: 'toPiritori', name: 'Piritori', area: [0, 215, 40, 55], stand: [20, 258],
+      exit: { to: 'piritori', at: [290, 172] },
+      look: 'Back down to Piritori.',
+    },
+    {
+      id: 'upStreet', name: 'Vaasankatu', area: [270, 118, 80, 40], stand: [315, 166],
+      look: 'Vaasankatu goes on up the hill. A bar on every corner, and none of them will let me in without ID either.',
+      use: "Jomppe's in Iltakoulu. Not up there.",
+    },
+    {
+      id: 'bollards', name: 'bollards', area: [165, 185, 80, 85], stand: [250, 250],
+      look: 'Granite bollards, so nobody parks on the pavement. So they park on the crossing instead.',
+      use: "They're not going anywhere. Neither am I, apparently.",
+    },
+    {
+      id: 'sign', name: 'Iltakoulu sign', area: [515, 95, 58, 28], stand: [455, 190],
+      look: "Ravintola Iltakoulu. Night school. Jomppe's in there somewhere, buying beers I can't get to.",
+    },
+    {
+      id: 'terrace', name: 'terrace', area: [378, 145, 70, 32], stand: [410, 185],
+      look: "The terrace. Chairs tipped against the tables, nobody's drinking outside tonight.",
+      use: 'Sitting out here in this? I came for the inside.',
+    },
+    {
+      id: 'car', name: 'black car', area: [496, 152, 144, 62], stand: [470, 228],
+      look: "A tuned BMW, parked in the street with its back wheels on the crossing, right in front of the door. Lowered, black rims, freshly waxed. The rain beads up on it like it's too good to get wet.",
+      use: "I'm not touching that. Somebody would come out of nowhere and break my arm.",
+    },
+    {
+      id: 'door', name: 'Iltakoulu', area: [472, 118, 24, 52], stand: [455, 190],
+      look: "Iltakoulu's door, propped open. Warm light, the noise of a full bar, and Jomppe somewhere inside.",
+      use: 'The bouncer steps across the doorway. "ID."',
+    },
+    {
+      id: 'bouncer', name: 'bouncer', area: [468, 142, 18, 33], stand: [452, 190],
+      look: "Built like a fridge, soaked like a sponge. A dead cigarette droops off his lip: he's been trying to smoke out here all night. A car key hangs off his belt, its fob facing out. He wants people to see that.",
+      use: () => {
+        if (flag('askedBouncer')) return '"I\'m twenty." "And I\'m a ballerina. ID."';
+        setFlag('askedBouncer');
+        return '"ID." It\'s in my other jacket. At home. In Malmi. "Then so are you."';
+      },
+    },
+  ],
+};
+
+export const ROOMS: Record<string, Room> = { tube, stairs, passage, malmintori, square, makalu, piritori, vaasankatu };

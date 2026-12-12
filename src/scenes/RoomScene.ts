@@ -72,6 +72,11 @@ export function queueGameAssets(load: Phaser.Loader.LoaderPlugin): void {
   }
 }
 
+/** Whether walking straight from a to b goes through the box (touching its edge counts). */
+function crosses(a: Point, b: Point, box: Phaser.Geom.Rectangle): boolean {
+  return Phaser.Geom.Intersects.LineToRectangle(new Phaser.Geom.Line(a[0], a[1], b[0], b[1]), box);
+}
+
 /** On the bike, on the way somewhere. Nothing else can happen until it gets there. */
 interface Riding {
   /** Points still to ride through. */
@@ -369,9 +374,9 @@ export class RoomScene extends Phaser.Scene {
   }
 
   /**
-   * Walks around obstacles by passing in front of them (obstacles stand on the floor,
-   * so going round the front is always possible). Several obstacles in a row are
-   * handled one after another, nearest first.
+   * Walks around obstacles by the shortest way past their corners that stays on the
+   * floor, usually round the front. Several obstacles in a row are handled one after
+   * another, nearest first.
    */
   private routeAround(goal: Point): Point[] {
     // A goal inside an obstacle moves to just in front of it.
@@ -412,23 +417,17 @@ export class RoomScene extends Phaser.Scene {
   private planPath(from: Point, goal: Point, depth: number): Point[] {
     if (depth > 6) return [goal];
     // The first obstacle in the way: the nearest one the straight line crosses.
-    const line = new Phaser.Geom.Line(from[0], from[1], goal[0], goal[1]);
     let hit: Phaser.Geom.Rectangle | null = null;
     let best = Infinity;
     for (const o of this.obstacles()) {
       const b = this.obstacleBox(o);
       if (Phaser.Geom.Rectangle.Contains(b, from[0], from[1])) continue;
-      if (!Phaser.Geom.Intersects.LineToRectangle(line, b)) continue;
+      if (!crosses(from, goal, b)) continue;
       const d = Phaser.Math.Distance.Between(from[0], from[1], b.centerX, b.centerY);
       if (d < best) [best, hit] = [d, b];
     }
     if (!hit) return [goal];
-    const L: Point = [hit.left, hit.bottom + 1];
-    const R: Point = [hit.right, hit.bottom + 1];
-    let way: Point[];
-    if (from[0] < hit.left && goal[0] > hit.right) way = [L, R];
-    else if (from[0] > hit.right && goal[0] < hit.left) way = [R, L];
-    else way = [goal[0] < hit.centerX ? L : R];
+    const way = this.detour(from, goal, hit);
     // Each leg of the detour may cross another obstacle in turn.
     const out: Point[] = [];
     let a = from;
@@ -437,6 +436,43 @@ export class RoomScene extends Phaser.Scene {
       a = p;
     }
     return out;
+  }
+
+  /**
+   * The shortest way past an obstacle by its corners: round the front, round the back,
+   * or up one side to a spot behind it, like the gap between a trolley and the wall.
+   * Corners off the floor don't count.
+   */
+  private detour(from: Point, goal: Point, b: Phaser.Geom.Rectangle): Point[] {
+    const FL: Point = [b.left - 1, b.bottom + 1];
+    const FR: Point = [b.right + 1, b.bottom + 1];
+    const BL: Point = [b.left - 1, b.top - 1];
+    const BR: Point = [b.right + 1, b.top - 1];
+    const ways: Point[][] = [
+      [FL], [FR], [BL], [BR],
+      [FL, FR], [FR, FL], [BL, BR], [BR, BL],
+      [FL, BL], [BL, FL], [FR, BR], [BR, FR],
+    ];
+    let shortest: Point[] | null = null;
+    let shortestLength = Infinity;
+    for (const way of ways) {
+      if (!way.every(([x, y]) => this.canStand(x, y))) continue;
+      const points = [from, ...way, goal];
+      let length = 0;
+      let clear = true;
+      for (let i = 1; i < points.length && clear; i++) {
+        clear = !crosses(points[i - 1], points[i], b);
+        length += Phaser.Math.Distance.Between(...points[i - 1], ...points[i]);
+      }
+      if (clear && length < shortestLength) [shortest, shortestLength] = [way, length];
+    }
+    if (shortest) return shortest;
+    // No corner to use on the floor: round the front anyway, as obstacles stand on the floor.
+    const L: Point = [b.left, b.bottom + 1];
+    const R: Point = [b.right, b.bottom + 1];
+    if (from[0] < b.left && goal[0] > b.right) return [L, R];
+    if (from[0] > b.right && goal[0] < b.left) return [R, L];
+    return [goal[0] < b.centerX ? L : R];
   }
 
   // ---------------------------------------------------------------- actions

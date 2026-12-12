@@ -78,10 +78,10 @@ const tube: Room = {
       use: 'My boots are waterproof. My patience is not.',
     },
     {
-      // Behind the camera: the near end of the tube turns into the passage to Malmintori.
-      id: 'toPassage', name: 'towards Malmintori', area: [0, 228, 46, 42], stand: [58, 230],
-      exit: { to: 'passage', at: [40, 256] },
-      look: 'Back that way: the passage to Malmintori.',
+      // Behind the camera: the near end of the tube opens into the station hall.
+      id: 'toHall', name: 'station hall', area: [0, 228, 46, 42], stand: [58, 230],
+      exit: { to: 'asema', at: [113, 188] },
+      look: 'Back that way: the station hall, and the passage to Malmintori past it.',
     },
     {
       id: 'cupRight', name: 'paper cup', area: [434, 223, 22, 15], stand: [440, 228],
@@ -161,7 +161,113 @@ const stairs: Room = {
   ],
 };
 
-// The passage at the near end of the tube, towards Malmintori, painted from a photo.
+// The station hall between the two tubes, painted from a photo (concept-art/malmi-station-hall.jpg).
+// It's a T: the player comes in up the stem, and the walkway along the back goes left past the
+// kiosk to the tube towards Malmin Nova, and right between King Kong and the fruit stall to the
+// passage towards Malmintori. The end of the white wall and the pillar are cut out so the player
+// can walk behind them; the trolley is a separate picture so a puzzle can move or break it.
+const asema: Room = {
+  id: 'asema',
+  name: 'Malmi station hall',
+  background: 'asema',
+  walk: { left: 4, right: 636, top: 160, bottom: 266 },
+  bounds: (y) => [
+    // Round the end of the white wall, then along its foot.
+    y < 211 ? 112 : 121 - (y - 211) / 0.44,
+    // King Kong's front, the corner of the stall, the stool in front of it, then the counter.
+    y < 164 ? 350 : y < 172 ? 466 : y < 214 ? 455 : 474 + (y - 207) / 0.36,
+  ],
+  perspective: { horizon: 106, scale: 0.7 },
+  spawn: [300, 230],
+  obstacles: [
+    [104, 207, 12, 6], // the end of the white wall
+    [178, 166, 13, 4], // the pillar
+    [457, 174, 36, 38], // the stool with the crate
+    [82, 234, 52, 18], // the trolley
+  ],
+  props: [
+    { key: 'asema-wall', x: 94, y: 109, baseline: 211 },
+    { key: 'asema-pillar', x: 177, y: 98, baseline: 169 },
+    { key: 'asema-trolley', x: 70, y: 186.5, baseline: 243 },
+  ],
+
+  hotspots: [
+    {
+      id: 'paintings', name: 'paintings', area: [384, 0, 206, 52], stand: [420, 172],
+      look: 'Big paintings hung up in the rafters, to brighten up the commute.',
+      use: "Out of reach. And it isn't working.",
+    },
+    {
+      id: 'notices', name: 'notices', area: [4, 58, 96, 96], stand: [104, 222],
+      look: "Notices glued on top of notices. A lost cat, a sofa going cheap, and a band I've never heard of.",
+      use: 'Nobody up there is giving away bus fare.',
+    },
+    {
+      id: 'kiosk', name: 'kiosk', area: [137, 84, 163, 74], stand: [230, 172],
+      look: "The kiosk. Sweets, smokes, scratch cards, and coffee that's been stewing since lunch.",
+      use: () => (flag('paid') ? "That's bus fare. Not one cent of it goes on liquorice." : "With what? I couldn't buy a single liquorice pipe."),
+    },
+    {
+      id: 'pubWindows', name: 'pub windows', area: [352, 104, 98, 60], stand: [400, 172],
+      look: 'Little lamps in the windows. Behind them, the same faces on the same stools as always.',
+      use: "If I tap on the glass, someone will wave me in. And then I'm buying.",
+    },
+    {
+      id: 'kingKong', name: 'Ravintola King Kong', area: [304, 93, 44, 66], stand: [326, 166],
+      look: "Ravintola King Kong. The name's older than I am, and so are most of the regulars.",
+      use: () => (flag('paid') ? "That's bus fare. Jomppe's buying in Kallio." : "Not a cent on me. And King Kong doesn't run tabs."),
+    },
+    {
+      id: 'camera', name: 'security camera', area: [318, 78, 17, 16], stand: [326, 172],
+      look: "A camera dome, keeping an eye on King Kong's door.",
+      use: 'I wave. Nobody waves back.',
+    },
+    {
+      id: 'siltatori', name: 'Malmin Siltatori', area: [482, 70, 158, 140], stand: [520, 238],
+      look: 'Malmin Siltatori: fruit and veg, sold on a bridge over the railway.',
+      use: 'Nobody\'s minding the stall. Which in Malmi means everybody is.',
+    },
+    {
+      id: 'crate', name: 'crate of apples', area: [460, 172, 34, 40], stand: [446, 216],
+      look: 'A crate of bruised apples on a stool. The discount corner.',
+      use: 'Even I have standards. Low ones, but still.',
+    },
+    {
+      id: 'slush', name: 'slush', area: [116, 210, 46, 24], stand: [175, 226],
+      look: "Slush, and it's only October. Somebody's tracked winter in early.",
+      use: "I'm not touching that.",
+    },
+    {
+      id: 'can', name: 'crushed can', area: [58, 237, 19, 14], stand: [62, 256],
+      look: 'A crushed can. Fifteen cents of deposit, and no machine will take it like that.',
+      use: "Believe me, I've tried. The machines want them in one piece.",
+    },
+    {
+      id: 'receipt', name: 'receipt', area: [172, 242, 26, 14], stand: [200, 252],
+      look: 'A soggy receipt. Two pasties and a scratch card.',
+      use: 'No winning numbers on it. Just ketchup.',
+    },
+    {
+      id: 'trolley', name: 'shopping trolley', area: [72, 188, 68, 64], stand: [148, 246],
+      look: 'A shopping trolley, a long way from its shop. Somebody pushed it up here and lost interest.',
+      use: 'It rolls. Mostly. One wheel has ideas of its own.',
+    },
+    {
+      // Behind the end of the white wall, the walkway goes left past the kiosk.
+      id: 'toTube', name: 'towards Malmin Nova', area: [104, 92, 33, 118], stand: [113, 188],
+      exit: { to: 'tube', at: [70, 226] },
+      look: 'That way: the tube, and Malmin Nova at the far end.',
+    },
+    {
+      // Between King Kong and the corner of the stall.
+      id: 'toPassage', name: 'towards Malmintori', area: [450, 96, 28, 76], stand: [466, 167],
+      exit: { to: 'passage', at: [40, 256] },
+      look: 'Round the corner: the passage down to Malmintori.',
+    },
+  ],
+};
+
+// The passage from the station hall towards Malmintori, painted from a photo.
 // The courier and his bag are separate pictures so a puzzle can change them. The courier
 // rocks back and forth holding his ankle; his shadow is its own picture and keeps still.
 const passage: Room = {
@@ -244,9 +350,9 @@ const passage: Room = {
       },
     },
     {
-      id: 'toTube', name: 'tube', area: [0, 232, 64, 38], stand: [24, 258],
-      exit: { to: 'tube', at: [70, 226] },
-      look: 'Back to the tube.',
+      id: 'toHall', name: 'station hall', area: [0, 232, 64, 38], stand: [24, 258],
+      exit: { to: 'asema', at: [466, 167] },
+      look: 'Back to the station hall.',
     },
   ],
 };
@@ -1073,5 +1179,5 @@ const iltakoulu: Room = {
 };
 
 export const ROOMS: Record<string, Room> = {
-  tube, stairs, passage, malmintori, square, makalu, piritori, vaasankatu, bouncer, iltakoulu,
+  tube, stairs, asema, passage, malmintori, square, makalu, piritori, vaasankatu, bouncer, iltakoulu,
 };

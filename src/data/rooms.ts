@@ -588,29 +588,36 @@ const makalu: Room = {
 // each room giving them their own route. Zombie-like, with a line each.
 const KALLIO = {
   shambler: {
-    id: 'shambler', name: 'man in a hood', steps: ['piri-hood-a', 'piri-hood-b'], speed: 0.3,
+    id: 'shambler', name: 'man in a hood', speed: 0.3,
+    walk: { sheet: 'piri-hood-walk', frames: 8, size: [220, 306], stride: 0.5, idle: 0 },
     look: "Grey face, mouth hanging open, arms dangling. He doesn't know where he is. Or what year it is.",
     use: '"Hey, you okay?" He keeps shuffling. I\'m not sure he heard me. I\'m not sure he hears anything.',
   },
   puffer: {
-    id: 'puffer', name: 'woman in a pink jacket', steps: ['piri-puffer-a', 'piri-puffer-b'], speed: 0.35,
+    id: 'puffer', name: 'woman in a pink jacket', speed: 0.35,
+    walk: { sheet: 'piri-puffer-walk', frames: 8, size: [134, 284], stride: 0.5, idle: 2 },
     look: "Clutching a plastic bag like it's the last thing she owns. Maybe it is.",
     use: '"Excuse me..." She flinches, hugs the bag tighter and shuffles on.',
   },
   oldman: {
-    id: 'oldman', name: 'old man with a bottle', steps: ['piri-coat-a', 'piri-coat-b'], speed: 0.22, rest: [1500, 5000],
+    id: 'oldman', name: 'old man with a bottle', speed: 0.27, rest: [1500, 5000],
+    walk: { sheet: 'piri-coat-walk', frames: 8, size: [208, 299], stride: 0.58, idle: 0 },
     look: "A long coat, a bottle in a paper bag, and a nose like a stop light. He's been walking in circles since before I got here.",
     use: '"Evening." He raises the bottle to me, solemn as a priest, and staggers on.',
   },
   kid: {
-    id: 'kid', name: 'kid with a backpack', steps: ['piri-cap-a', 'piri-cap-b'], speed: 0.5, rest: [0, 1200],
+    id: 'kid', name: 'kid with a backpack', speed: 0.5, rest: [0, 1200],
+    walk: { sheet: 'piri-cap-walk', frames: 8, size: [138, 288], stride: 0.55, idle: 2 },
     look: "Twitchy kid with a backpack, eyes on the ground. He's looking for something. Or someone.",
     use: '"Hey." "Not buying, not selling," he mutters, without looking up.',
   },
-  // The flaming beanie, like the shirtless guy's in Malmi, and a bike that isn't his.
+  // The flaming beanie, like the shirtless guy's in Malmi, and a bike that isn't his. He only
+  // ever crosses from left to right, so the bike's name never reads backwards.
   bikeguy: {
-    id: 'bikeguy', name: 'guy with a time trial bike', steps: ['piri-bike'], gait: 'push', width: 1.15, speed: 0.5,
-    rest: [1000, 4000],
+    id: 'bikeguy', name: 'guy with a time trial bike', width: 1.15, speed: 0.5, oneWay: true,
+    rest: [3000, 10000],
+    walk: { sheet: 'piri-bike-walk', frames: 8, size: [360, 306], stride: 0.66, idle: 2 },
+    pushes: { picture: 'piri-bike-frame', wheel: { picture: 'piri-bike-wheel', hub: [283.8, 233.8], radius: 69.3 } },
     look: "A flaming beanie, like the guy's back in Malmi. And a time trial bike worth more than everything I own: a Denaturello, disc wheel, aero bars, the lot. I'm guessing it isn't his.",
     use: () => {
       if (flag('denaturelloOffer')) return '"I\'ve got seven fifty." He looks at me like I just insulted his mother.';
@@ -651,7 +658,8 @@ const piritori: Room = {
     { ...KALLIO.puffer, route: [[600, 205], [480, 195], [380, 178], [330, 175], [470, 190], [560, 240]] },
     { ...KALLIO.oldman, route: [[20, 248], [110, 236], [190, 252], [250, 240], [200, 226]], back: true },
     { ...KALLIO.kid, route: [[630, 252], [520, 246], [455, 205], [340, 212], [250, 222], [150, 214]], back: true },
-    { ...KALLIO.bikeguy, route: [[40, 252], [250, 244], [330, 214], [520, 206], [610, 236]], back: true },
+    // Across the square in front of the planters, behind the signs and the rollator.
+    { ...KALLIO.bikeguy, route: [[-40, 212], [680, 212]] },
   ],
   rain: { ground: [[0, 160, 640, 110]] },
 
@@ -725,17 +733,20 @@ const vaasankatu: Room = {
     [296, 148, 16, 5], // the planters
     [350, 148, 16, 5],
     [434, 156, 15, 5], // the bouncer, on the doorstep
+    [214, 222, 16, 4], // the bollard the bike guy passes behind
   ],
   props: [
     { key: 'vaasa-car', x: 494, y: 154, baseline: 216 },
     { key: 'vaasa-bouncer', x: 432, y: 131, baseline: 160 },
+    { key: 'vaasa-bollard', x: 213, y: 182, baseline: 225 },
   ],
   walkers: [
     { ...KALLIO.shambler, route: [[60, 250], [200, 215], [280, 175], [320, 155]], back: true },
     { ...KALLIO.puffer, route: [[330, 160], [360, 180], [440, 190], [460, 240], [600, 250]], back: true },
     { ...KALLIO.oldman, route: [[40, 182], [130, 176], [220, 170]], back: true },
     { ...KALLIO.kid, route: [[440, 255], [330, 240], [150, 262]], back: true },
-    { ...KALLIO.bikeguy, route: [[120, 262], [300, 230], [330, 180], [320, 158]], back: true },
+    // Across the street between the bollards, and on behind the bouncer's car.
+    { ...KALLIO.bikeguy, route: [[-50, 200], [690, 200]] },
   ],
   rain: { ground: [[0, 145, 640, 125]] },
 

@@ -8,7 +8,7 @@ import { COLORS, FONT } from '../ui';
 import { asset } from '../assets';
 import { Weather } from './weather';
 import { bringToLife, lifePictures, type Tick } from './life';
-import { Wanderer, walkerPictures, walkersIn } from './walkers';
+import { Wanderer, loadWalker, walkersIn } from './walkers';
 
 const DEFAULT_LOOK = ['Nothing special about it.', "It's exactly what it looks like."];
 const DEFAULT_USE = ["I can't think of anything to do with that.", 'Nothing happens.', "I'd rather not."];
@@ -66,9 +66,7 @@ export function queueGameAssets(load: Phaser.Loader.LoaderPlugin): void {
     for (const p of r.props ?? []) {
       for (const key of [p.key, ...lifePictures(p.life)]) load.image(`prop-${key}`, asset(`${key}.png`));
     }
-    for (const w of r.walkers ?? []) {
-      for (const key of walkerPictures(w)) load.image(`prop-${key}`, asset(`${key}.png`));
-    }
+    for (const w of r.walkers ?? []) loadWalker(load, w, asset);
   }
 }
 

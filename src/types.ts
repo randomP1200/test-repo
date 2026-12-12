@@ -133,6 +133,32 @@ export interface Prop {
   life?: Life;
 }
 
+/**
+ * A walker's walk: a sprite sheet in public/assets/ (without .png), one row of frames facing
+ * right with the feet on the bottom edge. A full-grown figure is 300 pixels tall in it, as in
+ * hero.png. The frames play as far as the walker has walked, not as time passes, so the foot
+ * on the ground stays where it is.
+ */
+export interface WalkCycle {
+  sheet: string;
+  frames: number;
+  size: [width: number, height: number];
+  /** How far one round of the frames carries them, in body heights. */
+  stride: number;
+  /** The frame they stand still in. */
+  idle: number;
+}
+
+/**
+ * A bike pushed along by a walker: a picture the size of the walker's frames, laid over them,
+ * and its front wheel, which turns as it rolls.
+ */
+export interface PushedBike {
+  picture: string;
+  /** The wheel's picture, centred on its hub; `hub` is where that goes in the walker's frame. */
+  wheel?: { picture: string; hub: Point; radius: number };
+}
+
 /** Ways a prop moves. The other pictures are image files in public/assets/ like the prop's own. */
 /**
  * Someone walking around a room on their own: scenery with a line or two. Tapping them works
@@ -141,22 +167,20 @@ export interface Prop {
 export interface Walker {
   id: string;
   name: string;
-  /**
-   * Pictures in public/assets/ (without .png), one per footfall, facing right with the feet on
-   * the bottom edge. A full-grown figure is 300 pixels tall in them, as in hero.png.
-   */
-  steps: string[];
+  walk: WalkCycle;
+  /** A bike they wheel along beside them, on the near side. */
+  pushes?: PushedBike;
   /** The points they walk between, round and round. */
   route: Point[];
   /** Walk the route there and back instead of round in a loop. */
   back?: boolean;
+  /**
+   * Only ever walk the route from its first point to its last, which are off the room's edges,
+   * then come round again from the first after a rest. For someone who must never turn round.
+   */
+  oneWay?: boolean;
   /** Walking speed against the player's. Default 0.4: a shuffle. */
   speed?: number;
-  /**
-   * `shuffle` (the default): down onto each foot, swaying. `push`: wheeling a bike, which rolls
-   * along level.
-   */
-  gait?: 'shuffle' | 'push';
   /** How wide their picture's tappable area is, in body heights. Default 0.4; wider with a bike. */
   width?: number;
   /** How long they sometimes stand still at a corner, in ms. */

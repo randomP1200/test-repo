@@ -364,4 +364,44 @@ const gopnik: Dialogue = {
   },
 };
 
-export const DIALOGUES: Record<string, Dialogue> = { courier, beanie, roadie, gopnik };
+// The parking wardens on Piritori, ticketing a red Saab 900 convertible left half on the
+// pavement (story.md, act 1). She does the talking; he types in the plate. Once the player has
+// seen the bouncer's BMW on the crossing on Vaasankatu, he can tell her about it: the second way
+// into Iltakoulu. Their walk up there, and the bouncer storming out to argue, come next.
+const wardenTopics: DialogueChoice[] = [
+  { text: 'Is that your car?', once: true, next: 'yours' },
+  { text: "That's a Saab 900 Turbo convertible. Do you know how rare those are?", once: true, next: 'rare' },
+  { text: "Can't you let it off, just this once?", once: true, next: 'mercy' },
+  { text: "There's a BMW parked on the crossing up on Vaasankatu.", once: true, show: () => flag('sawBmw'), next: 'tip' },
+  { text: "I'll let you get on with it.", next: 'bye' },
+];
+
+const warden: Dialogue = {
+  name: 'Parking warden',
+  portrait: 'portrait-warden',
+  start: () => {
+    if (flag('wardensTipped')) return 'tipped';
+    const first = !flag('metWarden');
+    setFlag('metWarden');
+    return first ? 'first' : 'again';
+  },
+  nodes: {
+    first: { say: ["If it's yours, you're too late. It's in the system."], choices: wardenTopics },
+    again: { say: ['Still here?'], choices: wardenTopics },
+    yours: { say: ['On my salary?', "And if it was mine, it wouldn't be parked half on the pavement."], choices: wardenTopics },
+    rare: { say: ["Rare enough that you'd think the owner could find a parking space."], choices: wardenTopics },
+    mercy: {
+      say: ['Two wheels on the pavement and no parking ticket in the window.', "I don't make the rules. I just enforce them.", 'With great pleasure.'],
+      choices: wardenTopics,
+    },
+    tip: {
+      say: ['On the crossing, you say.', 'Wheels on the stripes?'],
+      choices: [{ text: 'Front wheels. Right outside Iltakoulu.', next: 'tip2', then: () => setFlag('wardensTipped') }],
+    },
+    tip2: { say: ['Now that is a crossing that needs keeping clear.', "We'll finish this one first. Then we'll go and have a look."], choices: [] },
+    tipped: { say: ["The BMW's next. Right after this one."], choices: [] },
+    bye: { say: ['Mm-hm.'], choices: [] },
+  },
+};
+
+export const DIALOGUES: Record<string, Dialogue> = { courier, beanie, roadie, gopnik, warden };

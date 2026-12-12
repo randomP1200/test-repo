@@ -640,24 +640,35 @@ const piritori: Room = {
   // The market hall's shop fronts slant away on the left; the metro pavilion stands at the back right.
   bounds: (y) => [y < 200 ? ((200 - y) / 35) * 235 : 2, y < 183 ? 460 : 636],
   perspective: { horizon: 128, scale: 0.6 },
-  spawn: [590, 254],
+  spawn: [505, 212],
   obstacles: [
     [224, 168, 86, 38], // the planters
     [310, 158, 66, 12], // the air vent
     [368, 214, 74, 50], // the rollator: nobody gets behind it
     [113, 225, 8, 5], // the cycle lane sign's pole
     [532, 231, 10, 6], // the ticket post
+    // The Saab, cut off by the corner of the picture: its side runs off up to the right.
+    [500, 255, 140, 15],
+    [530, 238, 110, 17],
+    [565, 218, 75, 20],
+    [600, 198, 40, 20],
+    [466, 258, 16, 5], // the parking wardens
+    [446, 240, 14, 5],
   ],
   props: [
     { key: 'piri-bikesign', x: 115, y: 111, baseline: 229 },
     { key: 'piri-crossing', x: 405, y: 118, baseline: 270 },
     { key: 'piri-paypost', x: 528, y: 164, baseline: 235 },
+    { key: 'piri-warden2', x: 436.2, y: 176, baseline: 244 },
+    { key: 'piri-warden', x: 457.2, y: 188, baseline: 262 },
+    // Closer than anything else in the room, so always in front.
+    { key: 'piri-saab', x: 496.5, y: 193.5, baseline: 272 },
   ],
   walkers: [
     { ...KALLIO.shambler, route: [[30, 232], [180, 218], [330, 214], [350, 190], [455, 188]], back: true },
-    { ...KALLIO.puffer, route: [[600, 205], [480, 195], [380, 178], [330, 175], [470, 190], [560, 240]] },
+    { ...KALLIO.puffer, route: [[610, 196], [480, 195], [380, 178], [330, 175], [470, 190], [520, 226]] },
     { ...KALLIO.oldman, route: [[20, 248], [110, 236], [190, 252], [250, 240], [200, 226]], back: true },
-    { ...KALLIO.kid, route: [[630, 252], [520, 246], [455, 205], [340, 212], [250, 222], [150, 214]], back: true },
+    { ...KALLIO.kid, route: [[625, 192], [520, 232], [455, 205], [340, 212], [250, 222], [150, 214]], back: true },
     // Across the square in front of the planters, behind the signs and the rollator.
     { ...KALLIO.bikeguy, route: [[-40, 212], [680, 212]] },
   ],
@@ -708,6 +719,26 @@ const piritori: Room = {
       id: 'rollator', name: 'rollator', area: [386, 215, 38, 50], stand: [404, 268],
       look: "Somebody's rollator, standing in the rain with nobody anywhere near it. I don't want to know.",
       use: "Not mine to take. Whoever it belongs to needs it more than I do. Hopefully they're coming back for it.",
+    },
+    // The parking wardens and the car they're ticketing (story.md, act 1). Telling her about the
+    // bouncer's BMW on the crossing is the second way into Iltakoulu (src/data/dialogues.ts).
+    {
+      id: 'saab', name: 'red Saab', area: [498, 194, 142, 76], stand: [512, 228],
+      look: "A cherry-red Saab 900 Turbo convertible, black soft top up against the rain, and a bonnet that goes on forever. My dream car. Somebody's left it half on the pavement, and the wardens are all over it.",
+      use: "I put a hand on the wet bonnet. One day. One day I'll have one of these, and I'll park it properly.",
+    },
+    {
+      id: 'warden2', name: 'warden in a cap', area: [439, 176, 28, 68], stand: [500, 238],
+      look: "Her colleague, typing the Saab's number plate into his phone with one finger. Slowly. The car isn't going anywhere, and neither is he.",
+      use: () =>
+        flag('wardensTipped')
+          ? '"A BMW on the crossing," he says, still typing. "We heard. We\'ll get there."'
+          : '"Busy night?" "Every night\'s busy," he says, without looking up. "People park like animals round here."',
+    },
+    {
+      id: 'warden', name: 'parking warden', area: [460, 188, 28, 74], stand: [500, 238],
+      look: "A parking warden in navy blue and reflective stripes, photographing the Saab from every angle like it's a crime scene. To her, it is. A ticket's already curling out of the printer on her hip.",
+      talk: 'warden',
     },
   ],
 };
@@ -791,7 +822,11 @@ const vaasankatu: Room = {
     },
     {
       id: 'car', name: 'black car', area: [494, 156, 146, 62], stand: [480, 234],
-      look: "A tuned BMW, parked on the corner with its front wheels right on the crossing. That's a ticket waiting to happen. Lowered, black rims, freshly waxed. The rain beads up on it like it's too good to get wet.",
+      // Seeing it is what lets the player tell the wardens on Piritori about it.
+      look: () => {
+        setFlag('sawBmw');
+        return "A tuned BMW, parked on the corner with its front wheels right on the crossing. That's a ticket waiting to happen. Lowered, black rims, freshly waxed. The rain beads up on it like it's too good to get wet.";
+      },
       use: "I'm not touching that. Somebody would come out of nowhere and break my arm.",
     },
     {

@@ -3,7 +3,7 @@ import { STAGE_W, STAGE_H, ROOM_H, RENDER_SCALE } from '../config';
 import { ROOMS } from '../data/rooms';
 import { ITEMS } from '../data/items';
 import { state, save, resetState, hadSave } from '../state';
-import type { Hotspot, Point, Prop, Reaction, Rect, Ride, Room } from '../types';
+import type { Exit, Hotspot, Point, Prop, Reaction, Rect, Ride, Room } from '../types';
 import { COLORS, FONT } from '../ui';
 import { asset } from '../assets';
 import { Weather } from './weather';
@@ -52,6 +52,8 @@ interface SceneData {
   ride?: { path: Point[]; getOff: Point; arrived?: string };
   /** Straight from the intro (IntroScene): down from the roof, and the phone buzzes. */
   intro?: boolean;
+  /** Out of a close-up of this part of the room: start zoomed in on it, then zoom out. */
+  zoomOut?: Rect;
 }
 
 /** Everything the rooms show. The intro queues it too, so it loads while the intro plays. */
@@ -266,6 +268,16 @@ export class RoomScene extends Phaser.Scene {
     });
 
     cam.fadeIn(this.initData.intro ? 600 : this.initData.quick ? 120 : 250, 0, 0, 0);
+    const zoomOut = this.initData.zoomOut;
+    if (zoomOut) {
+      // Back out of a close-up: from that part of the room out to the whole of it.
+      this.busy = true;
+      this.ui.forEach((o) => o.setAlpha(0));
+      this.moveCamera(zoomOut, undefined, 800, 'Sine.InOut', () => {
+        this.busy = false;
+        this.tweens.add({ targets: this.ui, alpha: 1, duration: 300 });
+      });
+    }
 
     const ride = this.initData.ride;
     if (ride) {
@@ -441,7 +453,7 @@ export class RoomScene extends Phaser.Scene {
     if (action === 'item' && item) {
       reaction = h.useItem?.[item] ?? `I don't think the ${ITEMS[item].name} works on the ${h.name}.`;
     } else if (h.exit) {
-      this.goToRoom(h.exit.to, h.exit.at);
+      this.goToRoom(h.exit.to, h.exit.at, false, undefined, h.exit);
       return;
     } else if (action === 'look') {
       reaction = h.look ?? Phaser.Utils.Array.GetRandom(DEFAULT_LOOK);
@@ -495,15 +507,58 @@ export class RoomScene extends Phaser.Scene {
     });
   }
 
-  private goToRoom(to: string, at: Point, quick = false, ride?: SceneData['ride']): void {
+  private goToRoom(to: string, at: Point, quick = false, ride?: SceneData['ride'], zoom?: Pick<Exit, 'zoomIn' | 'zoomOut'>): void {
     this.leaving = true;
     const cam = this.cameras.main;
-    cam.fadeOut(quick ? 100 : 250, 0, 0, 0);
     cam.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       state.room = to;
       save();
-      this.scene.restart({ spawn: at, quick, ride } satisfies SceneData);
+      this.scene.restart({ spawn: at, quick, ride, zoomOut: quick ? undefined : zoom?.zoomOut } satisfies SceneData);
     });
+    if (zoom?.zoomIn && !quick) {
+      // Into a close-up of part of this room: the camera goes in on it, and fades on the way.
+      this.speechUntil = 0;
+      this.hideHints();
+      this.setInventory(false);
+      this.tweens.add({ targets: this.ui, alpha: 0, duration: 200 });
+      this.moveCamera(undefined, zoom.zoomIn, 750, 'Sine.In');
+      this.time.delayedCall(500, () => cam.fadeOut(250, 0, 0, 0));
+    } else {
+      cam.fadeOut(quick ? 100 : 250, 0, 0, 0);
+    }
+  }
+
+  /** The panel, the sentence line and the "?" button: hidden while the camera is in close. */
+  private get ui(): Phaser.GameObjects.Components.Alpha[] {
+    return [this.panel, this.sentence, ...this.helpUi] as unknown as Phaser.GameObjects.Components.Alpha[];
+  }
+
+  /** The camera's zoom and centre to fill the screen with `r`, a part of the room; the whole room if left out. */
+  private framing(r?: Rect): { zoom: number; x: number; y: number } {
+    if (!r) return { zoom: RENDER_SCALE, x: STAGE_W / 2, y: STAGE_H / 2 };
+    return { zoom: RENDER_SCALE * Math.min(STAGE_W / r[2], ROOM_H / r[3]), x: r[0] + r[2] / 2, y: r[1] + r[3] / 2 };
+  }
+
+  /**
+   * Swings the camera from filling the screen with one part of the room to another (the whole room
+   * if left out). The zoom changes at a steady rate while the middle of the closer of the two views
+   * slides steadily across the screen, so the camera seems to go straight in, or straight out.
+   */
+  private moveCamera(from: Rect | undefined, to: Rect | undefined, duration: number, ease: string, done?: () => void): void {
+    const cam = this.cameras.main;
+    const a = this.framing(from);
+    const b = this.framing(to);
+    const p = a.zoom > b.zoom ? a : b;
+    const t = { u: 0 };
+    const apply = () => {
+      const zoom = a.zoom * Math.pow(b.zoom / a.zoom, t.u);
+      // Where p is on the screen, from the middle: from where it is in one view to where it is in the other.
+      const ox = (p.x - a.x) * a.zoom * (1 - t.u) + (p.x - b.x) * b.zoom * t.u;
+      const oy = (p.y - a.y) * a.zoom * (1 - t.u) + (p.y - b.y) * b.zoom * t.u;
+      cam.setZoom(zoom).centerOn(p.x - ox / zoom, p.y - oy / zoom);
+    };
+    apply();
+    this.tweens.add({ targets: t, u: 1, duration, ease, onUpdate: apply, onComplete: () => done?.() });
   }
 
   // ---------------------------------------------------------------- the bike
@@ -599,7 +654,7 @@ export class RoomScene extends Phaser.Scene {
    */
   private playIntro(): void {
     this.busy = true;
-    const ui = [this.panel, this.sentence, ...this.helpUi] as unknown as Phaser.GameObjects.Components.Alpha[];
+    const ui = this.ui;
     ui.forEach((o) => o.setAlpha(0));
     const cam = this.cameras.main;
     const view = { zoom: RENDER_SCALE * 3, x: 205, y: 36 };
@@ -956,13 +1011,14 @@ export class RoomScene extends Phaser.Scene {
       const w = this.room.walk;
       this.debugG.lineStyle(1, 0xff4488, 0.9).strokeRect(w.left, w.top, w.right - w.left, w.bottom - w.top);
       for (const o of this.room.obstacles ?? []) this.debugG.lineStyle(1, 0xff8800, 0.9).strokeRect(...o);
-      if (this.room.bounds) {
-        const [tl, tr] = this.room.bounds(w.top);
-        const [bl, br] = this.room.bounds(w.bottom);
-        this.debugG
-          .lineStyle(1, 0xffdd00, 0.9)
-          .lineBetween(tl, w.top, bl, w.bottom)
-          .lineBetween(tr, w.top, br, w.bottom);
+      const bounds = this.room.bounds;
+      if (bounds) {
+        // Both edges, followed down the floor a few pixels at a time: they can bend.
+        const ys: number[] = [];
+        for (let y = w.top; y < w.bottom; y += 3) ys.push(y);
+        ys.push(w.bottom);
+        const edge = (side: 0 | 1) => ys.map((y) => new Phaser.Math.Vector2(bounds(y)[side], y));
+        this.debugG.lineStyle(1, 0xffdd00, 0.9).strokePoints(edge(0)).strokePoints(edge(1));
       }
     }
   }

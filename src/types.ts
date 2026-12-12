@@ -27,7 +27,7 @@ export interface Hotspot {
   /** Dragging an inventory item onto this hotspot, keyed by item id. */
   useItem?: Record<string, Reaction>;
   /** Tapping this hotspot walks the player out to another room. */
-  exit?: { to: string; at: Point };
+  exit?: Exit;
   /**
    * Double tap plays a full-screen scene instead of `use` while `when` is true,
    * e.g. the delivery run on the courier's phone. `key` is the Phaser scene key.
@@ -37,6 +37,19 @@ export interface Hotspot {
   cutscene?: { key: string; when: () => boolean; then?: { to: string; at: Point; face: -1 | 1 } };
   /** Double tap, or dragging `ride.key` onto it, gets on the bike and rides off (while `ride.when()`). */
   ride?: Ride;
+}
+
+/** A way out of a room, and where the player stands in the next one. */
+export interface Exit {
+  to: string;
+  at: Point;
+  /**
+   * The next room is a close-up of this part of this one, on the 640x270 room: on the way
+   * out, the camera zooms in on it.
+   */
+  zoomIn?: Rect;
+  /** This room is a close-up of this part of the next one: that one starts zoomed in on it and zooms out. */
+  zoomOut?: Rect;
 }
 
 /**

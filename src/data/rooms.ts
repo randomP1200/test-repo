@@ -1,6 +1,6 @@
-import type { Room, Walker } from '../types';
+import type { Rect, Room, Walker } from '../types';
 import { flag, setFlag, give, has } from '../state';
-import { rect } from './paint';
+import { rect, rainThrough } from './paint';
 
 // ---------------------------------------------------------------------------
 // Rooms are plain data: what's clickable, what it says, and what it changes.
@@ -749,6 +749,9 @@ const piritori: Room = {
 // tables, the door, then two more windows. The bouncer stands in the doorway in the rain, trying to
 // smoke. His tuned car is parked along the kerb in front of the bar, its front wheels on the
 // crossing. The people from Piritori wander up here too.
+/** Iltakoulu's door on Vaasankatu, as much of it as the close-up of it (the bouncer room) shows. */
+const DOORWAY: Rect = [361, 108, 160, 67.5];
+
 const vaasankatu: Room = {
   id: 'vaasankatu',
   name: 'Vaasankatu',
@@ -816,9 +819,10 @@ const vaasankatu: Room = {
       use: 'Sitting out here in this? I came for the inside.',
     },
     {
-      id: 'door', name: 'Iltakoulu', area: [432, 124, 20, 36], stand: [424, 161],
-      look: "Iltakoulu's door, propped open. Warm light, the noise of a full bar, and Jomppe somewhere inside.",
-      use: 'I try to squeeze past him. There\'s no squeezing past him. "ID."',
+      // The door and the bouncer in it: walking up to them zooms in on the close-up (the bouncer room).
+      id: 'door', name: "Iltakoulu's door", area: [430, 122, 24, 40], stand: [424, 161],
+      exit: { to: 'bouncer', at: [215, 246], zoomIn: DOORWAY },
+      look: "Iltakoulu's door, and the bouncer in it.",
     },
     {
       id: 'car', name: 'black car', area: [494, 156, 146, 62], stand: [480, 234],
@@ -829,8 +833,85 @@ const vaasankatu: Room = {
       },
       use: "I'm not touching that. Somebody would come out of nowhere and break my arm.",
     },
+  ],
+};
+
+/** The x where a line through [y, x] points (sorted by y) is at height y; level beyond its ends. */
+function along(line: [y: number, x: number][], y: number): number {
+  if (y <= line[0][0]) return line[0][1];
+  for (let i = 1; i < line.length; i++) {
+    const [y0, x0] = line[i - 1];
+    const [y1, x1] = line[i];
+    if (y <= y1) return x0 + ((y - y0) / (y1 - y0)) * (x1 - x0);
+  }
+  return line[line.length - 1][1];
+}
+
+// Iltakoulu's door up close, painted from a Street View capture: the bouncer room. Walking up to the
+// door on Vaasankatu zooms in on it, and walking off either side zooms back out. The bouncer stands on
+// the top step in front of the door, the same painting of him as on Vaasankatu. He's a prop, so he can
+// leave his post later on. Measured on the painting: eye level is about 1.2 m up, so the hero is
+// 1.63 times as tall as the floor is below the horizon.
+const bouncer: Room = {
+  id: 'bouncer',
+  name: "Iltakoulu's door",
+  background: 'iltakoulu-door',
+  walk: { left: 4, right: 636, top: 226, bottom: 266 },
+  perspective: { horizon: 156, scale: 1.63 },
+  spawn: [215, 246],
+  obstacles: [
+    [256, 200, 118, 29], // the steps up to the door
+    [396, 200, 244, 49], // the terrace tables and chairs
+  ],
+  props: [{ key: 'door-bouncer', x: 287, y: 74, baseline: 204 }],
+  rain: {
+    ground: [[0, 222, 640, 48]],
+    // Off the front of the stone cornice: onto the pavement, and onto the steps in front of the door.
+    drips: [
+      { x1: 222, x2: 256, y: 57, floor: 224 },
+      { x1: 258, x2: 372, y: 57, floor: 216 },
+      { x1: 374, x2: 408, y: 57, floor: 224 },
+    ],
+  },
+
+  hotspots: [
     {
-      id: 'bouncer', name: 'bouncer', area: [433, 130, 16, 31], stand: [424, 161],
+      id: 'windowL', name: "Iltakoulu's window", area: [0, 28, 62, 122], stand: [40, 240],
+      look: 'Steamed-up glass, warm light, people in there laughing at something. Jomppe could be any of them.',
+      use: 'I knock on the glass. Nobody looks up.',
+    },
+    {
+      id: 'windowR', name: "Iltakoulu's window", area: [566, 28, 74, 126], stand: [600, 260],
+      look: 'The big window, all steamed up. Somewhere behind it there\'s a beer with my name on it.',
+      use: 'I wave. Nobody waves back.',
+    },
+    {
+      id: 'drainpipe', name: 'drainpipe', area: [88, 0, 13, 206], stand: [100, 236],
+      look: "A drainpipe, gurgling away like it's had a few.",
+      use: "I'm not climbing in through a window. Not yet, anyway.",
+    },
+    {
+      id: 'terrace', name: 'terrace', area: [398, 170, 210, 80], stand: [500, 258],
+      look: "The terrace. Tables and chairs soaked through, nobody's drinking out here tonight.",
+      use: 'Sitting out here in this? I came for the inside.',
+    },
+    {
+      id: 'doorway', name: 'granite doorway', area: [218, 40, 194, 160], stand: [230, 240],
+      look: 'A heavy granite doorway, with a stone cornice that keeps the rain off the door and drips it straight down the back of his neck.',
+      use: "It's been holding up this building for a hundred years. It can manage without me.",
+    },
+    {
+      id: 'door', name: "Iltakoulu's door", area: [272, 70, 88, 130], stand: [262, 240],
+      look: 'Brown metal, with a big window in a fancy orange-and-white frame, and warm light and noise behind it. And him in front of it.',
+      use: 'I try to squeeze past him. There\'s no squeezing past him. "ID."',
+    },
+    {
+      id: 'notices', name: 'notices', area: [276, 78, 21, 78], stand: [258, 240],
+      look: 'Notices taped inside the side window: gig posters and opening hours, gone wavy in the damp.',
+      use: "He's standing right next to them. I can read them some other time.",
+    },
+    {
+      id: 'bouncer', name: 'bouncer', area: [294, 74, 54, 130], stand: [266, 240],
       look: "Built like a fridge, soaked like a sponge, and as tall as the doorway he's filling. A dead cigarette droops off his lip: he's been trying to smoke out here all night. A car key hangs off his belt, its fob facing out. He wants people to see that.",
       use: () => {
         if (flag('askedBouncer')) return '"I\'m twenty." "And I\'m a ballerina. ID."';
@@ -838,7 +919,146 @@ const vaasankatu: Room = {
         return '"ID." It\'s in my other jacket. At home. In Malmi. "Then so are you."';
       },
     },
+    {
+      id: 'backLeft', name: 'Vaasankatu', area: [0, 150, 24, 120], stand: [8, 250],
+      exit: { to: 'vaasankatu', at: [412, 172], zoomOut: DOORWAY },
+      look: 'Back to the street.',
+    },
+    {
+      id: 'backRight', name: 'Vaasankatu', area: [616, 200, 24, 70], stand: [632, 262],
+      exit: { to: 'vaasankatu', at: [412, 172], zoomOut: DOORWAY },
+      look: 'Back to the street.',
+    },
   ],
 };
 
-export const ROOMS: Record<string, Room> = { tube, stairs, passage, malmintori, square, makalu, piritori, vaasankatu };
+// Inside Iltakoulu, painted from a photo of the bar, at night: the bar counter with its chunky stools
+// on the left, the orange walls with stuffed animals and old portraits, the benches at the back, and
+// the front door standing open on the right. No people yet. The stools are cut out of the painting so
+// the player can step in between them up to the counter. The doorway and the stools agree on the
+// hero's size; the tables at the back are painted a little big, so the perspective is a touch flatter
+// than the painting's to keep him from looking small next to them. The story doesn't get in here yet:
+// ?room=iltakoulu starts here.
+const iltakoulu: Room = {
+  id: 'iltakoulu',
+  name: 'Iltakoulu',
+  background: 'iltakoulu',
+  walk: { left: 0, right: 636, top: 166, bottom: 250 },
+  // On the left, the foot of the bar counter, which turns away towards the back of the room; on the
+  // right, the booths and the open door, then the doorway itself, then the floor in front of the door.
+  bounds: (y) => [
+    along([[166, 295], [194, 257], [202, 232], [210, 212], [217, 182], [222, 141], [228, 101], [232, 40], [236, 0]], y),
+    y < 207 ? 428 : y < 226 ? 600 : 636,
+  ],
+  perspective: { horizon: 80, scale: 1.25 },
+  spawn: [565, 222],
+  obstacles: [
+    [0, 243, 53, 15], // the bar stools, front to back
+    [98, 229, 52, 15],
+    [179, 217, 44, 14],
+    [226, 189, 37, 11],
+    [255, 170, 25, 9],
+    [274, 161, 20, 8],
+    [428, 150, 212, 57], // the booths and the open door
+  ],
+  props: [
+    { key: 'ilta-stool1', x: 0, y: 154, baseline: 253.8 },
+    { key: 'ilta-stool2', x: 97.5, y: 148.5, baseline: 239.7 },
+    { key: 'ilta-stool3', x: 175.5, y: 143, baseline: 225.6 },
+    { key: 'ilta-stool4', x: 223.5, y: 126, baseline: 195.7 },
+    { key: 'ilta-stool5', x: 249, y: 116, baseline: 175.3 },
+    { key: 'ilta-stool6', x: 264.5, y: 106, baseline: 166.4 },
+  ],
+
+  // The rain outside, through the open door.
+  draw(g, t) {
+    rainThrough(g, t, 549, 14, 46, 198, 14);
+  },
+
+  hotspots: [
+    {
+      id: 'counter', name: 'bar', area: [0, 92, 258, 118], stand: [168, 226],
+      look: 'The bar. Dark wood, worn smooth by a hundred years of elbows, and nobody behind it.',
+      use: "I lean on it like a regular. It's sticky. Like a regular.",
+    },
+    {
+      id: 'blackboard', name: 'blackboard', area: [12, 20, 143, 76], stand: [75, 238],
+      look: 'The menu, in chalk. A blackboard, in a bar called Night School. Somebody was very pleased with that.',
+      use: "I could add a line at the bottom. 'Jomppe owes me a beer.'",
+    },
+    {
+      id: 'tapLeft', name: 'beer tap', area: [104, 72, 18, 40], stand: [75, 238],
+      look: 'Brass beer taps, polished to a shine. The only things in here that get cleaned every day.',
+      use: "Pouring my own is a good way to get thrown out. I've only just got in.",
+    },
+    {
+      id: 'tapRight', name: 'beer tap', area: [183, 52, 24, 52], stand: [168, 226],
+      look: 'Brass beer taps, polished to a shine. The only things in here that get cleaned every day.',
+      use: "Pouring my own is a good way to get thrown out. I've only just got in.",
+    },
+    {
+      id: 'chimney', name: 'stone chimney', area: [155, 0, 57, 70], stand: [168, 226],
+      look: 'A rough stone chimney, right through the middle of the bar. This place was here long before the bar was.',
+      use: "Solid. More solid than I'll be after a few of these beers.",
+    },
+    {
+      id: 'benches', name: 'benches', area: [248, 76, 172, 58], stand: [340, 170],
+      look: 'High-backed benches with purple upholstery, rubbed shiny by a thousand backsides.',
+      use: 'Not yet. First I need to find Jomppe.',
+    },
+    {
+      id: 'tables', name: 'tables and chairs', area: [268, 96, 160, 66], stand: [350, 170],
+      look: 'Long wooden tables and red chairs. Every table ringed with old beer.',
+      use: 'Sitting down with no beer is just waiting.',
+    },
+    {
+      id: 'portraits', name: 'old portraits', area: [224, 40, 182, 34], stand: [360, 170],
+      look: 'Stern old men in old frames, with moustaches you could hang a coat on. Founders, or regulars who never left.',
+      use: 'Their eyes follow me round the room. Probably checking my ID.',
+    },
+    {
+      id: 'games', name: 'board games', area: [210, 24, 46, 74], stand: [300, 176],
+      look: 'A stack of old board games and books. Half the pieces are missing, and the other half are under the benches.',
+      use: 'Board games are for when the conversation runs out. In here it never does.',
+    },
+    {
+      id: 'animals', name: 'stuffed animals', area: [268, 22, 148, 26], stand: [360, 170],
+      look: "Stuffed birds and a squirrel on the shelves, all staring at the door. Kallio's wildlife, the quiet kind.",
+      use: "Out of reach. And they're not going anywhere.",
+    },
+    {
+      id: 'fox', name: 'stuffed fox', area: [316, 28, 37, 48], stand: [340, 170],
+      look: 'A stuffed fox crouching on a slab of bark, glaring across the room. Somebody\'s idea of a regular.',
+      use: "I'm not petting a dead fox. Not sober, anyway.",
+    },
+    {
+      id: 'chandelier', name: 'chandelier', area: [362, 0, 56, 30], stand: [390, 172],
+      look: 'A brass chandelier with little flame-shaped bulbs. Candlelight, without the fire risk.',
+      use: "Out of reach. Good. I'd only swing on it.",
+    },
+    {
+      id: 'booths', name: 'booths', area: [428, 92, 20, 100], stand: [420, 200],
+      look: "Tall wooden booths, for people who don't want to be seen. In Kallio, that's half the customers.",
+      use: 'Empty. For now.',
+    },
+    {
+      id: 'frontDoor', name: 'front door', area: [448, 16, 92, 190], stand: [500, 214],
+      look: 'The front door: brown metal, with a big window in a fancy orange-and-white frame. Propped wide open, letting the cold in.',
+      use: 'Somebody propped it open for a reason. It gets hot in here.',
+    },
+    {
+      id: 'notices', name: 'notices', area: [598, 12, 36, 214], stand: [590, 232],
+      look: "The backs of the notices taped to the door's side window. From in here, it's all white paper and sticky tape.",
+      use: "Reading them backwards through the glass? I'll take their word for it.",
+    },
+    {
+      id: 'out', name: 'Vaasankatu', area: [544, 12, 54, 208], stand: [568, 214],
+      exit: { to: 'bouncer', at: [240, 242] },
+      look: 'Out into the rain.',
+    },
+  ],
+};
+
+export const ROOMS: Record<string, Room> = {
+  tube, stairs, passage, malmintori, square, makalu, piritori, vaasankatu, bouncer, iltakoulu,
+};

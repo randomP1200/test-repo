@@ -1,7 +1,7 @@
 # Adventure test
 
 A small point-and-click adventure engine test: TypeScript + [Phaser 4](https://phaser.io), built with [Vite](https://vite.dev).
-Six places painted from photos of Malmi (the station walkway, the stairwell behind its staff door, the passage towards Malmintori, the front of the Malmintori shopping centre, Ala-Malmintori outside Malmin Nova, and Ravintola Makalu) and two in Kallio (Piritori, where zombie-like people shuffle round the square, a guy pushes a stolen-looking time trial bike and two parking wardens are ticketing a red Saab 900 convertible, and Vaasankatu outside Ravintola Iltakoulu, with the bouncer and his badly parked car; open them with `?room=piritori`, as the story doesn't get there yet), an animated character, rain that falls and splashes under your boots outdoors, people who move (a courier rocking with his hurt ankle, a smoker, a drinker, a twitchy guy who keeps looking over his shoulder, and a hooded ghost whose eyes follow you), an umbrella to pick up, and a first quest: help the injured Mol7 courier in the passage by riding his e-bike to Makalu and doing his deliveries, and split the pay. The three guys outside Malmintori will talk to you, too: the shirtless one in the flaming beanie, the old roadie, and the gopnik, who only speaks Russian.
+Six places painted from photos of Malmi (the station walkway, the stairwell behind its staff door, the passage towards Malmintori, the front of the Malmintori shopping centre, Ala-Malmintori outside Malmin Nova, and Ravintola Makalu) and four in Kallio (Piritori, where zombie-like people shuffle round the square, a guy pushes a stolen-looking time trial bike and two parking wardens are ticketing a red Saab 900 convertible; Vaasankatu outside Ravintola Iltakoulu, with the bouncer's badly parked car; a close-up of Iltakoulu's door with the bouncer in it, which the camera zooms into when you walk up to the door; and the bar inside, empty for now; open them with `?room=piritori` and `?room=iltakoulu`, as the story doesn't get there yet), an animated character, rain that falls and splashes under your boots outdoors, people who move (a courier rocking with his hurt ankle, a smoker, a drinker, a twitchy guy who keeps looking over his shoulder, and a hooded ghost whose eyes follow you), an umbrella to pick up, and a first quest: help the injured Mol7 courier in the passage by riding his e-bike to Makalu and doing his deliveries, and split the pay. The three guys outside Malmintori will talk to you, too: the shirtless one in the flaming beanie, the old roadie, and the gopnik, who only speaks Russian.
 
 Works with mouse and touch. Best played in landscape on phones.
 
@@ -38,7 +38,7 @@ Add `?room=piritori` (or any room's id) to start in that room. Add `?intro` to p
 | `src/data/items.ts` | Inventory items. |
 | `src/data/dialogues.ts` | Conversations: what people say and the answers you can pick. |
 | `src/state.ts` | Everything that changes during play (current room, flags, inventory), saved to the browser. |
-| `src/scenes/RoomScene.ts` | The engine: walking, taps and double-taps, drag-and-drop inventory, hints, speech, room changes, and riding the courier's e-bike from room to room. |
+| `src/scenes/RoomScene.ts` | The engine: walking, taps and double-taps, drag-and-drop inventory, hints, speech, room changes (zooming in and out of close-ups), and riding the courier's e-bike from room to room. |
 | `src/scenes/IntroScene.ts` | The intro: the globe (a WebGL shader with day, night and city lights), then the painted zoom levels, the rain clouds and the dive through the tube's roof. |
 | `src/scenes/ChatScene.ts`, `src/data/chats.ts` | Messages on the player's phone, in the Wussup app: the lock screen, then the chat. |
 | `src/scenes/DialogueScene.ts` | The conversation screen. |
@@ -51,7 +51,7 @@ Add `?room=piritori` (or any room's id) to start in that room. Add `?intro` to p
 
 ## Next steps
 
-- More rooms: the street below the stairwell, Vaasankatu, Sipoonkorpi.
+- More rooms: the street below the stairwell, Sipoonkorpi.
 - Walk areas as polygons instead of rectangles, and proper pathfinding.
 - Sound, music and dialogue trees.
 - Wrap for Android with Capacitor.

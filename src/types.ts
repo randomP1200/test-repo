@@ -210,8 +210,11 @@ export type Life =
    * right of the picture. `at` is where he is, on the floor.
    */
   | { kind: 'watch'; turn: string[]; angles: number[]; at: Point }
-  /** Smokes: now and then takes a drag (`drag`), then breathes out at `mouth`. `tip` is the cigarette's end in his hand. */
-  | { kind: 'smoke'; drag: string; tip: Point; mouth: Point }
+  /**
+   * Smokes: now and then takes a drag (`drag`), then breathes out at `mouth`. `tip` is the cigarette's end in his hand.
+   * `size` scales the smoke and the glow for someone further away or closer (1 suits a smoker about 45 px tall).
+   */
+  | { kind: 'smoke'; drag: string; tip: Point; mouth: Point; size?: number }
   /** Takes a sip (`sip`) now and then. */
   | { kind: 'sip'; sip: string }
   /** Can't keep still: bounces on his toes and keeps glancing over his shoulders. */

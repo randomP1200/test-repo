@@ -768,11 +768,19 @@ const vaasankatu: Room = {
     [350, 148, 16, 5],
     [434, 156, 15, 5], // the bouncer, on the doorstep
     [214, 222, 16, 4], // the bollard the bike guy passes behind
+    [168, 157, 22, 7], // the gopnik
   ],
   props: [
     { key: 'vaasa-car', x: 494, y: 154, baseline: 216 },
     { key: 'vaasa-bouncer', x: 432, y: 131, baseline: 160 },
     { key: 'vaasa-bollard', x: 213, y: 182, baseline: 225 },
+    // The gopnik from Malmintori, or somebody who squats just like him, in a red tracksuit this time:
+    // out of the rain under the arcade across the street, in front of a lit shop window. The same
+    // pictures as at Malmintori, recoloured and shrunk to the distance, so his smoke is smaller too.
+    {
+      key: 'vaasa-gopnik', x: 169.5, y: 145, baseline: 162,
+      life: { kind: 'smoke', drag: 'vaasa-gopnik-smoke', tip: [178.2, 155.9], mouth: [178.5, 149.1], size: 0.38 },
+    },
   ],
   walkers: [
     { ...KALLIO.shambler, route: [[60, 250], [200, 215], [280, 175], [320, 155]], back: true },
@@ -799,6 +807,11 @@ const vaasankatu: Room = {
       id: 'bollards', name: 'bollards', area: [165, 185, 85, 85], stand: [260, 250],
       look: 'Granite bollards, so nobody parks on the pavement. So they park on the crossing instead.',
       use: "They're not going anywhere. Neither am I, apparently.",
+    },
+    {
+      id: 'gopnik', name: 'guy in a red tracksuit', area: [169, 144, 18, 19], stand: [196, 170],
+      look: "That guy looks familiar. Haven't I seen him somewhere before? Not many people can squat like that.",
+      use: '"Добрый вечер." Same nod, same stare straight through me. Different tracksuit.',
     },
     {
       id: 'oldDoor', name: 'wooden door', area: [596, 126, 44, 50], stand: [560, 232],

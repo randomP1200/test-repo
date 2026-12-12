@@ -100,26 +100,27 @@ function smoke(
   makeFxTextures(scene);
   const depth = img.depth + 0.0005;
   const grey = 0xd3d9e0;
+  const k = life.size ?? 1;
   const exhaled = scene.add
     .particles(0, 0, 'fx-puff', {
       emitting: false,
       lifespan: { min: 1400, max: 2200 },
-      speedX: { min: -10, max: 5 },
-      speedY: { min: -5, max: 3 },
-      accelerationY: -16,
-      scale: { start: 0.06, end: 0.45 },
+      speedX: { min: -10 * k, max: 5 * k },
+      speedY: { min: -5 * k, max: 3 * k },
+      accelerationY: -16 * k,
+      scale: { start: 0.06 * k, end: 0.45 * k },
       alpha: { start: 0.42, end: 0 },
       tint: grey,
     })
     .setDepth(depth);
   // A thin thread of smoke from the cigarette in his hand.
   const thread = scene.add
-    .particles(life.tip[0], life.tip[1] - 0.5, 'fx-puff', {
+    .particles(life.tip[0], life.tip[1] - 0.5 * k, 'fx-puff', {
       frequency: 140,
       lifespan: { min: 1100, max: 1700 },
-      speedX: { min: -3, max: 1.5 },
-      speedY: { min: -10, max: -6 },
-      scale: { start: 0.025, end: 0.14 },
+      speedX: { min: -3 * k, max: 1.5 * k },
+      speedY: { min: -10 * k, max: -6 * k },
+      scale: { start: 0.025 * k, end: 0.14 * k },
       alpha: { start: 0.28, end: 0 },
       tint: grey,
       advance: 1500,
@@ -145,10 +146,10 @@ function smoke(
       nextAt = time + (dragging ? rand(1300, 2000) : rand(4500, 8500));
     }
     if (time < exhaleUntil && Math.random() < 0.45) {
-      exhaled.emitParticleAt(life.mouth[0] + rand(-0.5, 0.5), life.mouth[1] + rand(-0.5, 0.5), 1);
+      exhaled.emitParticleAt(life.mouth[0] + rand(-0.5, 0.5) * k, life.mouth[1] + rand(-0.5, 0.5) * k, 1);
     }
     // The end glows hot while he drags on it and smoulders in between.
-    ember.setScale(dragging ? 0.26 : 0.17).setAlpha(dragging ? rand(0.85, 1) : rand(0.4, 0.65));
+    ember.setScale((dragging ? 0.26 : 0.17) * k).setAlpha(dragging ? rand(0.85, 1) : rand(0.4, 0.65));
   };
 }
 

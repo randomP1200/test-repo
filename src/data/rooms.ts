@@ -80,7 +80,7 @@ const tube: Room = {
     {
       // Behind the camera: the near end of the tube opens into the station hall.
       id: 'toHall', name: 'station hall', area: [0, 228, 46, 42], stand: [58, 230],
-      exit: { to: 'asema', at: [113, 188] },
+      exit: { to: 'asema', at: [34, 205] },
       look: 'Back that way: the station hall, and the passage to Malmintori past it.',
     },
     {
@@ -161,106 +161,97 @@ const stairs: Room = {
   ],
 };
 
-// The station hall between the two tubes, painted from a photo (concept-art/malmi-station-hall.jpg).
-// It's a T: the player comes in up the stem, and the walkway along the back goes left past the
-// kiosk to the tube towards Malmin Nova, and right between King Kong and the fruit stall to the
-// passage towards Malmintori. The end of the white wall and the pillar are cut out so the player
-// can walk behind them; the trolley is a separate picture so a puzzle can move or break it.
+// The station hall between the two tubes, painted from a photo (concept-art/malmi-station-hall.jpg)
+// with the photo's own framing. It's a T: the player comes in up the stem, and the walkway along
+// the back goes left past the kiosk, behind the end of the white wall, to the tube towards Malmin
+// Nova, and right between King Kong and the corner of the fruit stall to the passage towards
+// Malmintori. The end of the white wall and the pillar are cut out so the player can walk behind
+// them; the trolley is a separate picture so a puzzle can move or break it.
 const asema: Room = {
   id: 'asema',
   name: 'Malmi station hall',
   background: 'asema',
-  walk: { left: 4, right: 636, top: 160, bottom: 266 },
+  walk: { left: 2, right: 636, top: 168, bottom: 266 },
   bounds: (y) => [
-    // Round the end of the white wall, then along its foot.
-    y < 211 ? 112 : 121 - (y - 211) / 0.44,
-    // King Kong's front, the corner of the stall, the stool in front of it, then the counter.
-    y < 164 ? 350 : y < 172 ? 466 : y < 214 ? 455 : 474 + (y - 207) / 0.36,
+    // Behind the end of the white wall, then along its foot.
+    y < 235 ? 24 : 42 - (y - 235) / 0.38,
+    // King Kong's door, the corner of the stall, the stool in front of it, then the counter.
+    y < 174 ? 320 : y < 182 ? 458 : y < 230 ? 442 : 475 + (y - 228) / 0.444,
   ],
-  perspective: { horizon: 106, scale: 0.7 },
-  spawn: [300, 230],
+  perspective: { horizon: 120, scale: 1.03 },
+  spawn: [240, 230],
   obstacles: [
-    [104, 207, 12, 6], // the end of the white wall
-    [178, 166, 13, 4], // the pillar
-    [457, 174, 36, 38], // the stool with the crate
-    [82, 234, 52, 18], // the trolley
+    [20, 235, 72, 17], // the trolley
+    [114, 172, 17, 4], // the pillar
+    [146, 163, 25, 6], // the kiosk's board
+    [446, 200, 33, 27], // the stool with the crate
   ],
   props: [
-    { key: 'asema-wall', x: 94, y: 109, baseline: 211 },
-    { key: 'asema-pillar', x: 177, y: 98, baseline: 169 },
-    { key: 'asema-trolley', x: 70, y: 186.5, baseline: 243 },
+    { key: 'asema-wall', x: 13, y: 105, baseline: 235 },
+    { key: 'asema-pillar', x: 113, y: 94, baseline: 176 },
+    { key: 'asema-trolley', x: 12, y: 176.5, baseline: 245 },
   ],
 
   hotspots: [
     {
-      id: 'paintings', name: 'paintings', area: [384, 0, 206, 52], stand: [420, 172],
+      id: 'paintings', name: 'paintings', area: [362, 0, 200, 50], stand: [400, 182],
       look: 'Big paintings hung up in the rafters, to brighten up the commute.',
       use: "Out of reach. And it isn't working.",
     },
     {
-      id: 'notices', name: 'notices', area: [4, 58, 96, 96], stand: [104, 222],
+      id: 'notices', name: 'notices', area: [2, 66, 34, 76], stand: [44, 228],
       look: "Notices glued on top of notices. A lost cat, a sofa going cheap, and a band I've never heard of.",
       use: 'Nobody up there is giving away bus fare.',
     },
     {
-      id: 'kiosk', name: 'kiosk', area: [137, 84, 163, 74], stand: [230, 172],
+      id: 'kiosk', name: 'kiosk', area: [60, 74, 202, 94], stand: [200, 178],
       look: "The kiosk. Sweets, smokes, scratch cards, and coffee that's been stewing since lunch.",
       use: () => (flag('paid') ? "That's bus fare. Not one cent of it goes on liquorice." : "With what? I couldn't buy a single liquorice pipe."),
     },
     {
-      id: 'pubWindows', name: 'pub windows', area: [352, 104, 98, 60], stand: [400, 172],
+      id: 'pubWindows', name: 'pub windows', area: [322, 104, 126, 66], stand: [390, 178],
       look: 'Little lamps in the windows. Behind them, the same faces on the same stools as always.',
       use: "If I tap on the glass, someone will wave me in. And then I'm buying.",
     },
     {
-      id: 'kingKong', name: 'Ravintola King Kong', area: [304, 93, 44, 66], stand: [326, 166],
+      id: 'kingKong', name: 'Ravintola King Kong', area: [269, 89, 50, 75], stand: [302, 170],
       look: "Ravintola King Kong. The name's older than I am, and so are most of the regulars.",
       use: () => (flag('paid') ? "That's bus fare. Jomppe's buying in Kallio." : "Not a cent on me. And King Kong doesn't run tabs."),
     },
     {
-      id: 'camera', name: 'security camera', area: [318, 78, 17, 16], stand: [326, 172],
+      id: 'camera', name: 'security camera', area: [284, 68, 18, 18], stand: [300, 176],
       look: "A camera dome, keeping an eye on King Kong's door.",
       use: 'I wave. Nobody waves back.',
     },
     {
-      id: 'siltatori', name: 'Malmin Siltatori', area: [482, 70, 158, 140], stand: [520, 238],
+      id: 'siltatori', name: 'Malmin Siltatori', area: [470, 62, 170, 168], stand: [500, 250],
       look: 'Malmin Siltatori: fruit and veg, sold on a bridge over the railway.',
-      use: 'Nobody\'s minding the stall. Which in Malmi means everybody is.',
+      use: "Nobody's minding the stall. Which in Malmi means everybody is.",
     },
     {
-      id: 'crate', name: 'crate of apples', area: [460, 172, 34, 40], stand: [446, 216],
+      id: 'crate', name: 'crate of apples', area: [446, 182, 34, 46], stand: [436, 236],
       look: 'A crate of bruised apples on a stool. The discount corner.',
       use: 'Even I have standards. Low ones, but still.',
     },
     {
-      id: 'slush', name: 'slush', area: [116, 210, 46, 24], stand: [175, 226],
+      id: 'slush', name: 'slush', area: [344, 190, 78, 16], stand: [380, 214],
       look: "Slush, and it's only October. Somebody's tracked winter in early.",
       use: "I'm not touching that.",
     },
     {
-      id: 'can', name: 'crushed can', area: [58, 237, 19, 14], stand: [62, 256],
-      look: 'A crushed can. Fifteen cents of deposit, and no machine will take it like that.',
-      use: "Believe me, I've tried. The machines want them in one piece.",
-    },
-    {
-      id: 'receipt', name: 'receipt', area: [172, 242, 26, 14], stand: [200, 252],
-      look: 'A soggy receipt. Two pasties and a scratch card.',
-      use: 'No winning numbers on it. Just ketchup.',
-    },
-    {
-      id: 'trolley', name: 'shopping trolley', area: [72, 188, 68, 64], stand: [148, 246],
+      id: 'trolley', name: 'shopping trolley', area: [14, 178, 84, 76], stand: [108, 250],
       look: 'A shopping trolley, a long way from its shop. Somebody pushed it up here and lost interest.',
       use: 'It rolls. Mostly. One wheel has ideas of its own.',
     },
     {
       // Behind the end of the white wall, the walkway goes left past the kiosk.
-      id: 'toTube', name: 'towards Malmin Nova', area: [104, 92, 33, 118], stand: [113, 188],
+      id: 'toTube', name: 'towards Malmin Nova', area: [36, 88, 24, 88], stand: [26, 205],
       exit: { to: 'tube', at: [70, 226] },
       look: 'That way: the tube, and Malmin Nova at the far end.',
     },
     {
       // Between King Kong and the corner of the stall.
-      id: 'toPassage', name: 'towards Malmintori', area: [450, 96, 28, 76], stand: [466, 167],
+      id: 'toPassage', name: 'towards Malmintori', area: [440, 100, 26, 76], stand: [456, 178],
       exit: { to: 'passage', at: [40, 256] },
       look: 'Round the corner: the passage down to Malmintori.',
     },
@@ -351,7 +342,7 @@ const passage: Room = {
     },
     {
       id: 'toHall', name: 'station hall', area: [0, 232, 64, 38], stand: [24, 258],
-      exit: { to: 'asema', at: [466, 167] },
+      exit: { to: 'asema', at: [452, 178] },
       look: 'Back to the station hall.',
     },
   ],

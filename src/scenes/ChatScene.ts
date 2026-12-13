@@ -43,7 +43,7 @@ export class ChatScene extends Phaser.Scene {
   }
 
   init(data: { chat?: string }): void {
-    this.chat = CHATS[data?.chat ?? 'jomppe'];
+    this.chat = CHATS[data?.chat ?? 'frank'];
     this.steps = [];
     this.timer = null;
     this.closing = false;

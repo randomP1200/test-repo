@@ -55,7 +55,7 @@ const ankleAct = {
         setFlag('beanieGone');
       },
       pose: 'hero-shrug',
-      line: "Right. The bus to Kallio. Jomppe's buying.",
+      line: "Right. The bus to Kallio. Frank's buying.",
     },
     // Off to the bus stop, out through the bottom right corner, and the bus to Kallio (BusScene).
     { offTo: [700, 300] as Point, cutscene: { key: 'bus', then: busToKallio } },
@@ -271,7 +271,7 @@ const asema: Room = {
     {
       id: 'kingKong', name: 'Ravintola King Kong', area: [269, 89, 50, 75], stand: [302, 170],
       look: "Ravintola King Kong. The name's older than I am, and so are most of the regulars.",
-      use: () => (flag('paid') ? "That's bus fare. Jomppe's buying in Kallio." : "Not a cent on me. And King Kong doesn't run tabs."),
+      use: () => (flag('paid') ? "That's bus fare. Frank's buying in Kallio." : "Not a cent on me. And King Kong doesn't run tabs."),
     },
     {
       id: 'camera', name: 'security camera', area: [284, 68, 18, 18], stand: [300, 176],
@@ -993,7 +993,7 @@ const piritori: Room = {
     {
       id: 'street', name: 'Vaasankatu', area: [262, 122, 48, 44], stand: [290, 172],
       exit: { to: 'vaasankatu', at: [40, 255] },
-      look: 'Vaasankatu. Iltakoulu is just up there, and Jomppe with it.',
+      look: 'Vaasankatu. Iltakoulu is just up there, and Frank with it.',
     },
     {
       id: 'metro', name: 'Sörnäinen metro', area: [465, 128, 175, 52], stand: [500, 192],
@@ -1090,7 +1090,7 @@ const ticketAct = {
     { line: "And nobody's minding the door." },
     {
       walk: [424, 161] as Point,
-      fade: { when: () => true, then: () => (ticket = 0), to: 'iltakoulu', at: [565, 222] as Point, face: -1 as const, line: "In. Now, where's Jomppe?" },
+      fade: { when: () => true, then: () => (ticket = 0), to: 'iltakoulu', at: [565, 222] as Point, face: -1 as const, line: "In. Now, where's Frank?" },
     },
   ],
 };
@@ -1174,7 +1174,7 @@ const vaasankatu: Room = {
     {
       id: 'upStreet', name: 'Vaasankatu', area: [270, 110, 70, 38], stand: [305, 156],
       look: 'Vaasankatu goes on up the hill. A bar on every corner, and none of them will let me in without ID either.',
-      use: "Jomppe's in Iltakoulu. Not up there.",
+      use: "Frank's in Iltakoulu. Not up there.",
     },
     {
       id: 'bollards', name: 'bollards', area: [165, 185, 85, 85], stand: [260, 250],
@@ -1192,11 +1192,11 @@ const vaasankatu: Room = {
     },
     {
       id: 'sign', name: 'Iltakoulu sign', area: [510, 92, 54, 26], stand: [470, 190],
-      look: "Ravintola Iltakoulu. Night school. Jomppe's in there somewhere, buying beers I can't get to.",
+      look: "Ravintola Iltakoulu. Night school. Frank's in there somewhere, buying beers I can't get to.",
     },
     {
       id: 'window', name: "Iltakoulu's window", area: [462, 100, 102, 46], stand: [470, 190],
-      look: 'Steamed-up windows, warm light, people in there laughing at something. Jomppe could be any of them.',
+      look: 'Steamed-up windows, warm light, people in there laughing at something. Frank could be any of them.',
       use: 'I knock on the glass. Nobody looks up.',
     },
     {
@@ -1277,7 +1277,7 @@ const bouncer: Room = {
   hotspots: [
     {
       id: 'windowL', name: "Iltakoulu's window", area: [0, 28, 62, 122], stand: [40, 240],
-      look: 'Steamed-up glass, warm light, people in there laughing at something. Jomppe could be any of them.',
+      look: 'Steamed-up glass, warm light, people in there laughing at something. Frank could be any of them.',
       use: 'I knock on the glass. Nobody looks up.',
     },
     {
@@ -1355,7 +1355,7 @@ const bouncer: Room = {
           { by: 'door-bouncer-umbrella', line: "I'm going to look at the street for a minute. A long minute." },
           {
             walk: [262, 240] as Point,
-            fade: { when: () => true, to: 'iltakoulu', at: [565, 222] as Point, face: -1 as const, line: "In. Now, where's Jomppe?" },
+            fade: { when: () => true, to: 'iltakoulu', at: [565, 222] as Point, face: -1 as const, line: "In. Now, where's Frank?" },
           },
         ],
       },
@@ -1425,7 +1425,7 @@ const iltakoulu: Room = {
     {
       id: 'blackboard', name: 'blackboard', area: [12, 20, 143, 76], stand: [75, 238],
       look: 'The menu, in chalk. A blackboard, in a bar called Night School. Somebody was very pleased with that.',
-      use: "I could add a line at the bottom. 'Jomppe owes me a beer.'",
+      use: "I could add a line at the bottom. 'Frank owes me a beer.'",
     },
     {
       id: 'tapLeft', name: 'beer tap', area: [104, 72, 18, 40], stand: [75, 238],
@@ -1445,7 +1445,7 @@ const iltakoulu: Room = {
     {
       id: 'benches', name: 'benches', area: [248, 76, 172, 58], stand: [340, 170],
       look: 'High-backed benches with purple upholstery, rubbed shiny by a thousand backsides.',
-      use: 'Not yet. First I need to find Jomppe.',
+      use: 'Not yet. First I need to find Frank.',
     },
     {
       id: 'tables', name: 'tables and chairs', area: [268, 96, 160, 66], stand: [350, 170],

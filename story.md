@@ -17,7 +17,15 @@ The story starts in Malmi, moves around Helsinki and the surrounding areas, then
 - **The main character.** Loosely me. 20 years old, lives in Malmi, works at a liquor store and lives from paycheck to paycheck. Payday is Friday. Rides a mountain bike. Name not decided.
   - His job is why he knows about beer and wine, which comes in handy later (Trappist beers, Champagne, Burgundy). I worked at a liquor store for about ten years, so this part is true to life.
 - **Veijon Viini ja Kalja.** The liquor store in Malmi where he works. In the game's world, alcohol is sold on a free market, not by a state monopoly. **(suggestion)** The owner, Veijo, is a character too.
-- **The friend, Jomppe.** Plays in a band. His band has landed a gig as the warm-up act for a bigger band, and record company people are supposed to be in the crowd.
+- **The friend, Frank.** (Was "Jomppe", a placeholder from the start.) Plays in **Kiviröykkiö** ("the cairn", literally "the heap of stones"), a doom metal band (decided; our own invention). His band has landed a gig as the warm-up act for a bigger band, and record company people are supposed to be in the crowd.
+- **The Franks (decided).** A nod to Aki Kaurismäki's *Calamari Union* (1985), where fifteen men, all called Frank except one, set off from Kallio to reach the promised land of Eira on the other side of Helsinki. In our game, a Frank turns up wherever the hero goes, each in his or her own language:
+  - **Frank**, the friend in Kallio, Kaurismäki's own turf. The roadie's line about Fränk 16 already sets it up: "Why sixteen? There were already fifteen Fränks in Kallio when he started." And the bouncer, told the hero's mate Frank is in there: "Which one? There's fifteen Franks in there."
+  - **Frans**, the Norwegian professor (Act 4).
+  - **Françoise**, the retired cat burglar in Rouen (Act 5).
+  - **François**, a monk at Hautvillers. The abbey has had no monks since the Revolution (Moët & Chandon owns it now), so he's a brother in a flashback to Dom Pérignon's day, the ghost of one, or a present-day brother of the secret society in a habit.
+  - **Francis**, one of the American tourists on the cruise.
+  - **(suggestion)** The rule for the gag, Kaurismäki-deadpan: nobody ever remarks on it. At most, one look from the hero, very late in the game.
+  - **(suggestion)** In the film the one man who isn't a Frank is called Pekka. The hero's name isn't decided yet.
 - **The bigger band.** A metal band, the headliners. Missing: nobody has heard from them in a day. Lost in Sipoonkorpi while shooting an album cover.
 - **The bassist.** The bigger band's bassist. Eats a mushroom in the forest and zooms off into a swamp.
 - **The professor.** An archaeologist with a stetson and a whip. She is murdered and dies in the main character's arms after telling him something important.
@@ -93,7 +101,7 @@ The opening runs over one week: Wednesday to Friday, then the following Monday.
 ### Act 1, Wednesday: Malmi, two days before payday
 
 - The main character works at Veijon Viini ja Kalja and lives from paycheck to paycheck. Payday is Friday, so on Wednesday his money is gone.
-- Jomppe calls him out for a beer on Vaasankatu in Kallio. This is how the game opens: the intro dives from the Earth in space down through Europe, the Nordics, southern Finland, Helsinki and Malmi, through the rain clouds, into Malmi station's tube through its roof. His phone buzzes. It's Jomppe, on Wussup: "come down to vaasankatu", "i'll buy you a few beers", "i need to talk". Then the game begins with him saying: "I need to get to Kallio, but where am I supposed to get the bus fare? Can't ride my bike in this weather."
+- Frank calls him out for a beer on Vaasankatu in Kallio. This is how the game opens: the intro dives from the Earth in space down through Europe, the Nordics, southern Finland, Helsinki and Malmi, through the rain clouds, into Malmi station's tube through its roof. His phone buzzes. It's Frank, on Wussup: "come down to vaasankatu", "i'll buy you a few beers", "i need to talk". Then the game begins with him saying: "I need to get to Kallio, but where am I supposed to get the bus fare? Can't ride my bike in this weather."
 - It's raining heavily, so he can't cycle there as usual. He needs a bus ticket, and he needs a little money for it.
 
 Puzzle ideas for getting the bus fare (suggestions):
@@ -152,7 +160,7 @@ How it plays:
 7. **Drying.** On the landing below the roof, a tool box has zip ties and wire cutters. Held up to a fan, the wet cardigan blows off and lands on the roof a couple of metres away; the main character picks it up and won't try that again ("It needs tying on properly"). Zip ties onto the fan's guard first, then the cardigan onto the zip ties: it goes round with the fan, and after a "Five minutes later" card he takes it off, warm and dry and smelling of doughnuts. The zip ties stay in the inventory, as it's a big bundle and only one or two go at a time. (Built in the test game: wash the cardigan in the restroom, then take the stairs up, or start on the roof with `?room=roof&give=cardigan,zipties&flags=gotCardigan,cardiganStinks,cardiganWet`.)
 8. **The shop run.** He puts on the warm, dry cardigan and goes into Spectrum, the big supermarket on Malmintori (the real one is a Prisma: prism, spectrum of light). That's a game inside the game: a top-down maze chase in Spectrum's aisles, our own design. The player steers the beanie guy with a touchscreen joystick, one in each side panel so either thumb works (or the arrow keys); he runs on his own and takes the next turning the stick points to. First he presses three red buttons in the corners of the shop to unlock the meat counter in the middle, then grabs the sirloin and gets out the door. Three Securinator guards walk the aisles. They're slow and not very bright (one follows him, one tries to cut him off, one mostly wanders, and they stop now and then to look at nothing), so it's passable in a few tries. He has three tries a round; caught three times, the player can try again or skip it, and either way he comes back with the sirloin. He keeps nothing for himself: he's a vegetarian. (Built in the test game: give him the dry cardigan, or start with `?room=malmintori&give=cardigan&flags=needCold,metBeanie,gotCardigan,cardiganStinks,cardiganWet,cardiganDry,courierLoaded` and double-tap him. Until it's won or skipped, "How did the shopping go?" sends him back in.)
 9. **The ankle.** The sirloin, frozen solid, goes round the courier's ankle and the cold takes the swelling down enough for him to hobble home from Malmintori. The bike stays outside Nova until tomorrow, if it's still there. The main character heads for the bus stop. (Built in the test game: show the courier the sirloin and he asks how it's going to stay on; drag the zip ties onto him, and after a "Zip. Zip. Zip. Zip." card he's standing by the empty trolley with the sirloin zip-tied round his ankle. He says his thanks, the beanie guy tells him to enjoy it, and he hobbles off home through the bottom left corner. Try it with `?room=malmintori&give=sirloin,zipties&flags=trolleyBroke,needCold,metBeanie,roadieStorms,guardsGone,cardiganGiven,shopRunDone`.)
-10. **The end of Malmi.** By now only the beanie guy is left outside Malmintori: the roadie is in a cell, and the gopnik vanished while the shop run was on, without anyone seeing him go. Once the courier is off, the beanie guy (in the cardigan) checks over his shoulder: "They're after me..." "They want my PRECIOUS!" and climbs straight up Malmintori's wall like a gecko, past the sign and over the edge onto the roof. The main character shrugs ("Right. The bus to Kallio. Jomppe's buying.") and walks off to the bus stop through the bottom right corner. There's no bus stop scene: a ten-second interlude instead. First Hämeentie from above on a rainy October evening, Paavalinkirkko's brick tower on the right and the trees in autumn colours, with the camera following a blue bus up the street; then inside the bus, the main character at the window with his cheek in his palm, the street going past, rain on the glass and the street lamps sweeping through. Then he gets off at Piritori: "Kallio. Iltakoulu's up on Vaasankatu." (All built in the test game, painted from a 3D map view of Hämeentie. Skip › skips the interlude. Only the empty trolley stays outside Malmintori.)
+10. **The end of Malmi.** By now only the beanie guy is left outside Malmintori: the roadie is in a cell, and the gopnik vanished while the shop run was on, without anyone seeing him go. Once the courier is off, the beanie guy (in the cardigan) checks over his shoulder: "They're after me..." "They want my PRECIOUS!" and climbs straight up Malmintori's wall like a gecko, past the sign and over the edge onto the roof. The main character shrugs ("Right. The bus to Kallio. Frank's buying.") and walks off to the bus stop through the bottom right corner. There's no bus stop scene: a ten-second interlude instead. First Hämeentie from above on a rainy October evening, Paavalinkirkko's brick tower on the right and the trees in autumn colours, with the camera following a blue bus up the street; then inside the bus, the main character at the window with his cheek in his palm, the street going past, rain on the glass and the street lamps sweeping through. Then he gets off at Piritori: "Kallio. Iltakoulu's up on Vaasankatu." (All built in the test game, painted from a 3D map view of Hämeentie. Skip › skips the interlude. Only the empty trolley stays outside Malmintori.)
 
 Puzzle structure: the chain is long and mostly linear. **(suggestion)** To give a stuck player something else to work on, the shirtless guy is also barefoot (he sold his shoes), so he could need something on his feet as well: the old ladies' knitted socks left on the passage windowsill. That gives a second branch (feet) next to the cardigan (top), solvable in any order. If this is used, the "nobody looks at feet" line in the draft below changes.
 
@@ -297,7 +305,7 @@ Back outside Malmintori afterwards (built):
 
 ### Act 1, Wednesday evening: Kallio and beers at Iltakoulu
 
-**Getting into the bar.** Jomppe is waiting at **Iltakoulu**, an old bar on Vaasankatu right near Piritori. He gets to Kallio and finds he's left his ID at home. He's 20, but the bouncer won't let him in without it.
+**Getting into the bar.** Frank is waiting at **Iltakoulu**, an old bar on Vaasankatu right near Piritori. He gets to Kallio and finds he's left his ID at home. He's 20, but the bouncer won't let him in without it.
 
 Two rooms:
 - **Piritori**, the square by Sörnäinen metro. Busy, people everywhere, drug deals going on in plain sight. Like Ala-Malmintori's ghosts, the people are scenery with a line or two each. Two parking wardens are working this end, in the navy uniforms Helsinki's wardens wear (reflective stripes round the sleeves and trouser legs, a ticket printer on a strap): she photographs a red Saab 900 Turbo convertible parked half on the pavement from every angle, he types its plate into his phone with one finger. The Saab is the main character's dream car.
@@ -353,7 +361,7 @@ The BMW:
 **At the bar:**
 
 - In the test game (painted from a photo of the real bar, with nobody in it yet; either way past the bouncer fades into it): the long dark-wood counter with its stools down the left, brass taps, the blackboard menu and a rough stone chimney, purple booths and long tables at the back under stern old portraits, stuffed birds and a fox on the shelves, a brass chandelier, and the brown metal front door propped open onto the rain. `?room=iltakoulu` also starts there, and the way out leads to the door close-up.
-- At the bar the friend tells him his band has landed a gig on Friday as the warm-up act for a bigger band, and record company people are supposed to be in the crowd.
+- At the bar Frank tells him his band, Kiviröykkiö, has landed a gig on Friday as the warm-up act for a bigger band, and record company people are supposed to be in the crowd.
 - The problem: nobody has heard from the bigger band in a day, and nobody knows where they are. No headliner, no gig, no record company people.
 - **(suggestion)** Clues at the bar point to Sipoonkorpi: a photo on social media, the band's van seen heading out of town, or a bartender who heard them talk about an album cover shoot in the woods.
 
@@ -370,7 +378,7 @@ The BMW:
 
 - Payday.
 - He wears the cleaned pendant at the gig.
-- The gig happens: the friend's band warms up, the bigger band headlines, and the record company people are there.
+- The gig happens: Frank's band Kiviröykkiö warms up, the bigger band headlines, and the record company people are there.
 - Played as a short video-style interlude, not a full chapter.
 - **(suggestion)** During the gig, a stranger shows a little too much interest in the pendant, a first hint of danger. He could be one of the "record company people".
 - **(suggestion)** Over the weekend the main character looks up the pendant online and finds the professor's name at the university.
@@ -428,7 +436,7 @@ Suggestions to build on these:
 - He reaches the port and gets on board the cruise ship. **(suggestion)** With the eavesdropper watching the gangway, he hides in a container that's being loaded aboard and becomes a stowaway.
 
 **On the ship**
-- The cruise is full of American tourists in Hawaiian shirts, talking about their Viking heritage, which doesn't actually exist.
+- The cruise is full of American tourists in Hawaiian shirts, talking about their Viking heritage, which doesn't actually exist. One of them is Francis.
   - **(suggestion)** The irony: they boast about Viking ancestors they don't have, while the quiet Finnish stowaway really does descend from Rollo. The professor is the one who notices.
   - **(suggestion)** Give one or two tourists their own twist so they aren't only a joke: one who's useful for a puzzle (a costume, a cabin key, a distraction), or one who knows more than they let on.
 - All the conversation about the pendant with the Norwegian professor happens on board.
@@ -441,7 +449,7 @@ Suggestions to build on these:
 - **(suggestion)** The eavesdropper may be aboard too, keeping the tension up until Rouen.
 - Cruise ships really do sail up the Seine to Rouen, so the ship can arrive right in the city.
 
-**The Norwegian professor**
+**The Norwegian professor: Frans**
 - A stinky, drunk loudmouth who makes enemies everywhere, in the spirit of Jackson Lamb from the *Slow Horses* TV series.
 - On unpaid leave from the university because of his behaviour. He works on the Viking cruise purely for the money, and hates every minute of it.
 - He's broke, so he hustles the tourists for money. They pay in US dollars, because they don't know European countries don't use them (this really happens, I know from experience).
@@ -458,7 +466,7 @@ Suggestions to build on these:
 - Why not a real museum: real museums have far too much security for these two. An immersive attraction is a believable target.
 - **(suggestion)** Keep the attraction's staff fictional, since it's a real business. Banned for what? Something very on-brand for the professor.
 
-**The burglar: a retired French cat burglar**
+**The burglar: Françoise, a retired French cat burglar**
 - An elegant old lady who now runs a crêperie and used to steal jewels on the Riviera.
 - They meet her in a wine bar, where the main character and the professor are plotting how to get into the attraction.
 - The professor tries to hit on her.
@@ -492,7 +500,7 @@ Suggestions to build on these:
 
 **The Rollo statues.** No extra stop for them, just mentions:
 - The Rouen statue has a bronze copy in Ålesund, a gift from Rouen in 1911, in the lands of Rollo's father, the Earl of Møre. The professor mentions it in one of his speeches on the cruise.
-- There's another copy in Fargo, North Dakota. A tourist from North Dakota on the cruise can't shut up about it.
+- There's another copy in Fargo, North Dakota. A tourist from North Dakota on the cruise can't shut up about it. **(suggestion)** That's Francis.
 
 Suggestions:
 - **(suggestion) Real or not?** Never say whether the ghost was real. But Rollo tells him something he couldn't have known, and later it turns out to be true.
@@ -604,7 +612,7 @@ Partly replaced by the orb and the staff: the pendant is now the first of three 
 1. ~~Tone~~ Decided: mostly a dark historical mystery with glimpses of comedy.
 2. Partly answered: the pendant is the first of three keys to the orb, which becomes a staff (see the orb and the staff). What the finished staff opens is still open.
 3. The main character's name. (Decided so far: 20 years old, works at a liquor store, lives in Malmi.)
-4. Partly answered: the gig is the friend's band's big chance in front of record company people. What does the main character himself get out of it?
+4. Partly answered: the gig is Kiviröykkiö's big chance in front of record company people. What does the main character himself get out of it?
 5. Who is the mysterious figure, and what do they want?
 6. Which countries and places abroad?
 7. How does it end?

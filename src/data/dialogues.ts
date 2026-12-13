@@ -666,7 +666,7 @@ const warden: Dialogue = {
 const bouncerTopics: DialogueChoice[] = [
   { text: "It's in my other jacket. At home. In Malmi.", once: true, next: 'jacket' },
   { text: "I'm twenty.", once: true, next: 'twenty' },
-  { text: "My mate's in there. Jomppe. He's buying.", once: true, next: 'mate' },
+  { text: "My mate's in there. Frank. He's buying.", once: true, next: 'mate' },
   { text: 'Wet night.', once: true, next: 'wet', then: () => setFlag('bouncerWet') },
   { text: 'Is that your BMW out there?', once: true, show: () => flag('sawBmw'), next: 'car', then: () => setFlag('askedCar') },
   { text: "It's parked on the crossing, you know.", once: true, show: () => flag('askedCar'), next: 'crossing' },
@@ -686,7 +686,8 @@ const bouncer: Dialogue = {
     again: { say: ['ID.'], choices: bouncerTopics },
     jacket: { say: ['Then so are you.'], choices: bouncerTopics },
     twenty: { say: ["And I'm a ballerina.", 'ID.'], choices: bouncerTopics },
-    mate: { say: ["Everybody's mate is in there.", "Everybody's mate is buying.", 'ID.'], choices: bouncerTopics },
+    // Half of Kallio is called Frank (story.md, "The Franks").
+    mate: { say: ['Which one?', "There's fifteen Franks in there.", 'ID.'], choices: bouncerTopics },
     wet: {
       say: [
         'Eight hours in this.',

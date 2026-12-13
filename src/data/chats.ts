@@ -12,9 +12,9 @@ export interface Chat {
 }
 
 export const CHATS: Record<string, Chat> = {
-  // The message that starts the game, at the end of the intro: Jomppe wants to meet in Kallio.
-  jomppe: {
-    from: 'Jomppe',
+  // The message that starts the game, at the end of the intro: Frank wants to meet in Kallio.
+  frank: {
+    from: 'Frank',
     time: '18:47',
     day: 'Wednesday',
     messages: ['come down to vaasankatu', "i'll buy you a few beers", 'i need to talk'],

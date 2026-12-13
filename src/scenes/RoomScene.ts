@@ -847,7 +847,7 @@ export class RoomScene extends Phaser.Scene {
 
   /**
    * In from the intro, through the roof: the camera comes down from under the ceiling, the
-   * phone buzzes, he takes it out, and the camera goes in on it: Jomppe's message (ChatScene).
+   * phone buzzes, he takes it out, and the camera goes in on it: Frank's message (ChatScene).
    * Then back out, and he says the room's intro line.
    */
   private playIntro(): void {
@@ -895,7 +895,7 @@ export class RoomScene extends Phaser.Scene {
         ease: 'Sine.InOut',
         onUpdate: apply,
         onComplete: () => {
-          this.openOverlay('chat', { chat: 'jomppe' });
+          this.openOverlay('chat', { chat: 'frank' });
           this.scene.get('chat').events.once('overlay-closed', () => {
             this.time.delayedCall(200, () => {
               this.pose?.destroy();

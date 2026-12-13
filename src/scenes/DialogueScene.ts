@@ -36,6 +36,8 @@ export class DialogueScene extends Phaser.Scene {
   private more!: Phaser.GameObjects.Text;
   private choiceObjects: Phaser.GameObjects.Text[] = [];
   private lines: Line[] = [];
+  /** The player's line for back in the room, from the last choice that had one. */
+  private after: string | undefined;
   private onDone: () => void = () => {};
   private timer: Phaser.Time.TimerEvent | null = null;
   private closing = false;
@@ -53,6 +55,7 @@ export class DialogueScene extends Phaser.Scene {
     this.dlg = DIALOGUES[data.id];
     this.choiceObjects = [];
     this.lines = [];
+    this.after = undefined;
     this.timer = null;
     this.closing = false;
   }
@@ -123,6 +126,7 @@ export class DialogueScene extends Phaser.Scene {
     this.clearChoices();
     if (c.once) setFlag(this.saidKey(c));
     c.then?.();
+    if (c.after) this.after = c.after;
     save();
     this.speak([{ who: ME, text: c.text }], () => (c.next ? this.goto(c.next) : this.close()));
   }
@@ -176,7 +180,7 @@ export class DialogueScene extends Phaser.Scene {
     this.timer?.remove();
     this.cameras.main.fadeOut(150, 0, 0, 0);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
-      this.events.emit('overlay-closed');
+      this.events.emit('overlay-closed', this.after);
       this.scene.stop();
     });
   }

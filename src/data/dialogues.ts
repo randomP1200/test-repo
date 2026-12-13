@@ -407,6 +407,16 @@ const roadieTopics: DialogueChoice[] = [
   { text: 'And your face?', once: true, show: () => flag('roadieScar'), next: 'face' },
   { text: 'Nice patches.', once: true, next: 'patches' },
   { text: "You've had a few, haven't you?", once: true, next: 'drunk' },
+  // Sending him into the liquor store (story.md, step 6): he'll be refused, there'll be a scene,
+  // and the guards will leave the stairwell door. Once the guard has stopped the player, and
+  // the player knows Kiskopora was his band and has seen the poster in Nova.
+  {
+    text: "Your old band's got its own beer now.",
+    once: true,
+    show: () => flag('heardKiskopora') && flag('sawPoster') && flag('guardStopped') && !flag('roadieStorms'),
+    next: 'reunion',
+  },
+  { text: 'How did you get out of the zip ties?', once: true, show: () => flag('guardsGone'), next: 'zipTies' },
   { text: 'See you.', next: 'bye' },
 ];
 
@@ -416,10 +426,62 @@ const roadie: Dialogue = {
   start: () => {
     const first = !flag('metRoadie');
     setFlag('metRoadie');
+    if (flag('guardsGone') && !flag('roadieBack')) {
+      setFlag('roadieBack');
+      return 'back';
+    }
     return first ? 'first' : 'again';
   },
   nodes: {
     first: { say: ['Do I know you?', "Doesn't matter. Nobody knows anybody anymore."], choices: roadieTopics },
+    reunion: {
+      say: ['They what?'],
+      choices: [
+        {
+          text: "There's a poster in the liquor store in Nova. Thirty years, a reunion. Their faces on the can.",
+          next: 'nobodyCalled',
+        },
+      ],
+    },
+    nobodyCalled: {
+      say: [
+        'A reunion.',
+        'Nobody called me.',
+        "So who's humping their amps? Some kid with a lanyard?",
+        'Twelve years I carried that band. Every one of those cans has got my back in it.',
+        "I'm owed a crate. Royalties.",
+      ],
+      choices: [
+        {
+          text: 'You should tell them that.',
+          next: 'iWill',
+          then: () => setFlag('roadieStorms'),
+          after: 'And off he goes, towards Nova, to collect. Into a liquor store, in that state. This should be loud.',
+        },
+      ],
+    },
+    iWill: { say: ['I will.', 'Hold my can.', '...No. I need it.'], choices: [] },
+    // Back outside Malmintori after the guards carried him off.
+    back: {
+      say: [
+        'They said I\'ve had enough. In a liquor store.',
+        "What's a liquor store for?",
+      ],
+      choices: [
+        {
+          text: "It's the law. They can't sell to someone who's had too much.",
+          next: 'whereThen',
+        },
+      ],
+    },
+    whereThen: { say: ['Then where am I supposed to get more?'], choices: roadieTopics },
+    zipTies: {
+      say: [
+        'They cut me loose at the door. Said I\'m banned from Nova. For a week.',
+        "Third time this month. They're getting quicker, I'll give them that.",
+      ],
+      choices: roadieTopics,
+    },
     again: { say: ['You again.'], choices: roadieTopics },
     juice: {
       say: [

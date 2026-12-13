@@ -352,6 +352,8 @@ export interface DialogueChoice {
   show?: () => boolean;
   /** Runs when the choice is picked, e.g. to set a flag or give an item. */
   then?: () => void;
+  /** What the player says back in the room once the conversation is over. */
+  after?: string;
 }
 
 export interface Item {

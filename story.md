@@ -91,7 +91,7 @@ Malmi station as built so far in the test game, and what's planned:
 - **The passage towards Malmintori**, from the station hall: the Mol7 courier, rocking back and forth holding his ankle. A jab at the authorities in the knitted things left on the windowsills: the old ladies who sold socks and mittens there were kicked out for not having a permit.
 - **Malmintori's front entrance**, at the end of the passage. Three guys hang around the doors in the rain, smoking and drinking beer: a gopnik in a full three-stripe tracksuit and white sneakers with a buzz cut, in a slav squat; a guy with long greasy hair, a green bomber jacket, ripped jeans and boots; and a skinny guy with no shirt, a black flame-pattern beanie, early-2000s sport sunglasses and sweatpants, barefoot because he sold his shoes. The gopnik smokes, the bomber-jacket guy sips from a can, and the shirtless one can't keep still and keeps checking over his shoulder like someone's after him. Talking to them unlocks only after the Makalu deliveries. In the courier's ankle chain below, the shirtless guy does the shop run and the bomber-jacket guy causes the scene in the liquor store. The gopnik doesn't help with the puzzles: he's the game's recurring statue character (see Characters). In the test game, all three have portraits and small talk: the roadie mentions Kiskopora, the beanie guy offers his "zero" prices, and the gopnik answers in a word or two of Russian. The beanie guy talks only once the courier is stuck in the broken trolley and needs something cold; the roadie and the gopnik are still open from the start. The broken trolley with the courier in it stands at the far left of the picture, by the free-standing pillar. The cardigan and the liquor store scene are still to come.
 - **The station hall between the two tubes**, painted from the user's photo, with the people left out. It's shaped like a T, seen from the bottom of the stem: the walkway along the back goes left past the kiosk and behind the end of a white wall to the tube (towards Malmin Nova), and right between the pub and the corner of the fruit and veg stand to the passage (towards Malmintori). The pub is **Ravintola King Kong**, its original name, the one the old regulars still use; the stand is **Malmin Siltatori**. The kiosk's sign is unreadable. A shopping trolley stands at the front on the left by the white wall: the one the main character takes to wheel the courier home. Also planned: the inside of Malmintori, which the trolley ride will pass through (for now the game cuts from the passage straight to the trolley breaking down outside).
-- **The corridor inside Malmin Nova** (built with a stand-in painting, to be repainted from photos): one spot where the liquor store, the public restrooms and the stairwell up to the roof are all close together, as they really are. The liquor store's glass front is on the left, with an empty poster frame in the window; then a bench and a bin; the restrooms around a corner; and the steel door to the back stairwell on the right. The Securinator guards stand there: the man by the stairwell door, the woman by the liquor store. For now it's reached with `?room=novaHall`, and its far end leads out to Ala-Malmintori.
+- **The corridor inside Malmin Nova** (built with a stand-in painting, to be repainted from photos): one spot where the liquor store, the public restrooms and the stairwell up to the roof are all close together, as they really are. The liquor store's glass front is on the left, with the Kiskopora reunion lager poster in the window; then a bench and a bin; the restrooms around a corner; and the steel door to the back stairwell on the right. The Securinator guards stand there: the man by the stairwell door, the woman by the liquor store. Nova's main doors on Ala-Malmintori and the far end of the tube both come in here, and the corridor leads on to both.
 - **The top of Malmin Nova's back stairwell** (built, not from a photo): white block walls, a grey concrete floor, the stairs going down on the left, and on the back wall an electrical cabinet hanging open above a red tool box somebody left behind with zip ties, wire cutters and electrical tape, each to be picked up. The door to the roof is on the right. Its stairs go down to the corridor by the restrooms.
 - **Malmin Nova's public restroom** (built, not from a photo): beige tiles, cracked and patched, two sinks under spotted mirrors with a soap dispenser each, an overflowing bin, two grey cubicles on the right, and on the back wall a big hand dryer, dented and taped over with an X. The door on the left leads out to the corridor.
 - **Malmin Nova's roof** (built, loosely after a satellite view of the real one): black roofing felt, white walls, and beyond the parapet the lower roof with its solar panels and the lights of Malmi. On the wall of a plant room, two huge exhaust fans blow warm air out under a tin awning that keeps the rain off them, so drying the cardigan there is believable. The fans spin.
@@ -115,7 +115,7 @@ How it plays:
 3. **The cardigan.** The clothes on the hooks in the passage (the lost-and-found nobody runs) have a cardigan that fits him. He won't take it: it's dirty and smells of the station.
 4. **Washing it.** In the public restroom inside Malmin Nova: hand soap from the dispenser, and the sink. Now it's clean but soaking wet, and he won't take it wet either. The hand dryer is broken. (Built in the test game: drag the cardigan onto either sink and he does it all by himself, scrubbing it with the soap, then trying the dryer, which is dead: "I need a fan. A big one. And there aren't too many public fans around." Try it with `?room=novaToilet&give=cardigan&flags=gotCardigan,cardiganStinks`.)
 5. **The roof.** There's a big warm-air exhaust fan on Malmin Nova's roof, and a stairwell up to it right by the restrooms. The first time the player tries the stairwell door, a mall security guard stops him. (Built in the test game: "No entrance. There's nothing up there but the roof and the air-conditioning machinery room." The main character: "The roof and the air conditioning. Big fans, then.")
-6. **The distraction.** The roadie is running out of juice and wants something stronger, but 7,50 € is bus fare, and wouldn't buy him much anyway. The main character knows from work that no shop may sell alcohol to a visibly drunk customer (it's the law in Finland, and the shop is fined if it does), so if the roadie goes in, he'll be refused, and he won't take it quietly. Both guards run over, there's a scuffle, and they carry him away hogtied, so the stairwell is free. (The scuffle is built in the test game; the conversation that sends the roadie in isn't yet. See it with `?room=novaHall&flags=roadieStorms`.)
+6. **The distraction.** The roadie is running out of juice and wants something stronger, but 7,50 € is bus fare, and wouldn't buy him much anyway. The main character knows from work that no shop may sell alcohol to a visibly drunk customer (it's the law in Finland, and the shop is fined if it does), so if the roadie goes in, he'll be refused, and he won't take it quietly. Both guards run over, there's a scuffle, and they carry him away hogtied, so the stairwell is free. (Built in the test game, the poster clue version below: the new choice shows once he has heard about Kiskopora, seen the poster and been stopped by the guard. When the roadie storms off, he's gone from Malmintori until the guards have carried him off; then he's back, with new lines.)
    - **(suggestion)** The trigger takes two things, not just timing. Being stopped by the guard gives the main character the reason, and the roadie needs a reason of his own to go in without money:
      - Talking to the roadie, he goes on about his twelve years humping amps for Kiskopora.
      - In the liquor store's window in Malmin Nova there's a poster: *Kiskopora 30 years: reunion lager.* Looking at it after hearing about the band: "Kiskopora. That's the bomber guy's band."
@@ -220,6 +220,8 @@ The poster in the liquor store's window, after hearing about the band:
 
 > **Hero:** "Kiskopora 30 years: reunion lager." That's the bomber guy's band.
 
+(Built in the test game, as "Kiskopora 30: reunion lager." followed by "Kiskopora... That's the bomber guy's band! Four old rockers and a can, and no roadie in sight." Looked at before hearing about the band: "Four grey metalheads with their arms folded, and a beer can. Never heard of them.")
+
 Telling him, once the guard has stopped the main character:
 
 > **Hero:** Your old band's got its own beer now. There's a poster in the liquor store in Nova.  
@@ -228,7 +230,10 @@ Telling him, once the guard has stopped the main character:
 > **Roadie:** Reunion. Nobody called me. So who's humping their amps?  
 > **Roadie:** Twelve years I carried that band. Every one of those cans has got my back in it. I'm owed a crate. Royalties.  
 > **Hero:** You should tell them that.  
-> **Roadie:** *(crushes the can, drops it)* I will.
+> **Roadie:** I will. Hold my can. ...No. I need it.  
+> **Hero:** *(back on the square, the roadie gone)* And off he goes, towards Nova, to collect. Into a liquor store, in that state. This should be loud.
+
+(Built in the test game like this, with "Some kid with a lanyard?" after "who's humping their amps?")
 
 Inside Malmin Nova, heard from by the restrooms:
 
@@ -252,11 +257,13 @@ Inside Malmin Nova, heard from by the restrooms:
 
 (Built in the test game like this.)
 
-**(suggestion)** Back outside Malmintori afterwards:
+Back outside Malmintori afterwards (built):
 
 > **Roadie:** They said I've had enough. In a liquor store. What's a liquor store for?  
-> **Hero:** It's the law. You can't sell to someone who's had too much.  
-> **Roadie:** Then where am I supposed to get more?
+> **Hero:** It's the law. They can't sell to someone who's had too much.  
+> **Roadie:** Then where am I supposed to get more?  
+> **Hero:** How did you get out of the zip ties?  
+> **Roadie:** They cut me loose at the door. Said I'm banned from Nova. For a week. Third time this month. They're getting quicker, I'll give them that.
 
 ### Act 1, Wednesday evening: Kallio and beers at Iltakoulu
 

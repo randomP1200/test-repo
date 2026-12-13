@@ -20,6 +20,8 @@ const courierAtTori = (): boolean => flag('trolleyBroke');
  * The courier's e-bike stands outside Malmin Nova until the player rides it to Makalu,
  * and is back there once the deliveries are done.
  */
+/** The roadie stands outside Malmintori, except while he's off at Nova's liquor store collecting his royalties. */
+const roadieHere = (): boolean => !flag('roadieStorms') || flag('guardsGone');
 const bikeAtNova = (): boolean => !flag('bikeOut') || flag('deliveriesDone');
 const bikeAtMakalu = (): boolean => flag('bikeOut') && !flag('deliveriesDone');
 
@@ -65,8 +67,8 @@ const tube: Room = {
     },
     {
       id: 'farEnd', name: 'towards Malmin Nova', area: [308, 104, 42, 24], stand: [318, 171],
-      exit: { to: 'square', at: [258, 164] },
-      look: 'The other end of the tube: down the stairs and out through Malmin Nova.',
+      exit: { to: 'novaHall', at: [20, 240] },
+      look: 'The other end of the tube: down the stairs into Malmin Nova.',
     },
     {
       id: 'rightWindows', name: 'windows', area: [428, 36, 212, 97], stand: [405, 205],
@@ -437,7 +439,7 @@ const malmintori: Room = {
     },
     // The broken-down trolley with the courier in it, at the far left.
     { key: 'tori-trolley', x: 40, y: 163.5, baseline: 248, visible: courierAtTori, obstacle: [8, 206, 136, 42] }, // and the corner behind it
-    { key: 'tori-bomber', x: 259.4, y: 164.9, baseline: 230.5, life: { kind: 'sip', sip: 'tori-bomber-sip' } },
+    { key: 'tori-bomber', x: 259.4, y: 164.9, baseline: 230.5, visible: () => roadieHere(), life: { kind: 'sip', sip: 'tori-bomber-sip' } },
     {
       key: 'tori-flames', x: 292.7, y: 165.4, baseline: 230.5,
       life: { kind: 'fidget', glances: ['tori-flames-l', 'tori-flames-r'] },
@@ -482,8 +484,11 @@ const malmintori: Room = {
     },
     {
       id: 'bomber', name: 'guy in a bomber jacket', area: [262, 164, 26, 64], stand: [258, 248],
+      visible: () => roadieHere(),
       look: () =>
-        flag('heardKiskopora')
+        flag('guardsGone')
+          ? "Back from Nova, with a fresh scuff on his face to go with Tuesday's. He doesn't seem to mind."
+          : flag('heardKiskopora')
           ? "Kiskopora's old roadie. Visibly drunk. No shop's allowed to serve him like that; I'd refuse him myself."
           : 'Long greasy hair, green bomber jacket, ripped jeans, and a can of the cheapest stuff there is. Smells like a Tuesday that never ended.',
       use: '"Alright?" He nods once. That\'s all I\'m getting.',
@@ -556,10 +561,10 @@ const square: Room = {
       use: "I could go and stand inside where it's dry. Then the guard would come and stand next to me.",
     },
     {
-      // Through Malmin Nova and up the stairs: the way back to the station.
+      // Into Malmin Nova: the corridor with the liquor store, and the stairs up to the station.
       id: 'novaDoors', name: 'Malmin Nova entrance', area: [234, 122, 49, 24], stand: [258, 164],
-      exit: { to: 'tube', at: [318, 171] },
-      look: 'Through Malmin Nova and up the stairs to the station.',
+      exit: { to: 'novaHall', at: [20, 240] },
+      look: 'Into Malmin Nova, and through it up the stairs to the station.',
     },
     {
       id: 'supermarket', name: 'supermarket', area: [315, 82, 75, 42], stand: [300, 168],
@@ -1253,10 +1258,12 @@ const iltakoulu: Room = {
 // The corridor inside Malmin Nova where the liquor store, the public restrooms and the back
 // stairwell up to the roof all are. The painting is a stand-in, not from a photo: it gets
 // repainted from photos of the real place. Two Securinator guards keep watch: the man by the
-// stairwell door, who won't let anyone up, and the woman by the liquor store. When the roadie
-// storms the liquor store for his "royalties" (flag roadieStorms; the conversation that leads
-// there isn't built yet), there's a scuffle, and the two of them carry him off hogtied, which
-// leaves the stairwell door free (flag guardsGone). For now the way in is `?room=novaHall`.
+// stairwell door, who won't let anyone up, and the woman by the liquor store. In the liquor
+// store's window, a poster for Kiskopora's reunion lager. Once the player tells the roadie
+// about it (dialogues.ts), he storms the liquor store for his "royalties" (flag roadieStorms):
+// there's a scuffle, and the two guards carry him off hogtied, which leaves the stairwell door
+// free (flag guardsGone). Nova's main doors on Ala-Malmintori and the far end of the tube both
+// come in here.
 /** How far the scuffle has got: 0 before it, then each guard running, the fight cloud, it clearing, him hogtied, the carry-off. */
 let scuffle = 0;
 /** The man at the stairwell door holding his hand up to stop the player. */
@@ -1314,6 +1321,8 @@ const novaHall: Room = {
   spawn: [430, 242],
   onEnter: scuffleAct,
   props: [
+    // In the liquor store's window: the reunion lager poster that sends the roadie in.
+    { key: 'nova-poster', x: 259.5, y: 92 },
     {
       key: 'nova-guard-m', x: 480, y: 76, baseline: 228,
       visible: () => guardsHere() && scuffle < 3 && !stopping,
@@ -1344,9 +1353,14 @@ const novaHall: Room = {
   ],
   hotspots: [
     {
-      id: 'mall', name: 'towards the main doors', area: [0, 60, 12, 206], stand: [8, 238],
+      id: 'toStation', name: 'stairs up to the station', area: [0, 60, 12, 140], stand: [8, 228],
+      exit: { to: 'tube', at: [318, 171] },
+      look: 'That way, round the corner: the stairs up to the tube and the station.',
+    },
+    {
+      id: 'outside', name: 'main doors', area: [0, 200, 30, 70], stand: [10, 250],
       exit: { to: 'square', at: [258, 164] },
-      look: 'The rest of Nova, and the main doors out to Ala-Malmintori.',
+      look: 'The main doors, out to Ala-Malmintori.',
     },
     {
       id: 'liquor', name: 'liquor store', area: [12, 65, 136, 127], stand: [100, 222],
@@ -1362,9 +1376,14 @@ const novaHall: Room = {
       use: "I've got no business in there. Not with bus fare.",
     },
     {
-      id: 'poster', name: 'poster frame', area: [258, 90, 32, 50], stand: [274, 214],
-      look: 'An empty poster frame. Somebody nicked the poster, or nobody bothered to put one up.',
-      use: "There's nothing in it.",
+      id: 'poster', name: 'poster', area: [258, 90, 32, 50], stand: [314, 216],
+      look: () => {
+        setFlag('sawPoster');
+        return flag('heardKiskopora')
+          ? '"Kiskopora 30: reunion lager." Kiskopora... That\'s the bomber guy\'s band! Four old rockers and a can, and no roadie in sight.'
+          : '"Kiskopora 30: reunion lager." Four grey metalheads with their arms folded, and a beer can. Never heard of them.';
+      },
+      use: "It's behind the glass. And I don't need a poster, I need a fan.",
     },
     {
       id: 'bench', name: 'bench', area: [307, 150, 98, 53], stand: [356, 216],

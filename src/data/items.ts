@@ -29,6 +29,18 @@ export const ITEMS: Record<string, Item> = {
         ? "The cardigan. It needs a wash: soap, water, and somewhere out of the rain. Not a puddle."
         : 'A beige knitted cardigan off the hooks in the passage. Buttons and all. It smells of the station: wet concrete, old smoke, and something worse.',
   },
+  zipties: {
+    name: 'zip ties',
+    look: 'A bundle of black zip ties. Pull one tight, and it never lets go.',
+  },
+  cutters: {
+    name: 'wire cutters',
+    look: "Red-handled wire cutters. They'd go through a zip tie like it isn't there.",
+  },
+  tape: {
+    name: 'electrical tape',
+    look: 'Black electrical tape, a roll and a half. It fixes everything, for a while.',
+  },
   trolley: {
     name: 'shopping trolley',
     look: "A shopping trolley from the station hall. Don't ask where I'm keeping it. One wheel has ideas of its own.",

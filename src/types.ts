@@ -168,6 +168,8 @@ export interface Prop {
   visible?: () => boolean;
   /** Floor the player walks around while the picture is shown, like the room's `obstacles`. */
   obstacle?: Rect;
+  /** Turns round its middle this many times a second, e.g. a fan: a square picture, centred on the hub. */
+  spin?: number;
   /** Brings the picture to life by switching between more pictures of the same size (src/scenes/life.ts). */
   life?: Life;
 }

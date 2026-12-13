@@ -187,14 +187,16 @@ export class RoomScene extends Phaser.Scene {
       this.add.image(0, 0, `bg-${this.room.background}`).setOrigin(0).setDisplaySize(STAGE_W, ROOM_H).setDepth(0);
     }
     this.bg = this.add.graphics().setDepth(1);
-    this.props = (this.room.props ?? []).map((prop) => ({
-      prop,
-      img: this.add
+    this.props = (this.room.props ?? []).map((prop) => {
+      const img = this.add
         .image(prop.x, prop.y, `prop-${prop.key}`)
         .setOrigin(0)
         .setScale(1 / RENDER_SCALE)
-        .setDepth(prop.baseline !== undefined ? 10 + prop.baseline / 1000 : 2),
-    }));
+        .setDepth(prop.baseline !== undefined ? 10 + prop.baseline / 1000 : 2);
+      // A spinning picture turns round its middle.
+      if (prop.spin) img.setOrigin(0.5).setPosition(prop.x + img.displayWidth / 2, prop.y + img.displayHeight / 2);
+      return { prop, img };
+    });
 
     if (!this.anims.exists('walk')) {
       this.anims.create({
@@ -1050,7 +1052,10 @@ export class RoomScene extends Phaser.Scene {
       }
     }
 
-    for (const { prop, img } of this.props) img.setVisible(!prop.visible || prop.visible());
+    for (const { prop, img } of this.props) {
+      img.setVisible(!prop.visible || prop.visible());
+      if (prop.spin) img.rotation = ((time / 1000) * prop.spin * Math.PI * 2) % (Math.PI * 2);
+    }
     const parkedHere = !!this.room.bike?.here() && !this.mounted;
     this.parked?.img.setVisible(parkedHere);
     this.parked?.shadow.setVisible(parkedHere);

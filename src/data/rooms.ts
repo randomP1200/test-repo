@@ -1247,6 +1247,191 @@ const iltakoulu: Room = {
   ],
 };
 
+// The top landing of the back stairwell in Malmin Nova, just below the roof. Not painted
+// from a photo: white block walls, a grey concrete floor, the stairs going down on the left,
+// an electrical cabinet hanging open, a tool box somebody left behind, and the door out to
+// the roof. The zip ties, the wire cutters and the tape are separate pictures, so they can
+// be taken one at a time. The inside of Malmin Nova isn't built yet: for now the stairs
+// come out at Nova's front doors, and the way up is `?room=novaStairs`.
+const toolsLeft = (): string[] =>
+  [['gotZipties', 'zip ties'], ['gotCutters', 'wire cutters'], ['gotTape', 'tape']].filter(([f]) => !flag(f)).map(([, n]) => n);
+const take = (item: string, got: string, line: string) => (): string => {
+  give(item);
+  setFlag(got);
+  return line;
+};
+const novaStairs: Room = {
+  id: 'novaStairs',
+  name: 'Top of the stairwell',
+  background: 'nova-stairs',
+  walk: { left: 70, right: 632, top: 210, bottom: 266 },
+  // The stair opening and its railing on the left, and the right-hand wall closing in at the back.
+  bounds: (y) => [y < 250 ? 306 : 65 + (270 - y) * 2.3 + 8, Math.min(632, 525 + (y - 206) * 2.13 - 8)],
+  perspective: { horizon: 98, scale: 1.12 },
+  spawn: [200, 258],
+  props: [
+    { key: 'nova-zipties', x: 345, y: 181, visible: () => !flag('gotZipties') },
+    { key: 'nova-cutters', x: 355, y: 220, visible: () => !flag('gotCutters') },
+    { key: 'nova-tape', x: 383, y: 195, visible: () => !flag('gotTape') },
+  ],
+  obstacles: [[350, 204, 62, 8]], // the tool box
+
+  hotspots: [
+    {
+      id: 'light', name: 'light', area: [282, 5, 165, 30], stand: [360, 224],
+      look: 'A caged fluorescent tube, humming to itself.',
+      use: "It's on. That's all it does.",
+    },
+    {
+      id: 'cabinet', name: 'electrical cabinet', area: [237, 73, 72, 70], stand: [318, 216],
+      look: 'An electrical cabinet, hanging open. Fuses, switches and a nest of wires. Somebody was halfway through something and went for a coffee.',
+      use: 'I know just enough about electricity to leave that alone.',
+    },
+    {
+      id: 'cigs', name: 'cigarette ends', area: [108, 243, 52, 14], stand: [150, 260],
+      look: 'Cigarette ends. Somebody comes up here for a smoke and a think. Mostly the smoke.',
+      use: "I'm not that desperate. Yet.",
+    },
+    {
+      id: 'puddle', name: 'puddle', area: [420, 252, 120, 16], stand: [470, 262],
+      look: 'A puddle. Indoors. So the roof leaks.',
+      use: 'My boots are wet enough already.',
+    },
+    {
+      id: 'cable', name: 'coiled cable', area: [318, 205, 32, 22], stand: [336, 236],
+      look: 'An extension cable, coiled up neatly. Plugged into nothing.',
+      use: "Too heavy to carry around for no reason. I'll leave it.",
+    },
+    {
+      id: 'toolbox', name: 'tool box', area: [350, 172, 62, 40], stand: [396, 232],
+      look: () => {
+        const left = toolsLeft();
+        return left.length
+          ? `A red tool box, lid open. Somebody left their kit up here: ${left.join(', ')}.`
+          : "An empty red tool box. I left them the cable. I'm not greedy.";
+      },
+      use: () => {
+        const left = toolsLeft();
+        if (!left.length) return 'Nothing left in it but rust.';
+        for (const [item, got] of [['zipties', 'gotZipties'], ['cutters', 'gotCutters'], ['tape', 'gotTape']]) {
+          give(item);
+          setFlag(got);
+        }
+        return "Nobody's coming back for these tonight. Zip ties, wire cutters, tape. You never know.";
+      },
+    },
+    {
+      id: 'zipties', name: 'zip ties', area: [345, 180, 30, 24], stand: [380, 222],
+      visible: () => !flag('gotZipties'),
+      look: 'A bundle of black zip ties in the tool box.',
+      use: take('zipties', 'gotZipties', 'Zip ties. You can never have too many zip ties.'),
+    },
+    {
+      id: 'cutters', name: 'wire cutters', area: [355, 220, 32, 16], stand: [396, 236],
+      visible: () => !flag('gotCutters'),
+      look: 'Wire cutters on the floor, red handles. Dropped, or put down in a hurry.',
+      use: take('cutters', 'gotCutters', 'Wire cutters. Sharp. Mine now.'),
+    },
+    {
+      id: 'tape', name: 'electrical tape', area: [399, 219, 26, 17], stand: [432, 238],
+      visible: () => !flag('gotTape'),
+      look: "A roll of electrical tape, and there's another one in the tool box.",
+      use: take('tape', 'gotTape', 'Electrical tape. A roll and a half. It fixes everything, for a while.'),
+    },
+    {
+      // For now, down the stairs comes out at Malmin Nova's front doors (inside Nova isn't built).
+      id: 'down', name: 'stairs down', area: [140, 196, 165, 52], stand: [200, 256],
+      exit: { to: 'square', at: [258, 166] },
+      look: 'The stairs back down into Malmin Nova.',
+    },
+    {
+      id: 'toRoof', name: 'door to the roof', area: [420, 62, 80, 146], stand: [460, 214],
+      exit: { to: 'roof', at: [100, 202] },
+      look: "The door out to the roof. Rain on its little window. Somebody's taped the latch so it doesn't lock.",
+    },
+  ],
+};
+
+// The roof of Malmin Nova, at night in the rain. Not painted from a photo, only the general
+// look of the real one: black roofing felt, white walls, and beyond the parapet the lower
+// roof with its solar panels. Two big exhaust fans blow warm air out of a plant room, under
+// an awning that keeps the rain off them: where the cardigan will dry. The fans' blades and
+// ring guards are round pictures that spin.
+const roof: Room = {
+  id: 'roof',
+  name: 'Roof of Malmin Nova',
+  background: 'roof',
+  walk: { left: 8, right: 632, top: 186, bottom: 266 },
+  // Behind the stair housing on the left, and the parapet on the right, running towards us.
+  bounds: (y) => [y < 199 ? 176 : 8, Math.min(632, 470 + (y - 190) / 0.375 - 10)],
+  perspective: { horizon: 125, scale: 1.11 },
+  spawn: [240, 230],
+  obstacles: [[50, 182, 120, 13]], // the stair housing
+  props: [
+    { key: 'roof-fan1', x: 221.375, y: 89.625, spin: 0.6 },
+    { key: 'roof-fan2', x: 344.25, y: 89.625, spin: 0.55 },
+  ],
+  rain: {
+    ground: [[0, 180, 640, 90]],
+    drips: [{ x1: 186, x2: 462, y: 82, floor: 186 }],
+  },
+
+  hotspots: [
+    {
+      id: 'sky', name: 'sky', area: [0, 0, 640, 40], stand: [300, 230],
+      look: 'Clouds lit orange from underneath by the whole of Helsinki. No stars. There never are.',
+      use: "I'd need a much taller roof.",
+    },
+    {
+      id: 'city', name: 'Malmi', area: [470, 80, 170, 60], stand: [440, 200],
+      look: 'Malmi at night: blocks of flats, the railway, wet streets. From up here it almost looks nice.',
+      use: "It's not going anywhere. Neither am I, apparently.",
+    },
+    {
+      id: 'solar', name: 'solar panels', area: [520, 140, 120, 32], stand: [452, 204],
+      look: 'Solar panels on the lower roof, collecting rain.',
+      use: "They're down there, and I'm up here. Let's keep it that way.",
+    },
+    {
+      id: 'parapet', name: 'parapet', area: [462, 172, 178, 76], stand: [470, 214],
+      look: "The edge of the roof. A low wall and a long drop. I'll stay this side of it.",
+      use: 'I lean over, look down, and lean back. Nope.',
+    },
+    {
+      id: 'vents', name: 'vents', area: [155, 26, 60, 26], stand: [240, 196],
+      look: 'Two mushroom vents on top of the plant room, rusting in the rain.',
+      use: "Out of reach, and they don't do anything interesting anyway.",
+    },
+    {
+      id: 'ac', name: 'air conditioner', area: [333, 12, 50, 28], stand: [380, 196],
+      look: 'An air conditioner on a roof in Finland. Somebody here is an optimist.',
+      use: 'Out of reach. And it would only make things colder.',
+    },
+    {
+      id: 'awning', name: 'awning', area: [184, 60, 280, 30], stand: [330, 200],
+      look: 'A tin awning over the fans. Somebody thought about the rain, once. Under it, the fans stay dry.',
+      use: "It's up there, keeping the rain off the fans. Good awning.",
+    },
+    {
+      id: 'fan1', name: 'exhaust fan', area: [221, 90, 80, 80], stand: [262, 196],
+      look: "A huge exhaust fan, blowing the shopping centre's stale air out into the rain. It smells of doughnuts and floor polish.",
+      use: 'I hold my hands up to it. Warm. Properly warm. First time all day.',
+      useItem: { cardigan: "It would dry, but it would still stink. Wash first, then dry." },
+    },
+    {
+      id: 'fan2', name: 'exhaust fan', area: [344, 90, 80, 80], stand: [384, 196],
+      look: 'The other fan. Same warm air, same smell of doughnuts. Kept dry under the awning.',
+      use: 'Warm air, straight in the face. I could stand here all night.',
+      useItem: { cardigan: "It would dry, but it would still stink. Wash first, then dry." },
+    },
+    {
+      id: 'door', name: 'door to the stairwell', area: [76, 102, 46, 92], stand: [100, 202],
+      exit: { to: 'novaStairs', at: [460, 214] },
+      look: 'The door back into the stairwell.',
+    },
+  ],
+};
+
 export const ROOMS: Record<string, Room> = {
-  tube, stairs, asema, passage, malmintori, square, makalu, piritori, vaasankatu, bouncer, iltakoulu,
+  tube, stairs, asema, passage, malmintori, square, novaStairs, roof, makalu, piritori, vaasankatu, bouncer, iltakoulu,
 };

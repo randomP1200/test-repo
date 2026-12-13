@@ -53,8 +53,8 @@ Items picked up early and used much later.
 - **A very good stick.** Found in Sipoonkorpi. Becomes useful down the road.
   - **(suggestion)** A running gag: he refuses to throw it away, and looking at it always gets a fond line ("Still a very good stick.").
   - Possible uses later (suggestions): fishing a key out of somewhere on the ship, propping open a window or jamming a door during the Rouen museum break-in, or reaching something high in an old monastery.
-- **A broken umbrella.** From the bin in the Malmi station stairwell (in the test game). Three bent spokes, one torn panel. Optional: the player can walk past it. Fixed with the cable ties and pliers, it's one of the two ways past the bouncer in Kallio (Act 1, Wednesday evening).
-- **Cable ties and pliers.** From the tool box on Malmin Nova's roof (Act 1). Used to dry the cardigan, and kept: they fix the umbrella in Kallio. Since the roof is part of the main chain, the player always has them.
+- **A broken umbrella.** From the bin in the Malmi station stairwell (in the test game). Three bent spokes, one torn panel. Optional: the player can walk past it. Fixed with the zip ties and wire cutters, it's one of the two ways past the bouncer in Kallio (Act 1, Wednesday evening).
+- **Zip ties, wire cutters and electrical tape.** From a tool box left on the top landing of Malmin Nova's back stairwell, by the door to the roof (Act 1). The zip ties and cutters dry the cardigan, and they're kept: they fix the umbrella in Kallio. The tape is for a later puzzle. Since the stairwell is part of the main chain, the player always has them.
 - **A bunch of US dollars.** Payment for the rare bottle from the Norwegian professor, on the cruise. Kept for a future puzzle.
   - Likely to end up burned at some point. **(suggestion)** The money nobody in Europe accepts finally becomes useful as kindling: to light a fire, make smoke for a distraction, or send a signal.
 
@@ -91,7 +91,8 @@ Malmi station as built so far in the test game, and what's planned:
 - **Malmintori's front entrance**, at the end of the passage. Three guys hang around the doors in the rain, smoking and drinking beer: a gopnik in a full three-stripe tracksuit and white sneakers with a buzz cut, in a slav squat; a guy with long greasy hair, a green bomber jacket, ripped jeans and boots; and a skinny guy with no shirt, a black flame-pattern beanie, early-2000s sport sunglasses and sweatpants, barefoot because he sold his shoes. The gopnik smokes, the bomber-jacket guy sips from a can, and the shirtless one can't keep still and keeps checking over his shoulder like someone's after him. Talking to them unlocks only after the Makalu deliveries. In the courier's ankle chain below, the shirtless guy does the shop run and the bomber-jacket guy causes the scene in the liquor store. The gopnik doesn't help with the puzzles: he's the game's recurring statue character (see Characters). In the test game, all three have portraits and small talk: the roadie mentions Kiskopora, the beanie guy offers his "zero" prices, and the gopnik answers in a word or two of Russian. The beanie guy talks only once the courier is stuck in the broken trolley and needs something cold; the roadie and the gopnik are still open from the start. The broken trolley with the courier in it stands at the far left of the picture, by the free-standing pillar. The cardigan and the liquor store scene are still to come.
 - **The station hall between the two tubes**, painted from the user's photo, with the people left out. It's shaped like a T, seen from the bottom of the stem: the walkway along the back goes left past the kiosk and behind the end of a white wall to the tube (towards Malmin Nova), and right between the pub and the corner of the fruit and veg stand to the passage (towards Malmintori). The pub is **Ravintola King Kong**, its original name, the one the old regulars still use; the stand is **Malmin Siltatori**. The kiosk's sign is unreadable. A shopping trolley stands at the front on the left by the white wall: the one the main character takes to wheel the courier home. Also planned: the inside of Malmintori, which the trolley ride will pass through (for now the game cuts from the passage straight to the trolley breaking down outside).
 - **Planned: inside Malmin Nova.** One spot where the liquor store, the public restrooms and the stairwell up to the roof are all close together, as they really are. Photo coming. A mall security guard keeps an eye on the stairwell door.
-- **Planned: Malmin Nova's roof.** Not a public space and nobody has seen it, so it doesn't need to match reality. Wet roofing, vents and a big exhaust fan blowing warm air out of the building. A maintenance tool box with cable ties and pliers.
+- **The top of Malmin Nova's back stairwell** (built, not from a photo): white block walls, a grey concrete floor, the stairs going down on the left, an electrical cabinet hanging open, and a red tool box somebody left behind with zip ties, wire cutters and electrical tape, each to be picked up. The door to the roof is on the right. Until the inside of Nova is built, the stairs come out at Nova's front doors on Ala-Malmintori, and the way up is `?room=novaStairs`.
+- **Malmin Nova's roof** (built, loosely after a satellite view of the real one): black roofing felt, white walls, and beyond the parapet the lower roof with its solar panels and the lights of Malmi. On the wall of a plant room, two huge exhaust fans blow warm air out under a tin awning that keeps the rain off them, so drying the cardigan there is believable. The fans spin.
 
 ### Act 1, Wednesday: helping the courier home (the shop run)
 
@@ -119,7 +120,7 @@ How it plays:
      - Tell the roadie, and he finds out his old band has reformed without him and has its own beer. He decides he's owed a crate ("royalties") and storms in to collect.
      - Both clues work in either order; the new dialogue choice shows only once the guard has stopped the main character and he has seen the poster.
    - **(simpler alternative)** If the poster is too much: the main character tells him the liquor store is running a free tasting. Timing alone then gates it.
-7. **Drying.** On the roof, a maintenance tool box has cable ties and pliers. Cable-tie the cardigan to the fan's grille, and five minutes of warm air dries it. Cut it loose with the pliers.
+7. **Drying.** On the landing below the roof, a tool box has zip ties and wire cutters. Zip-tie the cardigan to a fan's guard, under the awning, and five minutes of warm air dries it. Cut it loose with the wire cutters.
 8. **The shop run.** He puts on the warm, dry cardigan and goes in. A "5 minutes later" card. He comes back with a whole beef tenderloin, and a sirloin for himself as his fee.
 9. **The ankle.** The tenderloin goes round the courier's ankle and the cold takes the swelling down enough for him to hobble home from Malmintori. The bike stays outside Nova until tomorrow, if it's still there. The main character heads for the bus stop.
 
@@ -127,7 +128,7 @@ Puzzle structure: the chain is long and mostly linear. **(suggestion)** To give 
 
 The gopnik has no part in this chain. He squats and smokes, the first appearance of the game's recurring statue character (see Characters). **(suggestion)** Talking to him gets one word: asked how to get swelling down, he blows out smoke and says "Нет." ("No.")
 
-The cable ties and pliers stay in the inventory: they fix the umbrella in Kallio. **(suggestion)** The ties also tie the tenderloin round the ankle.
+The zip ties and wire cutters stay in the inventory: they fix the umbrella in Kallio. **(suggestion)** The ties also tie the tenderloin round the ankle.
 
 #### Draft dialogue: the shop run
 
@@ -253,7 +254,7 @@ Two rooms:
 
 Two ways in. Either one works on its own, so a player who never picked up the umbrella isn't stuck:
 
-1. **The fixed umbrella.** If he has the broken umbrella from the Malmi stairwell, he fixes it with the pliers and cable ties from Malmin Nova's roof: the pliers straighten the spokes, the cable ties hold the broken ones and the torn panel. He gives it to the soaked bouncer, who can finally light a cigarette under it. He still can't see an ID, but suddenly doesn't see him walk in either.
+1. **The fixed umbrella.** If he has the broken umbrella from the Malmi stairwell, he fixes it with the wire cutters and zip ties from Malmin Nova's stairwell: the cutters' jaws straighten the spokes, the zip ties hold the broken ones and the torn panel. He gives it to the soaked bouncer, who can finally light a cigarette under it. He still can't see an ID, but suddenly doesn't see him walk in either.
 2. **The BMW.** A tuned BMW is parked with its front wheels on the pedestrian crossing right in front of Iltakoulu. The key on the bouncer's belt says whose it is. He tells the parking warden at Piritori about it; she starts writing a ticket, the bouncer storms over to argue with his back to the door, and the hero slips in. In the test game, once he's looked at the BMW he can tell her about it, and she says they'll go and look once they've finished with the Saab. Their walk up to Vaasankatu and the bouncer storming out aren't in yet.
 
 The gopnik's cameo: squatting under the arcade across Vaasankatu, smoking, in a red tracksuit this time. Same buzz cut, same squat. Same guy? No explanation.

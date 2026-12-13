@@ -456,22 +456,28 @@ Suggestions to build on these:
 - They steal the orb, the piece the professor hid there.
 
 **After the break-in: the orb clicks, the absinthe night, and Rollo**
-- **The click.** At a shady table at the back of a bar in Rouen, with the burglar and the professor, the pendant goes into the orb's keyhole. It clicks, and a second hole opens. Now they need the second key (see the orb and the staff).
+- **The click.** Back at the wine bar where they met the burglar, at a shady table at the back, with the burglar and the professor, the pendant goes into the orb's keyhole. It clicks, and a second hole opens. Now they need the second key (see the orb and the staff). Using the same bar means one bar less to build.
 - **The eavesdropper sees everything.**
-- **The burglar goes home.** We don't see her again.
+- **The burglar goes home early.** They part on good terms, and we don't see her again.
 - **The hero says no.** The drunk professor tries to talk him into going on the quest. The hero doesn't want to.
-- **The absinthe.** They're quite drunk already when the barkeep asks if they want anything more. The hero asks: "What kind of booze that absinthe is?", a legendary line from a legendary Finnish comedy sketch. They get a bottle.
+- **The absinthe.** They're quite drunk already when the barkeep asks if they want anything more. The hero asks: "What kind of booze that absinthe is?", a legendary line from a legendary Finnish comedy sketch. The barkeep warns, very French, that "you might go cuckoo". The professor starts arguing with him: absinthe doesn't really make you hallucinate, that's a myth. They get a bottle.
 - **The walk.** The professor passes out. The hero goes for a walk with the orb, and ends up at the statue of Rollo.
-- **Rollo's ghost.** Rollo's ghost appears and tells him about his heritage. The psychedelic absinthe trip back through his bloodline makes him understand that it has to be exactly him who goes on the journey.
+- **Rollo's ghost and the trip.** Rollo's ghost appears, and the psychedelic absinthe trip takes the hero back through his bloodline. The trip:
+  - unlocks the bloodline knowledge: who he descends from, and why that matters;
+  - confirms the need for the journey: it has to be exactly him who goes;
+  - tells him the next target, where the second key is;
+  - maybe tells him what the finished staff is for: the key to the forgotten temple;
+  - and some other things, still to be decided.
 - **The bathtub.** He wakes up in the bathtub of his hotel room.
 - **The attack.** The eavesdropper attacks and tries to get the orb.
 
+**The Rollo statues.** No extra stop for them, just mentions:
+- The Rouen statue has a bronze copy in Ålesund, a gift from Rouen in 1911, in the lands of Rollo's father, the Earl of Møre. The professor mentions it in one of his speeches on the cruise.
+- There's another copy in Fargo, North Dakota. A tourist from North Dakota on the cruise can't shut up about it.
+
 Suggestions:
-- **(suggestion) The trip shows the way.** The trip runs through his ancestors, each at a place the journey goes to next: Rollo fighting Richard the Justiciar at Chartres in 911, both of them his ancestors; Harald Hardrada in Constantinople; Yaroslav the Wise in Kyiv. Things in the vision turn into clues later, so the player half-knows the route before the orb's next clue confirms it.
 - **(suggestion) Real or not?** Never say whether the ghost was real. But Rollo tells him something he couldn't have known, and later it turns out to be true.
-- **(suggestion) The myth gag.** Before the trip, the professor explains that absinthe doesn't really make you hallucinate, it's a myth. Then the statue starts talking.
-- **(suggestion) Set up the statue earlier.** The Rouen statue has a bronze copy in Ålesund, a gift from Rouen in 1911, in the lands of Rollo's father, the Earl of Møre. If the cruise from Trondheim calls at Ålesund, the professor can show him the copy on the way. There's also a copy in Fargo, North Dakota, which the American tourists would love to tell him about.
-- **(suggestion)** The bar with the back table is the wine bar where they first met the burglar, which closes her story where it started.
+- **(suggestion)** The French word for the cuckoo is *coucou*, so the barkeep's warning can come out as "you might go coucou".
 
 **Other places in Rouen (suggestion)**
 - **Rouen Cathedral** has a tomb of Rollo. A great location in its own right, maybe for what the hidden piece leads to next.

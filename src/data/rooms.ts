@@ -21,6 +21,8 @@ const courierAtTori = (): boolean => flag('trolleyBroke') && !flag('courierGone'
 // bus to Kallio. `ending` is where that's got to: 0 the courier standing, 1 the courier on
 // his way, 2 the beanie guy climbing.
 let ending = 0;
+/** Where the bus drops him: Piritori, by the metro. */
+const busToKallio = { to: 'piritori', at: [505, 212] as Point, face: -1 as const };
 const courierUp = (): boolean => flag('ankleTied') && !flag('courierGone');
 const beanie = (): boolean => !flag('beanieGone') && ending < 2;
 
@@ -55,18 +57,8 @@ const ankleAct = {
       pose: 'hero-shrug',
       line: "Right. The bus to Kallio. Jomppe's buying.",
     },
-    // Off to the bus stop, out through the bottom right corner.
-    {
-      offTo: [700, 300] as Point,
-      fade: {
-        when: () => true,
-        card: 'The bus to Kallio',
-        to: 'piritori',
-        at: [505, 212] as Point,
-        face: -1 as const,
-        line: "Kallio. Iltakoulu's up on Vaasankatu.",
-      },
-    },
+    // Off to the bus stop, out through the bottom right corner, and the bus to Kallio (BusScene).
+    { offTo: [700, 300] as Point, cutscene: { key: 'bus', then: busToKallio } },
   ],
 };
 
@@ -565,7 +557,7 @@ const malmintori: Room = {
       id: 'busStop', name: 'way to the bus stop', area: [560, 236, 80, 34], stand: [610, 258],
       visible: () => flag('beanieGone'),
       look: 'The bus stop is round the corner. Next stop, Kallio.',
-      fade: { when: () => true, card: 'The bus to Kallio', to: 'piritori', at: [505, 212], face: -1 },
+      cutscene: { key: 'bus', when: () => true, then: busToKallio },
     },
     {
       id: 'emptyTrolley', name: 'shopping trolley', area: [48, 176, 96, 70], stand: [166, 250],

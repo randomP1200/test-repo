@@ -618,6 +618,12 @@ export class RoomScene extends Phaser.Scene {
           this.fadeTo(step.fade);
           return;
         }
+        if (step.cutscene) {
+          this.acting = false;
+          this.leaving = true;
+          this.openOverlay(step.cutscene.key, {}, step.cutscene.then);
+          return;
+        }
         if (step.line) this.say(step.line, step.by);
         if (step.shake) this.cameras.main.shake(step.shake, 0.006);
         for (const m of step.move ?? []) {

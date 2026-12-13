@@ -86,6 +86,8 @@ export interface Step {
   offTo?: Point;
   /** Then fades out and on, like a hotspot's `fade`; the act ends here. */
   fade?: Fade;
+  /** Then plays a full-screen scene and cuts to another room, like a hotspot's `cutscene`; the act ends here. */
+  cutscene?: { key: string; then: { to: string; at: Point; face: -1 | 1 } };
 }
 
 /** A prop sliding to a new place, fading or growing, in a step of an `Act`. */

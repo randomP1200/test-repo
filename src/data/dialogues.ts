@@ -292,7 +292,9 @@ const beanieTopics: DialogueChoice[] = [
   { text: 'Could you get me something, then?', once: true, show: () => flag('beanieBusiness') && !flag('needCold'), next: 'anything' },
   { text: 'My friend in the trolley needs something for his ankle.', once: true, show: () => flag('needCold'), next: 'magic' },
   { text: "I've got you a top.", show: () => has('cardigan') && !flag('cardiganStinks'), next: 'cardigan' },
-  { text: 'About the cardigan.', show: () => has('cardigan') && flag('cardiganStinks'), next: 'washIt' },
+  { text: 'About the cardigan.', show: () => has('cardigan') && flag('cardiganStinks') && !flag('cardiganWet') && !flag('cardiganDry'), next: 'washIt' },
+  { text: "It's washed.", show: () => has('cardigan') && flag('cardiganWet'), next: 'dripping' },
+  { text: "Washed and dried. Here.", show: () => has('cardigan') && flag('cardiganDry'), next: 'dryCardigan' },
   { text: 'See you around.', next: 'bye' },
 ];
 
@@ -375,6 +377,16 @@ const beanie: Dialogue = {
       choices: [],
     },
     washIt: { say: ["Smells the same from here. Wash it. Then we talk."], choices: [] },
+    dripping: {
+      say: ["It's dripping.", 'Guy walks into a supermarket dripping wet. Who do they watch? Dripping guy.', 'Dry it.'],
+      choices: [],
+    },
+    // The shop run comes next (story.md, step 8); for now he only approves.
+    dryCardigan: {
+      say: ["Oh. That's warm. And it smells of... doughnuts?", 'Where did you dry this?'],
+      choices: [{ text: 'On a roof.', next: 'respect' }],
+    },
+    respect: { say: ['Respect.', 'Hang on to it a minute. I need to get my head right before I go shopping.'], choices: [] },
     bye: { say: ['Not if I see you first.'], choices: [] },
   },
 };

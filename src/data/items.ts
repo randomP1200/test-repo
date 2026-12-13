@@ -25,9 +25,13 @@ export const ITEMS: Record<string, Item> = {
   cardigan: {
     name: 'cardigan',
     look: () =>
-      flag('cardiganStinks')
-        ? "The cardigan. It needs a wash: soap, water, and somewhere out of the rain. Not a puddle."
-        : 'A beige knitted cardigan off the hooks in the passage. Buttons and all. It smells of the station: wet concrete, old smoke, and something worse.',
+      flag('cardiganDry')
+        ? 'The cardigan, washed and dried on a roof. Warm, and it smells faintly of doughnuts. Respectable.'
+        : flag('cardiganWet')
+          ? 'The cardigan, washed. Clean, but soaking wet. Nobody wears that in October.'
+          : flag('cardiganStinks')
+            ? "The cardigan. It needs a wash: soap, water, and somewhere out of the rain. Not a puddle."
+            : 'A beige knitted cardigan off the hooks in the passage. Buttons and all. It smells of the station: wet concrete, old smoke, and something worse.',
   },
   zipties: {
     name: 'zip ties',

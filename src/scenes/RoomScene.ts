@@ -109,7 +109,8 @@ export class RoomScene extends Phaser.Scene {
   private target = { x: 0, y: 0 };
   /** Waypoints still to walk after `target`, e.g. around a pillar. */
   private route: Point[] = [];
-  private props: { prop: Prop; img: Phaser.GameObjects.Image }[] = [];
+  /** `shown`: whether it was shown last frame (undefined before the first one). */
+  private props: { prop: Prop; img: Phaser.GameObjects.Image; shown?: boolean }[] = [];
   private wanderers: Wanderer[] = [];
   /** Props that move, run every frame. */
   private lives: Tick[] = [];
@@ -493,7 +494,7 @@ export class RoomScene extends Phaser.Scene {
       return;
     }
 
-    if (h.fade?.when() && (action === 'use' || (action === 'item' && item === h.fade.item))) {
+    if (h.fade?.when() && ((action === 'use' && !h.fade.dragOnly) || (action === 'item' && item === h.fade.item))) {
       this.fadeTo(h.fade);
       return;
     }
@@ -567,14 +568,58 @@ export class RoomScene extends Phaser.Scene {
     this.hideHints();
     this.setInventory(false);
     this.speechUntil = 0;
-    const cam = this.cameras.main;
-    cam.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+    f.start?.();
+    this.refreshPanel();
+    this.updateSentence();
+    if (f.startLine) this.say(f.startLine);
+    const done = () => {
       f.then?.();
       state.room = f.to ?? this.room.id;
       save();
       this.scene.restart({ spawn: f.at, face: f.face, message: f.line, slow: true } satisfies SceneData);
+    };
+    this.time.delayedCall(f.wait ?? 0, () => {
+      if (!f.card) {
+        const cam = this.cameras.main;
+        cam.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, done);
+        cam.fadeOut(500, 0, 0, 0);
+        return;
+      }
+      // To black, with a card on it ("Five minutes later"), then on.
+      this.speechUntil = 0;
+      const black = this.add.rectangle(0, 0, STAGE_W, STAGE_H, 0x000000).setOrigin(0).setDepth(2000).setAlpha(0);
+      const card = this.text(STAGE_W / 2, STAGE_H / 2, f.card, 16, COLORS.speech).setOrigin(0.5).setDepth(2001).setAlpha(0);
+      this.tweens.chain({
+        tweens: [
+          { targets: black, alpha: 1, duration: 600 },
+          { targets: card, alpha: 1, duration: 400 },
+          { targets: card, alpha: 1, duration: 1400 },
+          { targets: card, alpha: 0, duration: 400 },
+        ],
+        onComplete: done,
+      });
     });
-    cam.fadeOut(500, 0, 0, 0);
+  }
+
+  /** A prop that has just appeared flies to its place from `flyFrom`, tumbling (e.g. blown off a fan). */
+  private flyIn({ prop, img }: { prop: Prop; img: Phaser.GameObjects.Image }): void {
+    const [fx, fy] = prop.flyFrom!;
+    const w = img.width / RENDER_SCALE;
+    const h = img.height / RENDER_SCALE;
+    img.setOrigin(0.5).setPosition(fx, fy).setAngle(0).setScale(1.6 / RENDER_SCALE);
+    const t = { u: 0 };
+    this.tweens.add({
+      targets: t,
+      u: 1,
+      duration: 700,
+      ease: 'Quad.In',
+      onUpdate: () => {
+        const u = t.u;
+        img.setPosition(fx + (prop.x + w / 2 - fx) * u, fy + (prop.y + h / 2 - fy) * u - Math.sin(u * Math.PI) * 18);
+        img.setAngle(u * 400).setScale((1.6 - 0.6 * u) / RENDER_SCALE);
+      },
+      onComplete: () => img.setOrigin(0).setPosition(prop.x, prop.y).setAngle(0).setScale(1 / RENDER_SCALE),
+    });
   }
 
   private goToRoom(to: string, at: Point, quick = false, ride?: SceneData['ride'], zoom?: Pick<Exit, 'zoomIn' | 'zoomOut'>): void {
@@ -1052,8 +1097,12 @@ export class RoomScene extends Phaser.Scene {
       }
     }
 
-    for (const { prop, img } of this.props) {
-      img.setVisible(!prop.visible || prop.visible());
+    for (const p of this.props) {
+      const { prop, img } = p;
+      const shown = !prop.visible || prop.visible();
+      if (shown && p.shown === false && prop.flyFrom) this.flyIn(p);
+      p.shown = shown;
+      img.setVisible(shown);
       if (prop.spin) img.rotation = ((time / 1000) * prop.spin * Math.PI * 2) % (Math.PI * 2);
     }
     const parkedHere = !!this.room.bike?.here() && !this.mounted;

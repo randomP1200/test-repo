@@ -55,6 +55,16 @@ export interface Fade {
   when: () => boolean;
   /** Dragging this item onto the hotspot also does it. */
   item?: string;
+  /** Only by dragging `item` onto it, not by a double tap. */
+  dragOnly?: boolean;
+  /** Runs straight away, before the fade, e.g. something appears that the player watches for a moment. */
+  start?: () => void;
+  /** Said straight away, before the fade. */
+  startLine?: string;
+  /** How long to watch before the fade, in ms. */
+  wait?: number;
+  /** Shown on the black screen, e.g. "Five minutes later". */
+  card?: string;
   then?: () => void;
   /** The room to fade back in to; this one if left out. */
   to?: string;
@@ -170,6 +180,8 @@ export interface Prop {
   obstacle?: Rect;
   /** Turns round its middle this many times a second, e.g. a fan: a square picture, centred on the hub. */
   spin?: number;
+  /** When it appears while the player is in the room, it flies here from this point (its middle), tumbling. */
+  flyFrom?: Point;
   /** Brings the picture to life by switching between more pictures of the same size (src/scenes/life.ts). */
   life?: Life;
 }

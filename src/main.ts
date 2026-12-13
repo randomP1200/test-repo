@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { STAGE_W, STAGE_H, RENDER_SCALE } from './config';
-import { hadSave, state } from './state';
+import { give, hadSave, save, setFlag, state } from './state';
 import { IntroScene } from './scenes/IntroScene';
 import { RoomScene } from './scenes/RoomScene';
 import { DialogueScene } from './scenes/DialogueScene';
@@ -12,6 +12,10 @@ import { ChatScene } from './scenes/ChatScene';
 const params = new URLSearchParams(location.search);
 const jump = params.get('room');
 if (jump) state.room = jump;
+// For trying out puzzles the story doesn't reach yet: ?give=cardigan,zipties&flags=cardiganWet
+for (const item of params.get('give')?.split(',') ?? []) give(item);
+for (const f of params.get('flags')?.split(',') ?? []) setFlag(f);
+if (params.has('give') || params.has('flags')) save();
 const intro = (!hadSave && !jump) || params.has('intro');
 const rest = [DialogueScene, DeliveryScene, ChatScene];
 

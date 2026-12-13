@@ -86,9 +86,11 @@ export interface Step {
   offTo?: Point;
   /**
    * Then stands still and glides here over `ms`, like riding an escalator: no walking, and he
-   * grows or shrinks with the room's perspective on the way.
+   * grows or shrinks with the room's perspective on the way, or, with `height`, to that height
+   * (for a slope that isn't the room's floor, like the escalator itself). `ease` is a Phaser ease,
+   * 'Quad.easeOut' by default: slowing down as he goes away; 'Quad.easeIn' speeds up coming closer.
    */
-  glide?: { to: Point; ms: number };
+  glide?: { to: Point; ms: number; height?: number; ease?: string };
   /** Then fades out and on, like a hotspot's `fade`; the act ends here. */
   fade?: Fade;
   /** Then plays a full-screen scene and cuts to another room, like a hotspot's `cutscene`; the act ends here. */

@@ -491,6 +491,32 @@ const toriAtrium: Room = {
   hotspots: [],
 };
 
+// The same atrium from the top of the up escalator, just right of the down one, painted from a photo
+// (concept-art/malmintori-atrium-up.jpg): the fountain in clear view this time, under its clock in
+// front of the doors. The cutscene the other way: coming in through the main doors from the front,
+// the player walks round the fountain to the bottom of the escalator, rides up towards the camera and
+// out of the bottom of the picture, and the game cuts to the passage. Measured on the painting: the
+// doors (about 2.3 m) are 43 px high at y 88, and the people sitting on the fountain agree; on the
+// escalator, someone a few steps from the top is about 92 px tall with their feet at y 266.
+const toriUp: Room = {
+  id: 'toriUp',
+  name: 'Malmintori',
+  background: 'tori-up',
+  walk: { left: 150, right: 450, top: 90, bottom: 268 },
+  perspective: { horizon: -38, scale: 0.27 },
+  spawn: [365, 96],
+  onEnter: {
+    when: () => true,
+    steps: [
+      { offTo: [378, 158] },
+      { offTo: [325, 192] },
+      { glide: { to: [322, 400], height: 146, ease: 'Quad.easeIn', ms: 3400 } },
+      { fade: { when: () => true, to: 'passage', at: [370, 156] } },
+    ],
+  },
+  hotspots: [],
+};
+
 // The front of the Malmintori shopping centre, painted from a photo. The way back to the
 // station is through the entrance. The three guys by the doors are separate pictures, shrunk
 // to match the doors: one smokes, one drinks, one can't keep still.
@@ -551,9 +577,9 @@ const malmintori: Room = {
       use: "The letters are bigger than me. And they're bolted on. I checked once. Don't ask.",
     },
     {
-      // Through the shopping centre and up the passage: the way back to the station.
+      // Through the shopping centre (toriUp: up the escalator) and up the passage: the way back to the station.
       id: 'doors', name: 'Malmintori entrance', area: [196, 140, 244, 64], stand: [370, 210],
-      exit: { to: 'passage', at: [370, 156] },
+      exit: { to: 'toriUp', at: [365, 96] },
       look: 'Through Malmintori and up the passage to the station.',
     },
     {
@@ -2257,5 +2283,5 @@ const roof: Room = {
 };
 
 export const ROOMS: Record<string, Room> = {
-  tube, stairs, asema, passage, toriAtrium, malmintori, square, novaLobby, novaHallway, novaHall, novaToilet, novaStairs, roof, makalu, piritori, vaasankatu, bouncer, iltakoulu,
+  tube, stairs, asema, passage, toriAtrium, toriUp, malmintori, square, novaLobby, novaHallway, novaHall, novaToilet, novaStairs, roof, makalu, piritori, vaasankatu, bouncer, iltakoulu,
 };

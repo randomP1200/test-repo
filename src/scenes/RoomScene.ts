@@ -103,6 +103,8 @@ export class RoomScene extends Phaser.Scene {
   private riding: Riding | null = null;
   /** Unlocking or riding the bike: taps and drags are ignored. */
   private busy = false;
+  /** While riding an escalator with a `glide` that sets his height: how tall he is right now. */
+  private glideHeight: (() => number) | null = null;
   /** Playing a hotspot's `act`: the player walks, but taps and drags are ignored. */
   private acting = false;
   private nextSpray = 0;
@@ -171,6 +173,7 @@ export class RoomScene extends Phaser.Scene {
     this.mounted = false;
     this.riding = null;
     this.busy = false;
+    this.glideHeight = null;
     this.acting = false;
     this.nextSpray = 0;
     this.pose = null;
@@ -627,12 +630,19 @@ export class RoomScene extends Phaser.Scene {
         if (step.glide) {
           // Standing still on the escalator: busy keeps him from walking (or being sent anywhere) meanwhile.
           this.busy = true;
+          const ease = step.glide.ease ?? 'Quad.easeOut';
+          if (step.glide.height !== undefined) {
+            // His size follows the slope, not the floor, until the room changes.
+            const size = { h: this.heroHeight() };
+            this.glideHeight = () => size.h;
+            this.tweens.add({ targets: size, h: step.glide.height, duration: step.glide.ms, ease });
+          }
           this.tweens.add({
             targets: this.pos,
             x: step.glide.to[0],
             y: step.glide.to[1],
             duration: step.glide.ms,
-            ease: 'Quad.easeOut',
+            ease,
             onComplete: () => {
               this.target = { ...this.pos };
               this.busy = false;
@@ -1260,7 +1270,7 @@ export class RoomScene extends Phaser.Scene {
 
   /** How tall the hero is drawn where he stands: further away (higher up the floor) is smaller. */
   private heroHeight(): number {
-    return this.heightAt(this.pos.y);
+    return this.glideHeight?.() ?? this.heightAt(this.pos.y);
   }
 
   private heightAt(y: number): number {

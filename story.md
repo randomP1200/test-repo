@@ -551,6 +551,11 @@ Partly replaced by the orb and the staff: the pendant is now the first of three 
 
 - **Normandy:** Rouen and Fécamp, Rollo's lands.
 - **Champagne:** Troyes and the Templars, Clairvaux Abbey, the chalk cellars of Reims or Épernay (dark and atmospheric: puzzles with riddling racks and wine labels as codes).
+- **Champagne: the abbey of Hautvillers.** A setting in the game. A Benedictine abbey on the hillside above Épernay, founded around 650 (sources give 650 or 665). Dom Pérignon was its cellar master from 1668 until his death in 1715, and is buried in its church, Saint-Sindulphe. Today it belongs to Moët & Chandon, which uses it to welcome its most important guests. Loads of history to build on, and room for tunnels and secret doors.
+  - **A stolen relic.** In 841 a priest from Reims stole the body of Saint Helena from Rome and brought it to Hautvillers. The relic drew pilgrims, and their money bought the abbey land and vineyards. An abbey that got rich on a stolen relic suits a story about things that get lost and stolen. Helena was the mother of Emperor Constantine, a link to Constantinople and the Varangians at the end of the route. Moët & Chandon has rebuilt the abbey's Sainte-Hélène gate.
+  - **(suggestion) Tunnels and secret doors.** An old monks' tunnel from the abbey down into the chalk, our own invention, joining the cellars where the corkscrew could be. A secret door by Dom Pérignon's tomb, or behind the Sainte-Hélène gate.
+  - **(suggestion)** Keep today's owners and staff fictional, as with the Cité Immersive Viking, and leave the modern champagne brands out: the monk is history, the brands aren't ours.
+  - **Reference photos:** Wikimedia Commons has a category of freely licensed photos of the abbey church, Église Saint-Sindulphe (Hautvillers), good for getting the decoration and the vibe right.
 - **Burgundy:** the hill of Vergy, Cîteaux Abbey, the Clos de Vougeot vineyard.
 - **Belgium:** Trappist abbeys such as Orval.
 - **Cyprus: Foinikas.** An abandoned village near Paphos, its ruins on top of a cliff above the Asprokremmos reservoir. Local legend says the Knights Templar founded it. The evidence is thin, which suits a game about where history ends and legend begins. Puzzle: drain the water basin below the cliff, and a doorway to something appears at the bottom.

@@ -600,14 +600,27 @@ const gopnik: Dialogue = {
 };
 
 // The parking wardens on Piritori, ticketing a red Saab 900 convertible left half on the
-// pavement (story.md, act 1). She does the talking; he types in the plate. Once the player has
-// seen the bouncer's BMW on the crossing on Vaasankatu, he can tell her about it: the second way
-// into Iltakoulu. Their walk up there, and the bouncer storming out to argue, come next.
+// pavement (story.md, act 1). She does the talking; he types in the plate. They don't say much:
+// they sigh about the cars, until the player has asked the bouncer about the BMW on the crossing
+// on Vaasankatu (the bouncer dialogue, below). Then she'll talk, and he can tell her about it: the
+// second way into Iltakoulu. She walks up there once she's done with the Saab (the ticket scene
+// on Vaasankatu, src/data/rooms.ts).
+const SIGHS = [
+  ['Haaah...', 'Too many cars.'],
+  ['Too many bad drivers...'],
+  ['Haaah...', 'Half on the pavement. Every one of them.'],
+  ['Mm.', 'Too many cars. Not enough of us.'],
+];
+let sighs = 0;
+const sighTopics: DialogueChoice[] = [
+  { text: 'Rough night?', next: 'sigh' },
+  { text: "I'll let you get on with it.", next: 'bye' },
+];
 const wardenTopics: DialogueChoice[] = [
   { text: 'Is that your car?', once: true, next: 'yours' },
   { text: "That's a Saab 900 Turbo convertible. Do you know how rare those are?", once: true, next: 'rare' },
   { text: "Can't you let it off, just this once?", once: true, next: 'mercy' },
-  { text: "There's a BMW parked on the crossing up on Vaasankatu.", once: true, show: () => flag('sawBmw'), next: 'tip' },
+  { text: "There's a BMW parked on the crossing up on Vaasankatu.", once: true, next: 'tip' },
   { text: "I'll let you get on with it.", next: 'bye' },
 ];
 
@@ -615,13 +628,19 @@ const warden: Dialogue = {
   name: 'Parking warden',
   portrait: 'portrait-warden',
   start: () => {
+    if (flag('bouncerTicketed')) return 'done';
     if (flag('wardensTipped')) return 'tipped';
+    if (!flag('askedCar')) return 'sigh';
     const first = !flag('metWarden');
     setFlag('metWarden');
     return first ? 'first' : 'again';
   },
   nodes: {
-    first: { say: ["If it's yours, you're too late. It's in the system."], choices: wardenTopics },
+    // Before the BMW: she barely looks up from the Saab.
+    get sigh() {
+      return { say: SIGHS[sighs++ % SIGHS.length], choices: sighTopics };
+    },
+    first: { say: ['Haaah...', "If it's yours, you're too late. It's in the system."], choices: wardenTopics },
     again: { say: ['Still here?'], choices: wardenTopics },
     yours: { say: ['On my salary?', "And if it was mine, it wouldn't be parked half on the pavement."], choices: wardenTopics },
     rare: { say: ["Rare enough that you'd think the owner could find a parking space."], choices: wardenTopics },
@@ -633,10 +652,60 @@ const warden: Dialogue = {
       say: ['On the crossing, you say.', 'Wheels on the stripes?'],
       choices: [{ text: 'Front wheels. Right outside Iltakoulu.', next: 'tip2', then: () => setFlag('wardensTipped') }],
     },
-    tip2: { say: ['Now that is a crossing that needs keeping clear.', "We'll finish this one first. Then we'll go and have a look."], choices: [] },
+    tip2: { say: ['Now that is a crossing that needs keeping clear.', "Let me finish this one first. Then I'll go and have a look."], choices: [] },
     tipped: { say: ["The BMW's next. Right after this one."], choices: [] },
+    done: { say: ['Crossings are for walking.', 'Thank you for the tip.'], choices: [] },
     bye: { say: ['Mm-hm.'], choices: [] },
   },
 };
 
-export const DIALOGUES: Record<string, Dialogue> = { courier, beanie, roadie, gopnik, warden };
+// The bouncer in Iltakoulu's door on Vaasankatu (story.md, act 1). No ID, no entry. But he's
+// soaked and his cigarettes keep going out, which is what the umbrella and the zip ties are for
+// (src/data/items.ts), and the BMW on the crossing is his, from Vantaa, where you park where you
+// like. Asking him about it is what gets the wardens on Piritori talking.
+const bouncerTopics: DialogueChoice[] = [
+  { text: "It's in my other jacket. At home. In Malmi.", once: true, next: 'jacket' },
+  { text: "I'm twenty.", once: true, next: 'twenty' },
+  { text: "My mate's in there. Jomppe. He's buying.", once: true, next: 'mate' },
+  { text: 'Wet night.', once: true, next: 'wet', then: () => setFlag('bouncerWet') },
+  { text: 'Is that your BMW out there?', once: true, show: () => flag('sawBmw'), next: 'car', then: () => setFlag('askedCar') },
+  { text: "It's parked on the crossing, you know.", once: true, show: () => flag('askedCar'), next: 'crossing' },
+  { text: 'Never mind.', next: 'bye' },
+];
+
+const bouncer: Dialogue = {
+  name: 'Bouncer',
+  portrait: 'portrait-bouncer',
+  start: () => {
+    const first = !flag('metBouncer');
+    setFlag('metBouncer');
+    return first ? 'first' : 'again';
+  },
+  nodes: {
+    first: { say: ['ID.'], choices: bouncerTopics },
+    again: { say: ['ID.'], choices: bouncerTopics },
+    jacket: { say: ['Then so are you.'], choices: bouncerTopics },
+    twenty: { say: ["And I'm a ballerina.", 'ID.'], choices: bouncerTopics },
+    mate: { say: ["Everybody's mate is in there.", "Everybody's mate is buying.", 'ID.'], choices: bouncerTopics },
+    wet: {
+      say: [
+        'Eight hours in this.',
+        "Third pack tonight. Can't get one past the second drag before the rain puts it out.",
+        "Give me an umbrella and I'd be a happy man.",
+        "I'm not a happy man.",
+      ],
+      choices: bouncerTopics,
+    },
+    car: {
+      say: ['Three-series. Tuned. Lowered. Two hundred and eighty horses.', 'Mine. Right there, where I can keep an eye on it.', "Don't lean on it."],
+      choices: bouncerTopics,
+    },
+    crossing: {
+      say: ["I'm from Vantaa.", 'In Vantaa you park where you like. And for free.', 'Nobody tickets me. Nobody ever has.'],
+      choices: bouncerTopics,
+    },
+    bye: { say: ['ID next time.'], choices: [] },
+  },
+};
+
+export const DIALOGUES: Record<string, Dialogue> = { courier, beanie, roadie, gopnik, warden, bouncer };

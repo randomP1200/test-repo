@@ -241,6 +241,8 @@ export interface Prop {
   flyFrom?: Point;
   /** Brings the picture to life by switching between more pictures of the same size (src/scenes/life.ts). */
   life?: Life;
+  /** How big it starts out against its picture's size, from its top-left corner, e.g. far off before it walks up. */
+  scale?: number;
 }
 
 /**
@@ -369,4 +371,11 @@ export interface DialogueChoice {
 export interface Item {
   name: string;
   look: Reaction;
+}
+
+/** Two items put together in the inventory, by dropping one on the other (either way round). */
+export interface Combine {
+  items: [string, string];
+  /** What happens: swap items, set flags. Returns what the player says. */
+  use: () => string;
 }

@@ -1,10 +1,17 @@
-import type { Item } from '../types';
-import { flag } from '../state';
+import type { Combine, Item } from '../types';
+import { flag, give, remove } from '../state';
 
 export const ITEMS: Record<string, Item> = {
   umbrella: {
     name: 'umbrella',
-    look: 'A black umbrella with a proper wooden handle. Three bent spokes and one torn panel. Still better than nothing.',
+    look: () =>
+      flag('bouncerWet')
+        ? "Three bent spokes and one torn panel. With something to splint the spokes and hold the panel together, it'd keep a bouncer dry."
+        : 'A black umbrella with a proper wooden handle. Three bent spokes and one torn panel. Still better than nothing.',
+  },
+  umbrellaFixed: {
+    name: 'fixed umbrella',
+    look: 'The umbrella, splinted and stitched with zip ties. Ugly as sin. Opens, stays open, keeps the rain off. A gift fit for a bouncer.',
   },
   phone: {
     name: "courier's phone",
@@ -54,3 +61,18 @@ export const ITEMS: Record<string, Item> = {
     look: "A whole sirloin from Spectrum, still in its packaging, frozen solid. Cold as a gravestone. Exactly what a swollen ankle wants.",
   },
 };
+
+// Dropping one item on another in the inventory (either way round).
+export const COMBINE: Combine[] = [
+  {
+    // The umbrella from the Malmi stairwell, fixed for the soaked bouncer at Iltakoulu (story.md, act 1).
+    // Only once he's said he'd give anything for one: before that, it's kept the rain off this far.
+    items: ['umbrella', 'zipties'],
+    use: () => {
+      if (!flag('bouncerWet')) return "I could fix it up with zip ties. But it's kept the worst of the rain off me this far. Why bother?";
+      remove('umbrella');
+      give('umbrellaFixed');
+      return 'A zip tie on every bent spoke, splinted straight, and a row of them stitching the torn panel shut. Ugly. But it holds.';
+    },
+  },
+];

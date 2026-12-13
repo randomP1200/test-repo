@@ -1005,8 +1005,9 @@ const piritori: Room = {
       look: "Somebody's rollator, standing in the rain with nobody anywhere near it. I don't want to know.",
       use: "Not mine to take. Whoever it belongs to needs it more than I do. Hopefully they're coming back for it.",
     },
-    // The parking wardens and the car they're ticketing (story.md, act 1). Telling her about the
-    // bouncer's BMW on the crossing is the second way into Iltakoulu (src/data/dialogues.ts).
+    // The parking wardens and the car they're ticketing (story.md, act 1). They only sigh about the
+    // cars until the player has asked the bouncer about his BMW; then telling her about it is the
+    // second way into Iltakoulu (src/data/dialogues.ts, and the ticket scene on Vaasankatu).
     {
       id: 'saab', name: 'red Saab', area: [498, 194, 142, 76], stand: [512, 228],
       look: "A cherry-red Saab 900 Turbo convertible, black soft top up against the rain, and a bonnet that goes on forever. My dream car. Somebody's left it half on the pavement, and the wardens are all over it.",
@@ -1016,9 +1017,11 @@ const piritori: Room = {
       id: 'warden2', name: 'warden in a cap', area: [439, 176, 28, 68], stand: [500, 238],
       look: "Her colleague, typing the Saab's number plate into his phone with one finger. Slowly. The car isn't going anywhere, and neither is he.",
       use: () =>
-        flag('wardensTipped')
-          ? '"A BMW on the crossing," he says, still typing. "We heard. We\'ll get there."'
-          : '"Busy night?" "Every night\'s busy," he says, without looking up. "People park like animals round here."',
+        flag('bouncerTicketed')
+          ? '"She got your BMW," he says, still typing. It might be a smile. It might be the cold.'
+          : flag('wardensTipped')
+            ? '"A BMW on the crossing," he says, still typing. "We heard. She\'ll get there."'
+            : '"Busy night?" A long sigh. "Too many cars. Too many bad drivers..." He doesn\'t look up.',
     },
     {
       id: 'warden', name: 'parking warden', area: [460, 188, 28, 74], stand: [500, 238],
@@ -1036,6 +1039,61 @@ const piritori: Room = {
 // crossing. The people from Piritori wander up here too.
 /** Iltakoulu's door on Vaasankatu, as much of it as the close-up of it (the bouncer room) shows. */
 const DOORWAY: Rect = [361, 108, 160, 67.5];
+
+// The BMW on the crossing (story.md, act 1), once the player has told the warden on Piritori about
+// it: she walks up from Piritori and photographs it, the bouncer storms down from the door to argue,
+// gets his ticket all the same, and cries. Nobody's minding the door. `ticket` is where that's got
+// to: 1 she's walking up, 2 photographing the car, 3 he's storming down, 4 yelling at her, 5 she
+// hands him the ticket, 6 she walks off, and he cries by his car from then on. The pictures are
+// painted at their size by the car; walking up, they start smaller (`scale`), further off.
+let ticket = 0;
+const ticketAct = {
+  when: () => flag('wardensTipped') && !flag('bouncerTicketed') && !flag('bouncerUmbrella'),
+  steps: [
+    {
+      walk: [300, 252] as Point,
+      face: -1 as const,
+      then: () => (ticket = 1),
+      move: [{ key: 'vaasa-warden-walk', to: [449, 144] as Point, scale: 1, ms: 6000 }],
+      line: 'Here she comes.',
+    },
+    { then: () => (ticket = 2), face: 1 as const, by: 'vaasa-warden', line: 'Front wheels on the crossing.' },
+    { by: 'vaasa-warden', line: 'Tsk. Tsk. Tsk.' },
+    { by: 'vaasa-bouncer', line: 'HEY!', shake: 150 },
+    {
+      then: () => (ticket = 3),
+      move: [{ key: 'vaasa-bouncer-storm', to: [376.25, 121] as Point, scale: 1, ms: 3400 }],
+      by: 'vaasa-bouncer-storm',
+      line: "HEY! That's MY car! I'm WORKING!",
+    },
+    { then: () => (ticket = 4), by: 'vaasa-bouncer-yell', line: 'I was right THERE! I could SEE it!' },
+    { by: 'vaasa-warden', line: 'Then you could see the crossing too.' },
+    { by: 'vaasa-bouncer-yell', line: 'You bike-riding communists!', shake: 250 },
+    {
+      by: 'vaasa-bouncer-yell',
+      line: "I'm a Vantaa citizen! I have the right to keep my car here like I want to. And for FREE!",
+      shake: 300,
+    },
+    { then: () => (ticket = 5), by: 'vaasa-warden-ticket', line: "Here's your ticket, sir. Eighty euros." },
+    { by: 'vaasa-warden-ticket', line: 'Have a nice evening.' },
+    {
+      then: () => {
+        ticket = 6;
+        setFlag('bouncerTicketed');
+      },
+      move: [{ key: 'vaasa-warden-walkl', to: [-69, 145.4] as Point, scale: 1.175, ms: 6500 }],
+      by: 'vaasa-bouncer-cry',
+      line: 'Eighty... euros...',
+    },
+    { by: 'vaasa-bouncer-cry', line: "In Vantaa it's FREE..." },
+    { by: 'vaasa-bouncer-cry', line: 'Hhh... hhhuuu... huuuuu...' },
+    { line: "And nobody's minding the door." },
+    {
+      walk: [424, 161] as Point,
+      fade: { when: () => true, then: () => (ticket = 0), to: 'iltakoulu', at: [565, 222] as Point, face: -1 as const, line: "In. Now, where's Jomppe?" },
+    },
+  ],
+};
 
 const vaasankatu: Room = {
   id: 'vaasankatu',
@@ -1055,9 +1113,39 @@ const vaasankatu: Room = {
     [214, 222, 16, 4], // the bollard the bike guy passes behind
     [168, 157, 22, 7], // the gopnik
   ],
+  onEnter: ticketAct,
   props: [
     { key: 'vaasa-car', x: 494, y: 154, baseline: 216 },
-    { key: 'vaasa-bouncer', x: 432, y: 131, baseline: 160 },
+    {
+      key: 'vaasa-bouncer', x: 432, y: 131, baseline: 160,
+      visible: () => ticket < 3 && !flag('bouncerTicketed') && !flag('bouncerUmbrella'),
+    },
+    // Under the fixed umbrella, smoking at last.
+    { key: 'vaasa-bouncer-umbrella', x: 430.8, y: 129.5, baseline: 160, visible: () => flag('bouncerUmbrella') },
+    // The ticket scene (ticketAct): the warden, and the bouncer by his car.
+    {
+      key: 'vaasa-warden-walk', x: -60.9, y: 146, baseline: 240, scale: 1.236, visible: () => ticket === 1,
+      life: { kind: 'loop', frames: ['vaasa-warden-walk2'], fps: 3.5, bob: 1 },
+    },
+    { key: 'vaasa-warden', x: 456.25, y: 144, baseline: 233, visible: () => ticket >= 2 && ticket <= 4 },
+    { key: 'vaasa-warden-ticket', x: 452, y: 144, baseline: 233, visible: () => ticket === 5 },
+    {
+      key: 'vaasa-warden-walkl', x: 449, y: 144, baseline: 245, visible: () => ticket === 6,
+      life: { kind: 'loop', frames: ['vaasa-warden-walkl2'], fps: 3.5, bob: 1 },
+    },
+    {
+      key: 'vaasa-bouncer-storm', x: 431, y: 131.8, baseline: 234, scale: 0.258, visible: () => ticket === 3,
+      life: { kind: 'loop', frames: ['vaasa-bouncer-storm2'], fps: 4, bob: 1.5 },
+    },
+    {
+      key: 'vaasa-bouncer-yell', x: 383, y: 121, baseline: 234, visible: () => ticket === 4 || ticket === 5,
+      life: { kind: 'loop', frames: [], fps: 1, jitter: 0.5 },
+    },
+    {
+      key: 'vaasa-bouncer-cry', x: 384, y: 121, baseline: 234, visible: () => flag('bouncerTicketed'),
+      obstacle: [400, 230, 28, 6],
+      life: { kind: 'loop', frames: ['vaasa-bouncer-cry2'], fps: 1.6 },
+    },
     { key: 'vaasa-bollard', x: 213, y: 182, baseline: 225 },
     // The gopnik from Malmintori, or somebody who squats just like him, in a red tracksuit this time:
     // out of the rain under the arcade across the street, in front of a lit shop window. The same
@@ -1120,7 +1208,18 @@ const vaasankatu: Room = {
       // The door and the bouncer in it: walking up to them zooms in on the close-up (the bouncer room).
       id: 'door', name: "Iltakoulu's door", area: [430, 122, 24, 40], stand: [424, 161],
       exit: { to: 'bouncer', at: [215, 246], zoomIn: DOORWAY },
-      look: "Iltakoulu's door, and the bouncer in it.",
+      look: () =>
+        flag('bouncerTicketed')
+          ? "Iltakoulu's door, and nobody in it."
+          : flag('bouncerUmbrella')
+            ? "Iltakoulu's door, and the bouncer in it, under my umbrella, looking at the street."
+            : "Iltakoulu's door, and the bouncer in it.",
+    },
+    {
+      id: 'cryingBouncer', name: 'bouncer', area: [392, 124, 44, 110], stand: [360, 250],
+      visible: () => flag('bouncerTicketed'),
+      look: 'All two hundred and ten centimetres of him, crying over an eighty-euro ticket in the rain. His cigarette\'s gone out again.',
+      use: '"You okay?" "Eighty euros," he sobs. "In Vantaa it\'s free."',
     },
     {
       id: 'car', name: 'black car', area: [494, 156, 146, 62], stand: [480, 234],
@@ -1161,7 +1260,10 @@ const bouncer: Room = {
     [256, 200, 118, 29], // the steps up to the door
     [396, 200, 244, 49], // the terrace tables and chairs
   ],
-  props: [{ key: 'door-bouncer', x: 287, y: 74, baseline: 204 }],
+  props: [
+    { key: 'door-bouncer', x: 287, y: 74, baseline: 204, visible: () => !flag('bouncerUmbrella') && !flag('bouncerTicketed') },
+    { key: 'door-bouncer-umbrella', x: 278.15, y: 67, baseline: 204, visible: () => flag('bouncerUmbrella') },
+  ],
   rain: {
     ground: [[0, 222, 640, 48]],
     // Off the front of the stone cornice: onto the pavement, and onto the steps in front of the door.
@@ -1204,17 +1306,58 @@ const bouncer: Room = {
       use: 'I try to squeeze past him. There\'s no squeezing past him. "ID."',
     },
     {
+      // In, once he's looking at the street under his umbrella, or crying by his car.
+      id: 'doorIn', name: "Iltakoulu's door", area: [272, 70, 88, 130], stand: [262, 240],
+      visible: () => flag('bouncerUmbrella') || flag('bouncerTicketed'),
+      exit: { to: 'iltakoulu', at: [565, 222] },
+      look: () =>
+        flag('bouncerTicketed')
+          ? 'Brown metal, a big window, warm light and noise. And nobody minding it.'
+          : 'Brown metal, a big window, warm light and noise. And him, not seeing me.',
+    },
+    {
       id: 'notices', name: 'notices', area: [276, 78, 21, 78], stand: [258, 240],
       look: 'Notices taped inside the side window: gig posters and opening hours, gone wavy in the damp.',
       use: "He's standing right next to them. I can read them some other time.",
     },
     {
       id: 'bouncer', name: 'bouncer', area: [294, 74, 54, 130], stand: [266, 240],
-      look: "Built like a fridge, soaked like a sponge, and as tall as the doorway he's filling. A dead cigarette droops off his lip: he's been trying to smoke out here all night. A car key hangs off his belt, its fob facing out. He wants people to see that.",
-      use: () => {
-        if (flag('askedBouncer')) return '"I\'m twenty." "And I\'m a ballerina. ID."';
-        setFlag('askedBouncer');
-        return '"ID." It\'s in my other jacket. At home. In Malmi. "Then so are you."';
+      visible: () => !flag('bouncerTicketed'),
+      look: () =>
+        flag('bouncerUmbrella')
+          ? "Under my umbrella, smoking at last, watching the street. For a long minute."
+          : "Built like a fridge, soaked like a sponge, and as tall as the doorway he's filling. A dead cigarette droops off his lip: he's been trying to smoke out here all night. A car key hangs off his belt, its fob facing out. He wants people to see that.",
+      talk: 'bouncer',
+      talkWhen: () => !flag('bouncerUmbrella'),
+      use: "He doesn't look at me. He's looking at the street. A long minute, he said.",
+      useItem: {
+        umbrella: "Three bent spokes and a torn panel? He'd laugh. Then he'd snap it over his knee. It needs fixing first.",
+        zipties: "Zip-tie the bouncer? I'd need a lot more zip ties. And a death wish.",
+        cash: "Seven fifty doesn't buy a bouncer. It doesn't even rent one.",
+      },
+      // The fixed umbrella (story.md, act 1): he can finally smoke, and doesn't see me walk in.
+      act: {
+        when: () => !flag('bouncerUmbrella'),
+        item: 'umbrellaFixed',
+        dragOnly: true,
+        steps: [
+          { line: 'Here. For you.' },
+          {
+            then: () => {
+              remove('umbrellaFixed');
+              setFlag('bouncerUmbrella');
+            },
+            by: 'door-bouncer-umbrella',
+            line: '...Cable ties?',
+          },
+          { line: 'Engineering.' },
+          { by: 'door-bouncer-umbrella', line: "First smoke all night that's stayed lit." },
+          { by: 'door-bouncer-umbrella', line: "I'm going to look at the street for a minute. A long minute." },
+          {
+            walk: [262, 240] as Point,
+            fade: { when: () => true, to: 'iltakoulu', at: [565, 222] as Point, face: -1 as const, line: "In. Now, where's Jomppe?" },
+          },
+        ],
       },
     },
     {
@@ -1235,8 +1378,8 @@ const bouncer: Room = {
 // the front door standing open on the right. No people yet. The stools are cut out of the painting so
 // the player can step in between them up to the counter. The doorway and the stools agree on the
 // hero's size; the tables at the back are painted a little big, so the perspective is a touch flatter
-// than the painting's to keep him from looking small next to them. The story doesn't get in here yet:
-// ?room=iltakoulu starts here.
+// than the painting's to keep him from looking small next to them. The player gets in past the bouncer,
+// with the fixed umbrella or the BMW's ticket; ?room=iltakoulu also starts here.
 const iltakoulu: Room = {
   id: 'iltakoulu',
   name: 'Iltakoulu',

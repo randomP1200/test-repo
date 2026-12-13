@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { STAGE_W, STAGE_H, ROOM_H, RENDER_SCALE } from '../config';
 import { ROOMS } from '../data/rooms';
-import { ITEMS } from '../data/items';
+import { ITEMS, COMBINE } from '../data/items';
 import { state, save, resetState, hadSave } from '../state';
 import type { Act, Exit, Fade, Hotspot, Point, Prop, Reaction, Rect, Ride, Room } from '../types';
 import { COLORS, FONT } from '../ui';
@@ -198,7 +198,7 @@ export class RoomScene extends Phaser.Scene {
       const img = this.add
         .image(prop.x, prop.y, `prop-${prop.key}`)
         .setOrigin(0)
-        .setScale(1 / RENDER_SCALE)
+        .setScale((prop.scale ?? 1) / RENDER_SCALE)
         .setDepth(prop.baseline !== undefined ? 10 + prop.baseline / 1000 : 2);
       // A spinning picture turns round its middle.
       if (prop.spin) img.setOrigin(0.5).setPosition(prop.x + img.displayWidth / 2, prop.y + img.displayHeight / 2);
@@ -1063,7 +1063,19 @@ export class RoomScene extends Phaser.Scene {
           const y = sy + this.panel.y;
           return p.worldX >= x && p.worldX <= x + w && p.worldY >= y && p.worldY <= y + h;
         });
-        if (other && other !== id) this.say("Those two don't go together.");
+        if (other && other !== id) {
+          const c = COMBINE.find((c) => c.items.includes(id) && c.items.includes(other));
+          if (!c) this.say("Those two don't go together.");
+          else {
+            // After the drag is done with this box: refreshing the panel destroys it.
+            this.time.delayedCall(0, () => {
+              const line = c.use();
+              save();
+              this.refreshPanel();
+              this.say(line);
+            });
+          }
+        }
       }
       this.updateSentence();
     });

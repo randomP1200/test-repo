@@ -624,6 +624,21 @@ export class RoomScene extends Phaser.Scene {
           this.openOverlay(step.cutscene.key, {}, step.cutscene.then);
           return;
         }
+        if (step.glide) {
+          // Standing still on the escalator: busy keeps him from walking (or being sent anywhere) meanwhile.
+          this.busy = true;
+          this.tweens.add({
+            targets: this.pos,
+            x: step.glide.to[0],
+            y: step.glide.to[1],
+            duration: step.glide.ms,
+            ease: 'Quad.easeOut',
+            onComplete: () => {
+              this.target = { ...this.pos };
+              this.busy = false;
+            },
+          });
+        }
         if (step.line) this.say(step.line, step.by);
         if (step.shake) this.cameras.main.shake(step.shake, 0.006);
         for (const m of step.move ?? []) {
@@ -635,7 +650,7 @@ export class RoomScene extends Phaser.Scene {
           if (m.scale !== undefined) to.scale = m.scale / RENDER_SCALE;
           this.tweens.add({ targets: img, ...to, duration: m.ms });
         }
-        const moving = Math.max(0, ...(step.move ?? []).map((m) => m.ms));
+        const moving = Math.max(step.glide?.ms ?? 0, ...(step.move ?? []).map((m) => m.ms));
         const wait = step.wait ?? Math.max(moving, step.line ? 1800 + step.line.length * 55 : 0);
         this.time.delayedCall(wait, next);
       };

@@ -396,12 +396,13 @@ const passage: Room = {
     {
       id: 'farEnd', name: 'Malmintori', area: [336, 92, 62, 30], stand: [370, 152],
       visible: () => !courierInPassageTrolley(),
-      exit: { to: 'malmintori', at: [370, 210] },
+      // Down the escalator inside (toriAtrium), and out the front.
+      exit: { to: 'toriAtrium', at: [330, 335] },
       look: 'Down there: Malmintori. Shops, buses, and the kebab place.',
     },
     {
-      // With the courier in the trolley, the way down to Malmintori is a push. The next room,
-      // inside Malmintori, isn't built yet: the trolley breaks down out the front.
+      // With the courier in the trolley, the way down to Malmintori is a push. No escalator for the
+      // trolley: it goes down in the lift, off screen, and breaks down out the front.
       id: 'pushOn', name: 'Malmintori', area: [336, 92, 62, 30], stand: [126, 232],
       visible: courierInPassageTrolley,
       look: "Down there: Malmintori, and the way to his place. It's a push.",
@@ -460,6 +461,34 @@ const passage: Room = {
       look: 'Back to the station hall.',
     },
   ],
+};
+
+// Inside Malmintori, at the end of the passage: the top of the escalator down into the shopping
+// centre's two-storey atrium, painted from a photo (concept-art/malmintori-atrium.jpg): the café on
+// the far balcony, the flower stall, the main doors at the far end, and in the middle the fountain
+// that hasn't had water in years, with the clock on its pole and people sitting round it (painted
+// in). A cutscene, not a room to walk about in: the player walks in from behind the camera, rides the
+// escalator down, and the game cuts to the front of Malmintori, outside those doors. The escalator
+// runs down between its handrails to where they meet, about (240, 160); the right one is cut out
+// (tori-rail) so it passes in front of his legs on the way down. Measured on the painting: someone
+// standing a few steps down is about 118 px tall with their feet at y 168.
+const toriAtrium: Room = {
+  id: 'toriAtrium',
+  name: 'Malmintori',
+  background: 'tori-atrium',
+  walk: { left: 120, right: 300, top: 110, bottom: 268 },
+  perspective: { horizon: -22, scale: 0.621 },
+  spawn: [330, 335],
+  props: [{ key: 'tori-rail', x: 226, y: 75.5, baseline: 400 }],
+  onEnter: {
+    when: () => true,
+    steps: [
+      { offTo: [200, 300], face: -1 },
+      { glide: { to: [238, 168], ms: 3600 } },
+      { fade: { when: () => true, to: 'malmintori', at: [370, 210] } },
+    ],
+  },
+  hotspots: [],
 };
 
 // The front of the Malmintori shopping centre, painted from a photo. The way back to the
@@ -2228,5 +2257,5 @@ const roof: Room = {
 };
 
 export const ROOMS: Record<string, Room> = {
-  tube, stairs, asema, passage, malmintori, square, novaLobby, novaHallway, novaHall, novaToilet, novaStairs, roof, makalu, piritori, vaasankatu, bouncer, iltakoulu,
+  tube, stairs, asema, passage, toriAtrium, malmintori, square, novaLobby, novaHallway, novaHall, novaToilet, novaStairs, roof, makalu, piritori, vaasankatu, bouncer, iltakoulu,
 };

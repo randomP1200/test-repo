@@ -84,6 +84,11 @@ export interface Step {
   pose?: string;
   /** Walks straight here first, even off the floor and out of the picture. */
   offTo?: Point;
+  /**
+   * Then stands still and glides here over `ms`, like riding an escalator: no walking, and he
+   * grows or shrinks with the room's perspective on the way.
+   */
+  glide?: { to: Point; ms: number };
   /** Then fades out and on, like a hotspot's `fade`; the act ends here. */
   fade?: Fade;
   /** Then plays a full-screen scene and cuts to another room, like a hotspot's `cutscene`; the act ends here. */

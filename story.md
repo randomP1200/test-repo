@@ -59,7 +59,12 @@ Suggestions:
 - **(suggestion) The kebab gag.** İskender Efendi is said to have come up with roasting the meat on a vertical spit in Bursa in the 1860s. In the game, his very first vertical spit was the rod. It has been turning meat for 150 years, and nobody knew what it was. Bursa was the Byzantine city of Prusa until 1326, so a rod from the Byzantine side, Varangian Guard times, ending up there is believable.
 - **(suggestion)** The kebab place is our own invention, not the real Kebapçı İskender, which the family still runs, since the hero steals their skewer.
 - **(suggestion) What the finished staff opens: the Lemminkäinen temple in Sipoo.** Harald Hardrada made his fortune in the emperor's Varangian Guard in Constantinople, then went home through Kyiv, where he married Yaroslav the Wise's daughter, and Novgorod, and sailed on to Sweden. The Viking sea route east ran along Finland's south coast, past Sipoo. So in the game, Ior Bock's treasure legend is true, but not the way he told it: the treasure is part of Harald's Byzantine hoard, hidden on the coast on his way home. And the pendant came out of a swamp a few kilometres from the lock it finally opens.
-- **Still open:** where the second and third keys are (candidates: Champagne or Orval, and Foinikas), what is inside the temple besides gold, and what the eavesdropper's group wants with it.
+- **(suggestion) Each piece comes from a different branch of his bloodline,** so the finished staff is literally his family tree. That's why it has to be exactly him.
+  - **The pendant:** Rollo and the Vikings.
+  - **The second key:** Richard the Justiciar, the Burgundian duke who fought Rollo at Chartres in 911. A signet ring, made to fit the same orb as the hammer after the peace. Hidden by Cistercian monks in Burgundy's wine country (Cîteaux, or the cellars of Clos de Vougeot), or at Orval with its legend of the ring and the trout.
+  - **The third key:** the counts of Troyes. A piece of Garnier's, who fell fighting the Normans in 925, kept by his widow Teutberge. Two hundred years later the Templars are recognised at Troyes (1129) and take it into their keeping, carry it to Cyprus when their headquarters move there, and hide it at Foinikas before the order is broken up. So the Templars are its keepers, not the hero's blood.
+  - **The rod:** Harald Hardrada and Yaroslav, the Varangians and Byzantium. It ends up in Bursa as the kebab skewer.
+- **Still open:** what the second and third keys look like and where exactly they are, what is inside the temple besides gold, and what the eavesdropper's group wants with it.
 
 ## Inventory items to remember
 
@@ -505,7 +510,7 @@ My family tree reaches back to Viking-age and medieval nobility. All of these ar
 - **Ragnar Lodbrok**, half legend.
 
 **Champagne**
-- **Counts of Troyes**, the city where the Knights Templar were officially recognised at a church council in 1129.
+- **Counts of Troyes**, the city where the Knights Templar were officially recognised at a church council in 1129. The counts in the tree are 9th and 10th century, two hundred years before the Templars: among them Eudes I (c. 829–871), Richard (c. 838–885) and his son **Garnier of Sens, count of Troyes** (c. 868–925). Garnier is said to have died in battle against the Normans in December 925, while Rollo was still ruling Normandy. His wife was **Teutberge** (c. 881–948).
 - **Counts of Bar-sur-Aube.** Clairvaux Abbey, founded by Bernard of Clairvaux, who wrote the Templars' rule, is right next to Bar-sur-Aube.
 - **Renaud, count of Reims.** Reims and Épernay have kilometres of chalk cellars under the champagne houses.
 

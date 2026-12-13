@@ -463,8 +463,8 @@ const passage: Room = {
   ],
 };
 
-// Inside Malmintori, at the end of the passage: the top of the escalator down into the shopping
-// centre's two-storey atrium, painted from a photo (concept-art/malmintori-atrium.jpg): the café on
+// Inside Malmintori, at the end of the passage: the top of the down escalator (on the right of the
+// atrium; the up one is on the left, past the lift: toriUp) into the shopping centre's two-storey atrium, painted from a photo (concept-art/malmintori-atrium.jpg): the café on
 // the far balcony, the flower stall, the main doors at the far end, and in the middle of the floor,
 // mostly seen through the escalator's glass side, the fountain that hasn't had water in years, with
 // the clock on its pole and people sitting round it (painted in). A cutscene, not a room to walk about in: the player walks in from behind the camera, rides the
@@ -491,26 +491,28 @@ const toriAtrium: Room = {
   hotspots: [],
 };
 
-// The same atrium from the top of the up escalator, just right of the down one, painted from a photo
-// (concept-art/malmintori-atrium-up.jpg): the fountain in clear view this time, under its clock in
-// front of the doors. The cutscene the other way: coming in through the main doors from the front,
-// the player walks round the fountain to the bottom of the escalator, rides up towards the camera and
-// out of the bottom of the picture, and the game cuts to the passage. Measured on the painting: the
-// doors (about 2.3 m) are 43 px high at y 88, and the people sitting on the fountain agree; on the
-// escalator, someone a few steps from the top is about 92 px tall with their feet at y 266.
+// The same atrium from the top of the up escalator, painted from a photo
+// (concept-art/malmintori-atrium-up.jpg). The two escalators are well apart: the down one on the
+// right (toriAtrium), the lift in the middle (its glass shaft at the right edge here), and the up one
+// on the left, with the stairs beside it. The fountain is in clear view from here, under its clock in
+// front of the doors, right of the middle. The cutscene the other way: coming in through the main
+// doors from the front, the player walks to the bottom of the escalator, just left of the fountain,
+// rides up towards the camera and out of the bottom of the picture, and the game cuts to the passage.
+// Measured on the painting: the doors (about 2.3 m) are 48 px high at y 92, and the people sitting on
+// the fountain agree; on the escalator, someone near the top is about 92 px tall with their feet at
+// y 266 (as in the photo).
 const toriUp: Room = {
   id: 'toriUp',
   name: 'Malmintori',
   background: 'tori-up',
   walk: { left: 150, right: 450, top: 90, bottom: 268 },
-  perspective: { horizon: -38, scale: 0.27 },
-  spawn: [365, 96],
+  perspective: { horizon: -46, scale: 0.27 },
+  spawn: [288, 94],
   onEnter: {
     when: () => true,
     steps: [
-      { offTo: [378, 158] },
-      { offTo: [325, 192] },
-      { glide: { to: [322, 400], height: 146, ease: 'Quad.easeIn', ms: 3400 } },
+      { offTo: [316, 118] },
+      { glide: { to: [318, 400], height: 135, ease: 'Quad.easeIn', ms: 3400 } },
       { fade: { when: () => true, to: 'passage', at: [370, 156] } },
     ],
   },
@@ -579,7 +581,7 @@ const malmintori: Room = {
     {
       // Through the shopping centre (toriUp: up the escalator) and up the passage: the way back to the station.
       id: 'doors', name: 'Malmintori entrance', area: [196, 140, 244, 64], stand: [370, 210],
-      exit: { to: 'toriUp', at: [365, 96] },
+      exit: { to: 'toriUp', at: [288, 94] },
       look: 'Through Malmintori and up the passage to the station.',
     },
     {

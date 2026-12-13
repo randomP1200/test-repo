@@ -65,6 +65,7 @@ export function queueGameAssets(load: Phaser.Loader.LoaderPlugin): void {
   load.image('ebike', asset('ebike.png'));
   // Looking at his phone: one picture at twice hero.png's resolution, for the close-up.
   load.image('hero-phone', asset('hero-phone.png'));
+  load.image('hero-shrug', asset('hero-shrug.png'));
   for (const r of Object.values(ROOMS)) {
     if (r.background) load.image(`bg-${r.background}`, asset(`${r.background}.jpg`));
     for (const p of r.props ?? []) {
@@ -145,7 +146,7 @@ export class RoomScene extends Phaser.Scene {
   private static tappedOnce = false; // hide the controls hint after the first tap
   private helpUi: Phaser.GameObjects.GameObject[] = [];
   /** The hero with his phone out, in place of the usual picture (the intro). */
-  private phonePose: Phaser.GameObjects.Image | null = null;
+  private pose: Phaser.GameObjects.Image | null = null;
   private buzzing = false;
 
   private initData: SceneData = {};
@@ -172,7 +173,7 @@ export class RoomScene extends Phaser.Scene {
     this.busy = false;
     this.acting = false;
     this.nextSpray = 0;
-    this.phonePose = null;
+    this.pose = null;
     this.buzzing = false;
   }
 
@@ -583,6 +584,10 @@ export class RoomScene extends Phaser.Scene {
     const steps = [...act.steps];
     const next = (): void => {
       const step = steps.shift();
+      if (this.pose) {
+        this.pose.destroy();
+        this.pose = null;
+      }
       if (!step) {
         this.acting = false;
         save();
@@ -590,6 +595,10 @@ export class RoomScene extends Phaser.Scene {
         return;
       }
       if (step.walk) this.walkTo(step.walk[0], step.walk[1]);
+      if (step.offTo) {
+        this.route = [];
+        this.target = { x: step.offTo[0], y: step.offTo[1] };
+      }
       const arrived = (): void => {
         if (this.route.length || Math.hypot(this.target.x - this.pos.x, this.target.y - this.pos.y) > 1) {
           this.time.delayedCall(80, arrived);
@@ -600,6 +609,15 @@ export class RoomScene extends Phaser.Scene {
         step.then?.();
         if (state.inventory.length !== before) this.refreshPanel();
         save();
+        if (step.pose) {
+          this.pose = this.add.image(0, 0, step.pose).setOrigin(0.5, 1 - (HERO_FOOT_PAD * 2) / 612);
+          this.drawPlayer();
+        }
+        if (step.fade) {
+          this.acting = false;
+          this.fadeTo(step.fade);
+          return;
+        }
         if (step.line) this.say(step.line, step.by);
         if (step.shake) this.cameras.main.shake(step.shake, 0.006);
         for (const m of step.move ?? []) {
@@ -858,7 +876,7 @@ export class RoomScene extends Phaser.Scene {
     buzz(3700);
     this.time.delayedCall(4500, () => {
       bzz.destroy();
-      this.phonePose = this.add.image(0, 0, 'hero-phone').setOrigin(0.5, 1 - (HERO_FOOT_PAD * 2) / 612);
+      this.pose = this.add.image(0, 0, 'hero-phone').setOrigin(0.5, 1 - (HERO_FOOT_PAD * 2) / 612);
       this.drawPlayer();
     });
     this.time.delayedCall(5000, () =>
@@ -874,8 +892,8 @@ export class RoomScene extends Phaser.Scene {
           this.openOverlay('chat', { chat: 'jomppe' });
           this.scene.get('chat').events.once('overlay-closed', () => {
             this.time.delayedCall(200, () => {
-              this.phonePose?.destroy();
-              this.phonePose = null;
+              this.pose?.destroy();
+              this.pose = null;
             });
             this.tweens.add({
               targets: view,
@@ -1223,7 +1241,7 @@ export class RoomScene extends Phaser.Scene {
     const h = this.heroHeight();
     const { x, y } = this.pos;
     const depth = 10 + y / 1000;
-    this.hero.setVisible(!this.mounted && !this.phonePose);
+    this.hero.setVisible(!this.mounted && !this.pose);
     this.rider.setVisible(this.mounted);
     if (this.mounted) {
       this.rider.setPosition(x, y).setScale(h / HERO_FIGURE_H).setFlipX(this.facing < 0).setDepth(depth);
@@ -1238,7 +1256,7 @@ export class RoomScene extends Phaser.Scene {
     // A buzzing phone in his pocket shakes him a little.
     const jx = this.buzzing ? (Math.random() - 0.5) * 1.2 : 0;
     this.hero.setPosition(x + jx, y).setScale(h / HERO_FIGURE_H).setFlipX(this.facing < 0).setDepth(depth);
-    this.phonePose?.setPosition(x, y).setScale(h / HERO_FIGURE_H / 2).setFlipX(this.facing < 0).setDepth(depth);
+    this.pose?.setPosition(x, y).setScale(h / HERO_FIGURE_H / 2).setFlipX(this.facing < 0).setDepth(depth);
     this.shadow.setPosition(x, y).setSize(h * 0.42, h * 0.07).setDepth(depth - 0.0001);
     if (this.moving) {
       if (!this.hero.anims.isPlaying) this.hero.play('walk');

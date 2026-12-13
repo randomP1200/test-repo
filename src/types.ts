@@ -80,6 +80,12 @@ export interface Step {
   move?: Move[];
   /** Shakes the screen for this many ms, e.g. at a crash. */
   shake?: number;
+  /** The player strikes this pose for the step: a picture the size of hero-phone.png, e.g. a shrug. */
+  pose?: string;
+  /** Walks straight here first, even off the floor and out of the picture. */
+  offTo?: Point;
+  /** Then fades out and on, like a hotspot's `fade`; the act ends here. */
+  fade?: Fade;
 }
 
 /** A prop sliding to a new place, fading or growing, in a step of an `Act`. */

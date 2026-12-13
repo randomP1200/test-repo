@@ -15,34 +15,57 @@ const trolleyInHall = (): boolean => !flag('gotTrolley');
 const courierSits = (): boolean => !flag('courierLoaded');
 const courierInPassageTrolley = (): boolean => flag('courierLoaded') && !flag('trolleyBroke');
 const courierAtTori = (): boolean => flag('trolleyBroke') && !flag('courierGone');
-// The ankle (story.md, step 9): zip-tied, he stands up by the empty trolley, says his
-// thanks and hobbles off home. `hobbling` is where that's got to: 0 standing, 1 on his way.
-let hobbling = 0;
+// The ankle (story.md, step 9), and the end of Malmi: zip-tied, the courier stands up by the
+// empty trolley, says his thanks and hobbles off home; the beanie guy decides they're after
+// him and climbs the wall to the roof like a gecko; the player shrugs and heads off for the
+// bus to Kallio. `ending` is where that's got to: 0 the courier standing, 1 the courier on
+// his way, 2 the beanie guy climbing.
+let ending = 0;
 const courierUp = (): boolean => flag('ankleTied') && !flag('courierGone');
+const beanie = (): boolean => !flag('beanieGone') && ending < 2;
 
 const ankleAct = {
-  when: courierUp,
+  when: () => flag('ankleTied') && !flag('beanieGone'),
   steps: [
-    { then: () => (hobbling = 0), by: 'tori-courier-hobble', line: "It's cold. That's actually... good." },
+    { then: () => (ending = 0), by: 'tori-courier-hobble', line: "It's cold. That's actually... good." },
     { by: 'tori-courier-hobble', line: 'My mum used to put frozen peas on things like this.' },
     { line: 'Peas. Say that to him, I dare you.', face: -1 as const },
-    { by: 'tori-flames', line: "You don't put peas on a man." },
+    { by: 'tori-flames-c', line: "You don't put peas on a man." },
     { by: 'tori-courier-hobble', line: 'Better. I can make it home from here. Slowly.' },
     { by: 'tori-courier-hobble', line: "The bike can wait till tomorrow. If it's still there." },
     { by: 'tori-courier-hobble', line: "Thanks. Really. And tomorrow I eat the sirloin. Best dinner I'll have had all month." },
+    // Off home, out through the bottom left corner.
     {
-      then: () => (hobbling = 1),
-      move: [{ key: 'tori-courier-go', to: [30, 167] as Point, ms: 3600 }],
-      by: 'tori-flames',
+      then: () => (ending = 1),
+      move: [{ key: 'tori-courier-go', to: [44, 182] as Point, scale: 1.08, ms: 3800 }],
+      by: 'tori-flames-c',
       line: 'Enjoy it, man. Vegetarian, me.',
     },
-    { move: [{ key: 'tori-courier-go', to: [-60, 167] as Point, ms: 3200 }], wait: 3300 },
+    { move: [{ key: 'tori-courier-go', to: [-70, 222] as Point, scale: 1.2, ms: 3000 }], wait: 3100 },
+    { by: 'tori-flames-c', line: "They're after me...", face: 1 as const },
+    { by: 'tori-flames-c', line: 'They want my PRECIOUS!', shake: 250 },
+    // Up the wall like a gecko, past the sign, and over the edge onto the roof.
+    { then: () => (ending = 2), move: [{ key: 'tori-climb', to: [282, -80] as Point, ms: 5200 }], wait: 5300 },
     {
       then: () => {
-        hobbling = 0;
+        ending = 0;
         setFlag('courierGone');
+        setFlag('beanieGone');
       },
+      pose: 'hero-shrug',
       line: "Right. The bus to Kallio. Jomppe's buying.",
+    },
+    // Off to the bus stop, out through the bottom right corner.
+    {
+      offTo: [700, 300] as Point,
+      fade: {
+        when: () => true,
+        card: 'The bus to Kallio',
+        to: 'piritori',
+        at: [505, 212] as Point,
+        face: -1 as const,
+        line: "Kallio. Iltakoulu's up on Vaasankatu.",
+      },
     },
   ],
 };
@@ -51,8 +74,8 @@ const ankleAct = {
  * The courier's e-bike stands outside Malmin Nova until the player rides it to Makalu,
  * and is back there once the deliveries are done.
  */
-/** The roadie stands outside Malmintori, except while he's off at Nova's liquor store collecting his royalties. */
-const roadieHere = (): boolean => !flag('roadieStorms') || flag('guardsGone');
+/** The roadie stands outside Malmintori until he storms off to Nova's liquor store: after that he's in a cell. */
+const roadieHere = (): boolean => !flag('roadieStorms');
 const bikeAtNova = (): boolean => !flag('bikeOut') || flag('deliveriesDone');
 const bikeAtMakalu = (): boolean => flag('bikeOut') && !flag('deliveriesDone');
 
@@ -465,7 +488,8 @@ const malmintori: Room = {
   ],
   props: [
     {
-      key: 'tori-gopnik', x: 224.1, y: 185.7, baseline: 230.5,
+      // Gone by the time the shop run's over: nobody saw him go.
+      key: 'tori-gopnik', x: 224.1, y: 185.7, baseline: 230.5, visible: () => !flag('shopRunDone'),
       life: { kind: 'smoke', drag: 'tori-gopnik-smoke', tip: [241.9, 214.5], mouth: [242.6, 196.6] },
     },
     // The broken-down trolley with the courier in it, at the far left.
@@ -476,17 +500,25 @@ const malmintori: Room = {
     },
     // Once he's out of it: the empty trolley, and him with the sirloin zip-tied to his ankle.
     { key: 'tori-trolley-empty', x: 44, y: 172, baseline: 247, visible: () => flag('ankleTied'), obstacle: [8, 206, 136, 42] },
-    { key: 'tori-courier-hobble', x: 118, y: 167, baseline: 253, visible: () => courierUp() && hobbling === 0 },
+    { key: 'tori-courier-hobble', x: 118, y: 167, baseline: 253, visible: () => courierUp() && ending === 0 },
     {
       key: 'tori-courier-go', x: 118, y: 167, baseline: 253,
-      visible: () => courierUp() && hobbling === 1,
+      visible: () => courierUp() && ending === 1,
       life: { kind: 'loop', frames: ['tori-courier-hobble2'], fps: 2.5, bob: 1 },
     },
     { key: 'tori-bomber', x: 259.4, y: 164.9, baseline: 230.5, visible: () => roadieHere(), life: { kind: 'sip', sip: 'tori-bomber-sip' } },
     {
       key: 'tori-flames', x: 292.7, y: 165.4, baseline: 230.5,
+      visible: () => !flag('cardiganGiven'),
       life: { kind: 'fidget', glances: ['tori-flames-l', 'tori-flames-r'] },
     },
+    // In the cardigan, once he has it.
+    {
+      key: 'tori-flames-c', x: 292.7, y: 165.4, baseline: 230.5,
+      visible: () => flag('cardiganGiven') && beanie(),
+      life: { kind: 'fidget', glances: ['tori-flames-l-c', 'tori-flames-r-c'] },
+    },
+    { key: 'tori-climb', x: 282, y: 168, baseline: 230.5, visible: () => ending === 2, life: { kind: 'loop', frames: ['tori-climb2'], fps: 4 } },
   ],
   rain: { ground: [[0, 205, 640, 65]] },
   onEnter: ankleAct,
@@ -529,6 +561,13 @@ const malmintori: Room = {
       },
     },
     {
+      // Only needed if the game was left between the shrug and the bus: the walk out again.
+      id: 'busStop', name: 'way to the bus stop', area: [560, 236, 80, 34], stand: [610, 258],
+      visible: () => flag('beanieGone'),
+      look: 'The bus stop is round the corner. Next stop, Kallio.',
+      fade: { when: () => true, card: 'The bus to Kallio', to: 'piritori', at: [505, 212], face: -1 },
+    },
+    {
       id: 'emptyTrolley', name: 'shopping trolley', area: [48, 176, 96, 70], stand: [166, 250],
       visible: () => flag('courierGone'),
       look: "Three wheels and no courier. Somebody from the station hall will come looking for it. Not me.",
@@ -546,6 +585,7 @@ const malmintori: Room = {
     },
     {
       id: 'gopnik', name: 'guy in a tracksuit', area: [224, 188, 34, 40], stand: [208, 232],
+      visible: () => !flag('shopRunDone'),
       look: "Full tracksuit, white sneakers, buzz cut, a cigarette cupped against the rain, and a perfect squat. A face like a quarry wall, and eyes like ice. Whatever he's seen, he isn't telling.",
       use: '"Добрый вечер." He nods, polite as anything, and looks straight through me.',
       talk: 'gopnik',
@@ -554,9 +594,7 @@ const malmintori: Room = {
       id: 'bomber', name: 'guy in a bomber jacket', area: [262, 164, 26, 64], stand: [258, 248],
       visible: () => roadieHere(),
       look: () =>
-        flag('guardsGone')
-          ? "Back from Nova, with a fresh scuff on his face to go with Tuesday's. He doesn't seem to mind."
-          : flag('heardBand')
+        flag('heardBand')
           ? "Fränk 16 & Ratapäälliköt's old roadie. Visibly drunk. No shop's allowed to serve him like that; I'd refuse him myself."
           : 'Long greasy hair, green bomber jacket, ripped jeans, and a can of the cheapest stuff there is. Smells like a Tuesday that never ended.',
       use: '"Alright?" He nods once. That\'s all I\'m getting.',
@@ -564,8 +602,12 @@ const malmintori: Room = {
       talk: 'roadie',
     },
     {
-      id: 'flames', name: 'shirtless guy', area: [293, 162, 26, 66], stand: [334, 232],
-      look: "Skin and bones, and pale as a ghost. No shirt, no shoes, flaming beanie and sport sunglasses. In this rain. And he keeps checking over his shoulder, like someone's after him.",
+      id: 'flames', name: 'guy in a flaming beanie', area: [293, 162, 26, 66], stand: [334, 232],
+      visible: () => !flag('beanieGone'),
+      look: () =>
+        flag('cardiganGiven')
+          ? 'Skin and bones in a beige cardigan, buttoned up to the neck. Flaming beanie, sport sunglasses, bare feet. Still checking over his shoulder.'
+          : "Skin and bones, and pale as a ghost. No shirt, no shoes, flaming beanie and sport sunglasses. In this rain. And he keeps checking over his shoulder, like someone's after him.",
       use: '"Where are your shoes?" "Sold \'em." He says it like it was a great deal.',
       talk: 'beanie',
       // Not much to say to each other until the courier needs something cold.
@@ -882,7 +924,7 @@ const KALLIO = {
 // Vaasanhalli on the left, the metro's round air vent in the middle, the metro entrance on the
 // right, and an old person's rollator abandoned in the foreground. Bleaker and dirtier than
 // Malmi. People shuffle round it like zombies: scenery with a line each (story.md, act 1).
-// The story doesn't get here yet; ?room=piritori starts here.
+// The bus from Malmi gets off here (the end of the Malmintori act); ?room=piritori also starts here.
 const piritori: Room = {
   id: 'piritori',
   name: 'Piritori',
@@ -1367,7 +1409,7 @@ const scuffleAct = {
       by: 'nova-carry',
       line: 'This is police brutality!',
     },
-    { move: [{ key: 'nova-carry', to: [-150, 85] as Point, ms: 2400 }], by: 'nova-carry', line: "We're not the police, sir." },
+    { move: [{ key: 'nova-carry', to: [-150, 85] as Point, ms: 2400 }], by: 'nova-carry', line: "We're not the police, sir. They're waiting outside." },
     { move: [{ key: 'nova-carry', to: [-260, 85] as Point, ms: 2200 }], by: [40, 120] as Point, line: 'I want my CRATE!' },
     {
       then: () => {

@@ -479,7 +479,6 @@ const roadieTopics: DialogueChoice[] = [
     show: () => flag('heardBand') && flag('sawPoster') && flag('guardStopped') && !flag('roadieStorms'),
     next: 'reunion',
   },
-  { text: 'How did you get out of the zip ties?', once: true, show: () => flag('guardsGone'), next: 'zipTies' },
   { text: 'See you.', next: 'bye' },
 ];
 
@@ -489,10 +488,6 @@ const roadie: Dialogue = {
   start: () => {
     const first = !flag('metRoadie');
     setFlag('metRoadie');
-    if (flag('guardsGone') && !flag('roadieBack')) {
-      setFlag('roadieBack');
-      return 'back';
-    }
     return first ? 'first' : 'again';
   },
   nodes: {
@@ -524,27 +519,6 @@ const roadie: Dialogue = {
       ],
     },
     iWill: { say: ['I will.', 'Hold my can.', '...No. I need it.'], choices: [] },
-    // Back outside Malmintori after the guards carried him off.
-    back: {
-      say: [
-        'They said I\'ve had enough. In a liquor store.',
-        "What's a liquor store for?",
-      ],
-      choices: [
-        {
-          text: "It's the law. They can't sell to someone who's had too much.",
-          next: 'whereThen',
-        },
-      ],
-    },
-    whereThen: { say: ['Then where am I supposed to get more?'], choices: roadieTopics },
-    zipTies: {
-      say: [
-        'They cut me loose at the door. Said I\'m banned from Nova. For a week.',
-        "Third time this month. They're getting quicker, I'll give them that.",
-      ],
-      choices: roadieTopics,
-    },
     again: { say: ['You again.'], choices: roadieTopics },
     juice: {
       say: [

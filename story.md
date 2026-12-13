@@ -14,7 +14,9 @@ The story starts in Malmi, moves around Helsinki and the surrounding areas, then
 
 ## Characters
 
-- **The main character.** Loosely me. 20 years old, lives in Malmi, works at a liquor store and lives from paycheck to paycheck. Payday is Friday. Rides a mountain bike. Name not decided.
+- **The main character.** Loosely me. 20 years old, lives in Malmi, works at a liquor store and lives from paycheck to paycheck. Payday is Friday. Rides a mountain bike.
+  - **His name is Eero** (decided), after me. Eero is the Finnish form of Erik (Old Norse *Eiríkr*, "sole ruler" or "ever ruler"), a Viking name, which suits a Finn who turns out to descend from Rollo.
+  - **(suggestion)** The names aren't actually related (Rollo is Old Norse *Hrólfr*, "famous wolf"), but Frans, the Norwegian professor, could make the joke on the cruise when he sees something of Rollo in him: "Eero. Erik. And Rollo. You see? E-RO. It's all in the name." It isn't, and Eero says so.
   - His job is why he knows about beer and wine, which comes in handy later (Trappist beers, Champagne, Burgundy). I worked at a liquor store for about ten years, so this part is true to life.
 - **Veijon Viini ja Kalja.** The liquor store in Malmi where he works. In the game's world, alcohol is sold on a free market, not by a state monopoly. **(suggestion)** The owner, Veijo, is a character too.
 - **The friend, Frank.** (Was "Jomppe", a placeholder from the start.) Plays in **Kiviröykkiö** ("the cairn", literally "the heap of stones"), a doom metal band (decided; our own invention). His band has landed a gig as the warm-up act for a bigger band, and record company people are supposed to be in the crowd.
@@ -25,7 +27,7 @@ The story starts in Malmi, moves around Helsinki and the surrounding areas, then
   - **François**, a monk at Hautvillers. The abbey has had no monks since the Revolution (Moët & Chandon owns it now), so he's a brother in a flashback to Dom Pérignon's day, the ghost of one, or a present-day brother of the secret society in a habit.
   - **Francis**, one of the American tourists on the cruise.
   - **(suggestion)** The rule for the gag, Kaurismäki-deadpan: nobody ever remarks on it. At most, one look from the hero, very late in the game.
-  - **(suggestion)** In the film the one man who isn't a Frank is called Pekka. The hero's name isn't decided yet.
+  - Eero is the one who isn't a Frank, like Pekka in the film.
 - **The bigger band.** A metal band, the headliners. Missing: nobody has heard from them in a day. Lost in Sipoonkorpi while shooting an album cover.
 - **The bassist.** The bigger band's bassist. Eats a mushroom in the forest and zooms off into a swamp.
 - **The professor.** An archaeologist with a stetson and a whip. She is murdered and dies in the main character's arms after telling him something important.
@@ -611,7 +613,7 @@ Partly replaced by the orb and the staff: the pendant is now the first of three 
 
 1. ~~Tone~~ Decided: mostly a dark historical mystery with glimpses of comedy.
 2. Partly answered: the pendant is the first of three keys to the orb, which becomes a staff (see the orb and the staff). What the finished staff opens is still open.
-3. The main character's name. (Decided so far: 20 years old, works at a liquor store, lives in Malmi.)
+3. ~~The main character's name.~~ Answered: Eero (see Characters).
 4. Partly answered: the gig is Kiviröykkiö's big chance in front of record company people. What does the main character himself get out of it?
 5. Who is the mysterious figure, and what do they want?
 6. Which countries and places abroad?

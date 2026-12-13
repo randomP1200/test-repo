@@ -44,8 +44,12 @@ export class DialogueScene extends Phaser.Scene {
     super('dialogue');
   }
 
-  init(data: { id: string }): void {
+  private node?: string;
+
+  /** `node`: start there instead of at the dialogue's `start`, e.g. when handed an item. */
+  init(data: { id: string; node?: string }): void {
     this.id = data.id;
+    this.node = data.node;
     this.dlg = DIALOGUES[data.id];
     this.choiceObjects = [];
     this.lines = [];
@@ -82,7 +86,7 @@ export class DialogueScene extends Phaser.Scene {
     });
 
     cam.fadeIn(150, 0, 0, 0);
-    const start = typeof this.dlg.start === 'function' ? this.dlg.start() : this.dlg.start;
+    const start = this.node ?? (typeof this.dlg.start === 'function' ? this.dlg.start() : this.dlg.start);
     this.goto(start);
   }
 

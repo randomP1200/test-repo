@@ -496,6 +496,12 @@ export class RoomScene extends Phaser.Scene {
       return;
     }
 
+    if (action === 'item' && item && h.talk && h.itemTalk?.[item] && (!h.talkWhen || h.talkWhen())) {
+      const node = h.itemTalk[item];
+      this.openOverlay('dialogue', { id: h.talk, node: typeof node === 'function' ? node() : node });
+      return;
+    }
+
     if (action === 'item' && item) {
       reaction = h.useItem?.[item] ?? `I don't think the ${ITEMS[item].name} works on the ${h.name}.`;
     } else if (h.exit) {
@@ -888,7 +894,8 @@ export class RoomScene extends Phaser.Scene {
     box.setInteractive({ useHandCursor: true, draggable: true });
     box.on('pointerup', (p: Phaser.Input.Pointer) => {
       if (this.dragItem || Math.hypot(p.upX - p.downX, p.upY - p.downY) > 12) return;
-      this.say(ITEMS[id].look);
+      const look = ITEMS[id].look;
+      this.say(typeof look === 'function' ? look() : look);
     });
     box.on('dragstart', (p: Phaser.Input.Pointer) => {
       this.dragItem = id;

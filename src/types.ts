@@ -26,6 +26,11 @@ export interface Hotspot {
   talkWhen?: () => boolean;
   /** Dragging an inventory item onto this hotspot, keyed by item id. */
   useItem?: Record<string, Reaction>;
+  /**
+   * With `talk`: dragging one of these items onto them opens the conversation at this node
+   * instead (keyed by item id), e.g. handing someone the thing they asked for.
+   */
+  itemTalk?: Record<string, string | (() => string)>;
   /** Tapping this hotspot walks the player out to another room. */
   exit?: Exit;
   /**
@@ -282,5 +287,5 @@ export interface DialogueChoice {
 
 export interface Item {
   name: string;
-  look: string;
+  look: Reaction;
 }

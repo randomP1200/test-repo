@@ -244,6 +244,7 @@ const asema: Room = {
       id: 'slush', name: 'slush', area: [344, 190, 78, 16], stand: [380, 214],
       look: "Slush, and it's only October. Somebody's tracked winter in early.",
       use: () => (flag('needCold') ? "Cold, yes. But you can't wrap slush round an ankle, and it's half cigarette ends." : "I'm not touching that."),
+      useItem: { cardigan: "Wash it in slush? It'd come out greyer, colder, and still smelling of the tube." },
     },
     {
       id: 'trolley', name: 'shopping trolley', area: [14, 178, 84, 76], stand: [108, 250],
@@ -298,6 +299,8 @@ const passage: Room = {
         lean: ['passage-courier-pain-b1', 'passage-courier-pain', 'passage-courier-pain-f1', 'passage-courier-pain-f2', 'passage-courier-pain-f3'],
       },
     },
+    // The hooks without the cardigan, once the player has taken it.
+    { key: 'passage-hooks', x: 423, y: 88, visible: () => flag('gotCardigan') },
     // In the trolley, hugging his bag, ready to be pushed down to Malmintori.
     { key: 'passage-trolley', x: 133, y: 109.5, baseline: 223, visible: courierInPassageTrolley, obstacle: [134, 196, 112, 26] },
   ],
@@ -325,8 +328,17 @@ const passage: Room = {
     },
     {
       id: 'clothes', name: 'clothes on hooks', area: [418, 92, 42, 62], stand: [405, 200],
-      look: 'Coats and shirts on hooks. A lost-and-found that nobody runs.',
-      use: 'None of it is my size, my style, or dry.',
+      look: () =>
+        flag('beanieCold') && !flag('gotCardigan')
+          ? "Coats and shirts on hooks. That cardigan: not my size. Might be his. It's got buttons."
+          : 'Coats and shirts on hooks. A lost-and-found that nobody runs.',
+      use: () => {
+        if (flag('gotCardigan')) return 'The rest is worse. The cardigan was the pick of the bunch.';
+        if (!flag('beanieCold')) return 'None of it is my size, my style, or dry.';
+        give('cardigan');
+        setFlag('gotCardigan');
+        return "A lost-and-found that nobody runs. So it's found. One cardigan, with buttons. Respectable.";
+      },
     },
     {
       id: 'bin', name: 'rubbish bin', area: [424, 158, 48, 68], stand: [420, 236],
@@ -485,6 +497,7 @@ const malmintori: Room = {
       talk: 'beanie',
       // Not much to say to each other until the courier needs something cold.
       talkWhen: () => flag('needCold'),
+      itemTalk: { cardigan: () => (flag('cardiganStinks') ? 'washIt' : 'cardigan') },
     },
   ],
 };

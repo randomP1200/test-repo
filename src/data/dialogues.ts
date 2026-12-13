@@ -291,6 +291,8 @@ const beanieTopics: DialogueChoice[] = [
   { text: 'What are you doing out here?', once: true, next: 'business', then: () => setFlag('beanieBusiness') },
   { text: 'Could you get me something, then?', once: true, show: () => flag('beanieBusiness') && !flag('needCold'), next: 'anything' },
   { text: 'My friend in the trolley needs something for his ankle.', once: true, show: () => flag('needCold'), next: 'magic' },
+  { text: "I've got you a top.", show: () => has('cardigan') && !flag('cardiganStinks'), next: 'cardigan' },
+  { text: 'About the cardigan.', show: () => has('cardigan') && flag('cardiganStinks'), next: 'washIt' },
   { text: 'See you around.', next: 'bye' },
 ];
 
@@ -356,6 +358,23 @@ const beanie: Dialogue = {
       ],
       choices: beanieTopics,
     },
+    // ---- the top: the cardigan off the hooks in the passage
+    cardigan: {
+      say: ['A cardigan. Buttons and everything. Respectable.', "Let's have a look at it.", 'Oh, no. No, no, no. That smells like the tube.'],
+      choices: [{ text: "It's from the tube.", next: 'standards', then: () => setFlag('cardiganStinks') }],
+    },
+    standards: {
+      say: [
+        "I'm walking into a food shop, man. I've got standards. Low ones, but I've got them.",
+        'They smell me before they see me, and then they watch me. Wash it.',
+      ],
+      choices: [{ text: 'Wash it where?', next: 'washWhere' }],
+    },
+    washWhere: {
+      say: ["Not my department. Somewhere with soap and water.", 'This whole town is wet. How hard can it be?'],
+      choices: [],
+    },
+    washIt: { say: ["Smells the same from here. Wash it. Then we talk."], choices: [] },
     bye: { say: ['Not if I see you first.'], choices: [] },
   },
 };

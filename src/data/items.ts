@@ -1,4 +1,5 @@
 import type { Item } from '../types';
+import { flag } from '../state';
 
 export const ITEMS: Record<string, Item> = {
   umbrella: {
@@ -20,6 +21,13 @@ export const ITEMS: Record<string, Item> = {
   cash: {
     name: '7,50 €',
     look: "Seven euros fifty. Enough for the bus to Kallio and back. The beer's on my friend.",
+  },
+  cardigan: {
+    name: 'cardigan',
+    look: () =>
+      flag('cardiganStinks')
+        ? "The cardigan. It needs a wash: soap, water, and somewhere out of the rain. Not a puddle."
+        : 'A beige knitted cardigan off the hooks in the passage. Buttons and all. It smells of the station: wet concrete, old smoke, and something worse.',
   },
   trolley: {
     name: 'shopping trolley',

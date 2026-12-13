@@ -1249,7 +1249,7 @@ const iltakoulu: Room = {
 
 // The top landing of the back stairwell in Malmin Nova, just below the roof. Not painted
 // from a photo: white block walls, a grey concrete floor, the stairs going down on the left,
-// an electrical cabinet hanging open, a tool box somebody left behind, and the door out to
+// an electrical cabinet hanging open above a tool box somebody left behind, and the door out to
 // the roof. The zip ties, the wire cutters and the tape are separate pictures, so they can
 // be taken one at a time. The inside of Malmin Nova isn't built yet: for now the stairs
 // come out at Nova's front doors, and the way up is `?room=novaStairs`.
@@ -1283,7 +1283,7 @@ const novaStairs: Room = {
       use: "It's on. That's all it does.",
     },
     {
-      id: 'cabinet', name: 'electrical cabinet', area: [237, 73, 72, 70], stand: [318, 216],
+      id: 'cabinet', name: 'electrical cabinet', area: [318, 74, 68, 68], stand: [352, 222],
       look: 'An electrical cabinet, hanging open. Fuses, switches and a nest of wires. Somebody was halfway through something and went for a coffee.',
       use: 'I know just enough about electricity to leave that alone.',
     },

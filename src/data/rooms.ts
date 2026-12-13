@@ -1250,12 +1250,114 @@ const iltakoulu: Room = {
   ],
 };
 
+// The public restroom in Malmin Nova. Not painted from a photo: yellowish tiles, two sinks,
+// soap dispensers and a hand dryer somebody has beaten up and taped over. Washing the
+// cardigan (story.md, step 4): drag it onto a sink, and the player washes it and tries the
+// dryer by himself. The inside of Nova isn't built yet, so for now the door goes up the back
+// stairs (they are right by the restrooms), and the way in is `?room=novaToilet`.
+const washable = (): boolean => !flag('cardiganWet') && !flag('cardiganDry');
+const washCardigan = {
+  when: washable,
+  item: 'cardigan',
+  dragOnly: true,
+  steps: [
+    {
+      line: 'Hot water, a few squirts of soap, and a good scrub. The water goes grey. Then brown. Then grey again.',
+      then: () => setFlag('cardiganWet'),
+    },
+    { line: 'Clean. It smells of hand soap now instead of the tube. Soaking wet, though.' },
+    { walk: [382, 212] as Point, face: 1 as const, line: 'The hand dryer. I hold it under. Nothing. I press the button. Nothing. I give it a thump.' },
+    { line: "Dead. I need a fan. A big one. And there aren't too many public fans around." },
+  ],
+};
+const sinkCardigan = (): string =>
+  flag('cardiganDry') ? "It's clean and dry. Let's keep it that way." : "It's clean. It's just wet.";
+const novaToilet: Room = {
+  id: 'novaToilet',
+  name: 'Restroom',
+  background: 'nova-toilet',
+  walk: { left: 80, right: 520, top: 210, bottom: 266 },
+  // The left wall and the cubicles on the right close in towards the back.
+  bounds: (y) => [167.5 - (y - 205) * 1.45 + 6, 440 + (y - 210) * 1.33 - 6],
+  perspective: { horizon: 92, scale: 1.12 },
+  spawn: [150, 250],
+
+  hotspots: [
+    {
+      id: 'light', name: 'light', area: [250, 5, 148, 18], stand: [300, 230],
+      look: 'A fluorescent tube that flickers just enough to give you a headache.',
+      use: 'Out of reach. Thankfully, for the tube.',
+    },
+    {
+      id: 'mirror1', name: 'mirror', area: [195, 58, 50, 72], stand: [215, 212],
+      look: 'A spotty mirror. A spotty, tired me.',
+      use: 'I fix my beanie. No difference.',
+    },
+    {
+      id: 'mirror2', name: 'mirror', area: [270, 58, 50, 72], stand: [292, 212],
+      look: "The other mirror's no kinder.",
+      use: "I'd rather not look.",
+    },
+    {
+      id: 'soap1', name: 'soap dispenser', area: [249, 104, 13, 26], stand: [215, 212],
+      look: 'Pink soap. The kind that smells of bubblegum and hospitals.',
+      use: 'A squirt of pink soap. My hands smell of bubblegum now.',
+    },
+    {
+      id: 'soap2', name: 'soap dispenser', area: [323, 104, 12, 26], stand: [292, 212],
+      look: 'The other dispenser. Also pink. Also nearly empty.',
+      use: 'One squirt left in it. I leave it for the next person. I am a good person.',
+    },
+    {
+      id: 'sink1', name: 'sink', area: [181, 140, 68, 26], stand: [215, 212],
+      look: () => (washable() && has('cardigan') ? 'A sink. Hot water, cold water, and soap right there.' : 'A sink with a crack in it. Hot water, though.'),
+      use: 'I wash my hands. Old habit from work.',
+      useItem: { cardigan: sinkCardigan },
+      act: washCardigan,
+    },
+    {
+      id: 'sink2', name: 'sink', area: [262, 140, 61, 26], stand: [292, 212],
+      look: 'A sink. Somebody has left a ring of something round the plughole.',
+      use: 'Cold water on the face. Better. Slightly.',
+      useItem: { cardigan: sinkCardigan },
+      act: washCardigan,
+    },
+    {
+      id: 'dryer', name: 'hand dryer', area: [356, 100, 50, 92], stand: [382, 212],
+      look: 'A hand dryer, dented, cracked, and taped up in a big X. Somebody had a very bad day with it.',
+      use: 'I press the button. Nothing. Not even a wheeze.',
+      useItem: { cardigan: "It's dead. It doesn't even do hands." },
+    },
+    {
+      id: 'bin', name: 'paper towel bin', area: [235, 175, 58, 45], stand: [264, 228],
+      look: 'The paper towel bin, overflowing. And not one paper towel left in the dispenser. There is no dispenser.',
+      use: "I'm not digging in there.",
+    },
+    {
+      id: 'drain', name: 'floor drain', area: [318, 231, 30, 14], stand: [334, 250],
+      look: 'A floor drain. Everything in this room ends up here, eventually.',
+      use: 'No.',
+    },
+    {
+      id: 'cubicles', name: 'cubicles', area: [440, 30, 200, 240], stand: [440, 240],
+      look: 'Two cubicles. One shut, one open. The open one is the reason the other one is shut.',
+      use: "I don't need to go that badly.",
+    },
+    {
+      // For now, out of here is straight up the back stairs (inside Nova isn't built).
+      id: 'door', name: 'door', area: [80, 8, 65, 250], stand: [140, 250],
+      exit: { to: 'novaStairs', at: [200, 256] },
+      look: 'The way out, to the back stairs.',
+    },
+  ],
+};
+
 // The top landing of the back stairwell in Malmin Nova, just below the roof. Not painted
 // from a photo: white block walls, a grey concrete floor, the stairs going down on the left,
 // an electrical cabinet hanging open above a tool box somebody left behind, and the door out to
 // the roof. The zip ties, the wire cutters and the tape are separate pictures, so they can
 // be taken one at a time. The inside of Malmin Nova isn't built yet: for now the stairs
-// come out at Nova's front doors, and the way up is `?room=novaStairs`.
+// come out at the restroom, and the way up is `?room=novaStairs`.
 const toolsLeft = (): string[] =>
   [['gotZipties', 'zip ties'], ['gotCutters', 'wire cutters'], ['gotTape', 'tape']].filter(([f]) => !flag(f)).map(([, n]) => n);
 const take = (item: string, got: string, line: string) => (): string => {
@@ -1342,10 +1444,10 @@ const novaStairs: Room = {
       use: take('tape', 'gotTape', 'Electrical tape. A roll and a half. It fixes everything, for a while.'),
     },
     {
-      // For now, down the stairs comes out at Malmin Nova's front doors (inside Nova isn't built).
+      // For now, down the stairs comes out at the restroom (inside Nova isn't built).
       id: 'down', name: 'stairs down', area: [140, 196, 165, 52], stand: [200, 256],
-      exit: { to: 'square', at: [258, 166] },
-      look: 'The stairs back down into Malmin Nova.',
+      exit: { to: 'novaToilet', at: [140, 250] },
+      look: 'The stairs back down, to the restrooms.',
     },
     {
       id: 'toRoof', name: 'door to the roof', area: [420, 62, 80, 146], stand: [460, 214],
@@ -1510,5 +1612,5 @@ const roof: Room = {
 };
 
 export const ROOMS: Record<string, Room> = {
-  tube, stairs, asema, passage, malmintori, square, novaStairs, roof, makalu, piritori, vaasankatu, bouncer, iltakoulu,
+  tube, stairs, asema, passage, malmintori, square, novaToilet, novaStairs, roof, makalu, piritori, vaasankatu, bouncer, iltakoulu,
 };

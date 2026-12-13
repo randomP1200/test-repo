@@ -3,7 +3,7 @@ import { STAGE_W, STAGE_H, ROOM_H, RENDER_SCALE } from '../config';
 import { ROOMS } from '../data/rooms';
 import { ITEMS } from '../data/items';
 import { state, save, resetState, hadSave } from '../state';
-import type { Exit, Fade, Hotspot, Point, Prop, Reaction, Rect, Ride, Room } from '../types';
+import type { Act, Exit, Fade, Hotspot, Point, Prop, Reaction, Rect, Ride, Room } from '../types';
 import { COLORS, FONT } from '../ui';
 import { asset } from '../assets';
 import { Weather } from './weather';
@@ -102,6 +102,8 @@ export class RoomScene extends Phaser.Scene {
   private riding: Riding | null = null;
   /** Unlocking or riding the bike: taps and drags are ignored. */
   private busy = false;
+  /** Playing a hotspot's `act`: the player walks, but taps and drags are ignored. */
+  private acting = false;
   private nextSpray = 0;
   private debugG: Phaser.GameObjects.Graphics | null = null;
 
@@ -166,6 +168,7 @@ export class RoomScene extends Phaser.Scene {
     this.mounted = false;
     this.riding = null;
     this.busy = false;
+    this.acting = false;
     this.nextSpray = 0;
     this.phonePose = null;
     this.buzzing = false;
@@ -267,7 +270,7 @@ export class RoomScene extends Phaser.Scene {
     this.input.dragDistanceThreshold = 6;
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onRoomTap(p));
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
-      this.hovered = this.busy || this.overUi(p) ? null : this.hit(p.worldX, p.worldY);
+      this.hovered = this.busy || this.acting || this.overUi(p) ? null : this.hit(p.worldX, p.worldY);
       this.updateSentence();
     });
     this.input.keyboard?.on('keydown-I', () => this.setInventory(!this.invOpen));
@@ -307,7 +310,7 @@ export class RoomScene extends Phaser.Scene {
   // ---------------------------------------------------------------- input
 
   private onRoomTap(p: Phaser.Input.Pointer): void {
-    if (this.leaving || this.busy || this.overUi(p)) return;
+    if (this.leaving || this.busy || this.acting || this.overUi(p)) return;
     RoomScene.tappedOnce = true;
     if (this.invOpen) this.setInventory(false);
     const h = this.hit(p.worldX, p.worldY);
@@ -494,6 +497,11 @@ export class RoomScene extends Phaser.Scene {
       return;
     }
 
+    if (h.act?.when() && ((action === 'use' && !h.act.dragOnly) || (action === 'item' && item === h.act.item))) {
+      this.play(h.act);
+      return;
+    }
+
     if (h.fade?.when() && ((action === 'use' && !h.fade.dragOnly) || (action === 'item' && item === h.fade.item))) {
       this.fadeTo(h.fade);
       return;
@@ -560,6 +568,40 @@ export class RoomScene extends Phaser.Scene {
       // line's timer counts from now rather than from when the overlay opened.
       if (line) this.time.delayedCall(30, () => this.say(line));
     });
+  }
+
+  /** A few steps in a row: walk, do, say, wait (see `Act`). Taps are ignored meanwhile. */
+  private play(act: Act): void {
+    this.acting = true;
+    this.hideHints();
+    this.setInventory(false);
+    const steps = [...act.steps];
+    const next = (): void => {
+      const step = steps.shift();
+      if (!step) {
+        this.acting = false;
+        save();
+        this.updateSentence();
+        return;
+      }
+      if (step.walk) this.walkTo(step.walk[0], step.walk[1]);
+      const arrived = (): void => {
+        if (this.route.length || Math.hypot(this.target.x - this.pos.x, this.target.y - this.pos.y) > 1) {
+          this.time.delayedCall(80, arrived);
+          return;
+        }
+        if (step.face) this.facing = step.face;
+        const before = state.inventory.length;
+        step.then?.();
+        if (state.inventory.length !== before) this.refreshPanel();
+        save();
+        if (step.line) this.say(step.line);
+        const wait = step.wait ?? (step.line ? 1800 + step.line.length * 55 : 0);
+        this.time.delayedCall(wait, next);
+      };
+      arrived();
+    };
+    next();
   }
 
   /** Fade to black, do something off screen, and fade back in (see `Fade`). */
@@ -966,7 +1008,7 @@ export class RoomScene extends Phaser.Scene {
       this.ghost = null;
       this.dragItem = null;
       box.setFillStyle(COLORS.button, 1);
-      if (this.leaving || this.busy) return;
+      if (this.leaving || this.busy || this.acting) return;
       if (!this.invOpen) {
         const h = this.hit(p.worldX, p.worldY);
         if (h) {

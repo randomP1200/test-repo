@@ -44,6 +44,33 @@ export interface Hotspot {
   ride?: Ride;
   /** Double tap, or dragging `fade.item` onto it, does something off screen (while `fade.when()`). */
   fade?: Fade;
+  /** Double tap, or dragging `act.item` onto it, plays a few steps in the room (while `act.when()`). */
+  act?: Act;
+}
+
+/**
+ * The player does a few things in a row by himself, e.g. washes the cardigan in the sink and
+ * then tries the hand dryer: walking, saying things and waiting, one step after another.
+ * Taps are ignored until it's over.
+ */
+export interface Act {
+  when: () => boolean;
+  item?: string;
+  /** Only by dragging `item` onto it, not by a double tap. */
+  dragOnly?: boolean;
+  steps: Step[];
+}
+
+export interface Step {
+  /** Walk here first. */
+  walk?: Point;
+  face?: -1 | 1;
+  /** Runs at this step, e.g. sets a flag. */
+  then?: () => void;
+  /** Said at this step; the next step waits until it's been read. */
+  line?: string;
+  /** How long to wait before the next step, in ms (instead of the line's reading time). */
+  wait?: number;
 }
 
 /**

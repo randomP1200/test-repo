@@ -306,9 +306,9 @@ const courier: Dialogue = {
 };
 
 // The two guys outside Malmintori who matter for the courier's ankle chain
-// (story.md, "helping the courier home"). The beanie guy talks once the courier,
-// stuck in the broken trolley, needs something cold on his ankle (`talkWhen` on
-// his hotspot). The roadie can still be talked to from the start, for now.
+// (story.md, "helping the courier home"). Both can be talked to from the start; the
+// beanie guy's help with the ankle waits until the courier, stuck in the broken trolley,
+// needs something cold on it.
 
 // The jittery, shirtless one in the flaming beanie. A shoplifter by trade.
 const beanieTopics: DialogueChoice[] = [

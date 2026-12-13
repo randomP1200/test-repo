@@ -658,9 +658,8 @@ const malmintori: Room = {
           ? 'Skin and bones in a beige cardigan, buttoned up to the neck. Flaming beanie, sport sunglasses, bare feet. Still checking over his shoulder.'
           : "Skin and bones, and pale as a ghost. No shirt, no shoes, flaming beanie and sport sunglasses. In this rain. And he keeps checking over his shoulder, like someone's after him.",
       use: '"Where are your shoes?" "Sold \'em." He says it like it was a great deal.',
+      // Talkable from the start, like the other two. His ankle topic waits for the broken trolley.
       talk: 'beanie',
-      // Not much to say to each other until the courier needs something cold.
-      talkWhen: () => flag('needCold'),
       itemTalk: {
         cardigan: () =>
           flag('cardiganDry') ? 'dryCardigan' : flag('cardiganWet') ? 'dripping' : flag('cardiganStinks') ? 'washIt' : 'cardigan',

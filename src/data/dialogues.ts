@@ -391,7 +391,7 @@ const beanie: Dialogue = {
   },
 };
 
-// The greasy-haired one in the bomber jacket: out-of-work roadie for Kiskopora,
+// The greasy-haired one in the bomber jacket: out-of-work roadie for Fränk 16 & Ratapäälliköt,
 // an old local metal band (our own invention). Already drunk, and running dry.
 const roadieTopics: DialogueChoice[] = [
   { text: "How's it going?", once: true, next: 'juice', then: () => setFlag('roadieJuice') },
@@ -400,20 +400,20 @@ const roadieTopics: DialogueChoice[] = [
     once: true,
     show: () => flag('roadieJuice'),
     next: 'busFare',
-    then: () => setFlag('heardKiskopora'),
+    then: () => setFlag('heardBand'),
   },
-  { text: 'Kiskopora?', once: true, show: () => flag('heardKiskopora'), next: 'band' },
+  { text: 'Fränk 16 and the what?', once: true, show: () => flag('heardBand'), next: 'band' },
   { text: 'What happened to your forehead?', once: true, next: 'scar', then: () => setFlag('roadieScar') },
   { text: 'And your face?', once: true, show: () => flag('roadieScar'), next: 'face' },
   { text: 'Nice patches.', once: true, next: 'patches' },
   { text: "You've had a few, haven't you?", once: true, next: 'drunk' },
   // Sending him into the liquor store (story.md, step 6): he'll be refused, there'll be a scene,
   // and the guards will leave the stairwell door. Once the guard has stopped the player, and
-  // the player knows Kiskopora was his band and has seen the poster in Nova.
+  // the player knows Fränk 16 & Ratapäälliköt was his band and has seen the poster in Nova.
   {
     text: "Your old band's got its own beer now.",
     once: true,
-    show: () => flag('heardKiskopora') && flag('sawPoster') && flag('guardStopped') && !flag('roadieStorms'),
+    show: () => flag('heardBand') && flag('sawPoster') && flag('guardStopped') && !flag('roadieStorms'),
     next: 'reunion',
   },
   { text: 'How did you get out of the zip ties?', once: true, show: () => flag('guardsGone'), next: 'zipTies' },
@@ -492,11 +492,14 @@ const roadie: Dialogue = {
       choices: roadieTopics,
     },
     busFare: {
-      say: ['Bus fare. Ha.', 'Twelve years on the road with Kiskopora, and I never once paid for a bus.'],
+      say: ['Bus fare. Ha.', 'Twelve years on the road with Fränk 16 & Ratapäälliköt, and I never once paid for a bus.'],
       choices: roadieTopics,
     },
     band: {
       say: [
+        'Ratapäälliköt. The chiefs of the tracks.',
+        "Rata's the railway, and rata's a bender, and we were on both. Malmi boys.",
+        'Fränk sang. Why sixteen? There were already fifteen Fränks in Kallio when he started.',
         'Best band Malmi ever had. Loud as a freight train, and about as subtle.',
         'I humped their amps from ninety-one till they split. Every gig, every van, every ferry.',
         "Then they split, and nobody needs a roadie for a band that doesn't exist.",

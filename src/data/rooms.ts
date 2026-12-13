@@ -488,8 +488,8 @@ const malmintori: Room = {
       look: () =>
         flag('guardsGone')
           ? "Back from Nova, with a fresh scuff on his face to go with Tuesday's. He doesn't seem to mind."
-          : flag('heardKiskopora')
-          ? "Kiskopora's old roadie. Visibly drunk. No shop's allowed to serve him like that; I'd refuse him myself."
+          : flag('heardBand')
+          ? "Fränk 16 & Ratapäälliköt's old roadie. Visibly drunk. No shop's allowed to serve him like that; I'd refuse him myself."
           : 'Long greasy hair, green bomber jacket, ripped jeans, and a can of the cheapest stuff there is. Smells like a Tuesday that never ended.',
       use: '"Alright?" He nods once. That\'s all I\'m getting.',
       // Talkable from the start for now; story.md has them unlock with the broken trolley.
@@ -1259,7 +1259,7 @@ const iltakoulu: Room = {
 // stairwell up to the roof all are. The painting is a stand-in, not from a photo: it gets
 // repainted from photos of the real place. Two Securinator guards keep watch: the man by the
 // stairwell door, who won't let anyone up, and the woman by the liquor store. In the liquor
-// store's window, a poster for Kiskopora's reunion lager. Once the player tells the roadie
+// store's window, a poster for Fränk 16 & Ratapäälliköt's reunion lager. Once the player tells the roadie
 // about it (dialogues.ts), he storms the liquor store for his "royalties" (flag roadieStorms):
 // there's a scuffle, and the two guards carry him off hogtied, which leaves the stairwell door
 // free (flag guardsGone). Nova's main doors on Ala-Malmintori and the far end of the tube both
@@ -1379,9 +1379,9 @@ const novaHall: Room = {
       id: 'poster', name: 'poster', area: [258, 90, 32, 50], stand: [314, 216],
       look: () => {
         setFlag('sawPoster');
-        return flag('heardKiskopora')
-          ? '"Kiskopora 30: reunion lager." Kiskopora... That\'s the bomber guy\'s band! Four old rockers and a can, and no roadie in sight.'
-          : '"Kiskopora 30: reunion lager." Four grey metalheads with their arms folded, and a beer can. Never heard of them.';
+        return flag('heardBand')
+          ? '"Fränk 16 & Ratapäälliköt, 30: reunion lager." That\'s the bomber guy\'s band! Four old rockers and a can, and no roadie in sight.'
+          : '"Fränk 16 & Ratapäälliköt, 30: reunion lager." Four grey metalheads with their arms folded, and a beer can. Never heard of them.';
       },
       use: "It's behind the glass. And I don't need a poster, I need a fan.",
     },

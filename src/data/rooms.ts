@@ -587,7 +587,7 @@ const malmintori: Room = {
       id: 'gopnik', name: 'guy in a tracksuit', area: [224, 188, 34, 40], stand: [208, 232],
       visible: () => !flag('shopRunDone'),
       look: "Full tracksuit, white sneakers, buzz cut, a cigarette cupped against the rain, and a perfect squat. A face like a quarry wall, and eyes like ice. Whatever he's seen, he isn't telling.",
-      use: '"Добрый вечер." He nods, polite as anything, and looks straight through me.',
+      use: '"Добрий вечір." He nods, polite as anything, and looks straight through me.',
       talk: 'gopnik',
     },
     {
@@ -1104,7 +1104,7 @@ const vaasankatu: Room = {
     {
       id: 'gopnik', name: 'guy in a red tracksuit', area: [169, 144, 18, 19], stand: [196, 170],
       look: "That guy looks familiar. Haven't I seen him somewhere before? Not many people can squat like that.",
-      use: '"Добрый вечер." Same nod, same stare straight through me. Different tracksuit.',
+      use: '"Добрий вечір." Same nod, same stare straight through me. Different tracksuit.',
     },
     {
       id: 'oldDoor', name: 'wooden door', area: [596, 126, 44, 50], stand: [560, 232],

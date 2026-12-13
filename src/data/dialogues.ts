@@ -555,10 +555,10 @@ const roadie: Dialogue = {
 };
 
 // The gopnik in the squat, the game's recurring statue character (story.md).
-// Ukrainian. Polite, closed off, and he speaks a word or two of Russian, in Cyrillic,
-// and the player is left to work out what; but he says goodbye in Ukrainian, "Слава
-// Україні" (Glory to Ukraine), and the player says it back. A Soviet army conscript once, then
-// Chechnya, and maybe more than that. He doesn't talk about it.
+// Ukrainian. Polite, closed off, and he speaks a word or two of Ukrainian, in Cyrillic,
+// and the player is left to work out what. He has no time for dictators. He says goodbye
+// with "Слава Україні" (Glory to Ukraine), and the player says it back. He served, and
+// he doesn't talk about where.
 const gopnikTopics: DialogueChoice[] = [
   { text: 'Do you speak Finnish?', once: true, next: 'finnish' },
   { text: 'English?', once: true, next: 'english' },
@@ -567,6 +567,9 @@ const gopnikTopics: DialogueChoice[] = [
   { text: 'Were you in the army?', once: true, next: 'army', then: () => setFlag('gopnikServed') },
   { text: 'Where did you serve?', once: true, show: () => flag('gopnikServed'), next: 'where' },
   { text: 'Um... spasibo?', once: true, next: 'spasibo' },
+  { text: 'What do you think of Putin?', once: true, next: 'putin', then: () => setFlag('gopnikPutin') },
+  { text: 'And Lukashenko?', once: true, show: () => flag('gopnikPutin'), next: 'lukashenko', then: () => setFlag('gopnikLuka') },
+  { text: 'Fuck the dictators, then. All of them.', once: true, show: () => flag('gopnikLuka'), next: 'dictators' },
   { text: 'Goodbye.', next: 'bye', after: 'Slava Ukraini.' },
 ];
 
@@ -579,15 +582,19 @@ const gopnik: Dialogue = {
     return first ? 'first' : 'again';
   },
   nodes: {
-    first: { say: ['Добрый вечер.'], choices: gopnikTopics }, // Good evening.
-    again: { say: ['Да?'], choices: gopnikTopics }, // Yes?
-    finnish: { say: ['Нет. Извините.'], choices: gopnikTopics }, // No. Sorry.
-    english: { say: ['Нет.'], choices: gopnikTopics }, // No.
-    from: { say: ['Издалека.'], choices: gopnikTopics }, // From far away.
-    cold: { say: ['Да.'], choices: gopnikTopics }, // Yes.
-    army: { say: ['Служил.'], choices: gopnikTopics }, // I served.
-    where: { say: ['...', 'Не надо.'], choices: gopnikTopics }, // Don't.
-    spasibo: { say: ['Пожалуйста.'], choices: gopnikTopics }, // You're welcome.
+    first: { say: ['Добрий вечір.'], choices: gopnikTopics }, // Good evening.
+    again: { say: ['Так?'], choices: gopnikTopics }, // Yes?
+    finnish: { say: ['Ні. Вибачте.'], choices: gopnikTopics }, // No. Sorry.
+    english: { say: ['Ні.'], choices: gopnikTopics }, // No.
+    from: { say: ['Здалеку.'], choices: gopnikTopics }, // From far away.
+    cold: { say: ['Так.'], choices: gopnikTopics }, // Yes.
+    army: { say: ['Служив.'], choices: gopnikTopics }, // I served.
+    where: { say: ['...', 'Не треба.'], choices: gopnikTopics }, // Don't.
+    // "Spasibo" is Russian. He puts it right, in Ukrainian.
+    spasibo: { say: ['Дякую.'], choices: gopnikTopics }, // Thank you.
+    putin: { say: ['Путін — хуйло.'], choices: gopnikTopics }, // Putin is a dickhead.
+    lukashenko: { say: ['Теж.'], choices: gopnikTopics }, // Him too.
+    dictators: { say: ['Усі.', 'До одного.'], choices: gopnikTopics }, // All of them. Every last one.
     bye: { say: ['Слава Україні.'], choices: [] }, // Glory to Ukraine.
   },
 };

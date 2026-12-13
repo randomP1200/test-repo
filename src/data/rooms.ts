@@ -465,9 +465,9 @@ const passage: Room = {
 
 // Inside Malmintori, at the end of the passage: the top of the escalator down into the shopping
 // centre's two-storey atrium, painted from a photo (concept-art/malmintori-atrium.jpg): the café on
-// the far balcony, the flower stall, the main doors at the far end, and in the middle the fountain
-// that hasn't had water in years, with the clock on its pole and people sitting round it (painted
-// in). A cutscene, not a room to walk about in: the player walks in from behind the camera, rides the
+// the far balcony, the flower stall, the main doors at the far end, and in the middle of the floor,
+// mostly seen through the escalator's glass side, the fountain that hasn't had water in years, with
+// the clock on its pole and people sitting round it (painted in). A cutscene, not a room to walk about in: the player walks in from behind the camera, rides the
 // escalator down, and the game cuts to the front of Malmintori, outside those doors. The escalator
 // runs down between its handrails to where they meet, about (240, 160); the right one is cut out
 // (tori-rail) so it passes in front of his legs on the way down. Measured on the painting: someone
@@ -479,7 +479,7 @@ const toriAtrium: Room = {
   walk: { left: 120, right: 300, top: 110, bottom: 268 },
   perspective: { horizon: -22, scale: 0.621 },
   spawn: [330, 335],
-  props: [{ key: 'tori-rail', x: 226, y: 75.5, baseline: 400 }],
+  props: [{ key: 'tori-rail', x: 226, y: 75, baseline: 400 }],
   onEnter: {
     when: () => true,
     steps: [

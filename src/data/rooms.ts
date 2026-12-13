@@ -1630,13 +1630,86 @@ const novaLobby: Room = {
     },
     {
       id: 'hallway', name: 'hallway', area: [258, 74, 126, 70], stand: [320, 152],
-      exit: { to: 'novaHall', at: [20, 240] },
+      exit: { to: 'novaHallway', at: [300, 262] },
       look: 'The hallway into the back of Nova: the liquor store, the restrooms and the back stairwell.',
     },
     {
       id: 'escalator', name: 'escalator', area: [520, 120, 120, 92], stand: [530, 170],
       exit: { to: 'square', at: [258, 164] },
       look: 'The escalator down to the main doors, and out onto Ala-Malmintori.',
+    },
+  ],
+};
+
+// The hallway off Malmin Nova's lobby, painted from a photo: Average (our name for a clothes shop)
+// on the left, then the doorway to the restrooms in the wooden wall; a discount shop's long green
+// window on the right, an advert screen, and behind it the liquor store, Holi Market (our name), lit
+// up and open. At the far end the hallway turns left, past the back stairwell door, which can't be
+// seen from here: that end is the corridor in front of it (novaHall, a stand-in until it's painted
+// from the other end of this hallway). Measured on the painting: the advert screen (about 2 m) is
+// 111 px high at y 213, and the Holi Market doorway (about 2.3 m) 70 px high at y 165.
+const novaHallway: Room = {
+  id: 'novaHallway',
+  name: 'Malmin Nova',
+  background: 'nova-hallway',
+  walk: { left: 2, right: 636, top: 152, bottom: 266 },
+  // Average's glass front, then the wooden wall with the restroom doorway, on the left; the
+  // discount shop's window, then Holi Market's front, on the right.
+  bounds: (y) => [
+    y >= 232 ? 60 + (270 - y) * 1.53 : y >= 204 ? 118 + (232 - y) * 1.21 : 152 + (204 - y) * 0.9,
+    y < 203 ? 430 - (203 - y) * 2.6 : Math.min(636, 430 + (y - 203) * 3.56),
+  ],
+  perspective: { horizon: 115, scale: 1.05 },
+  spawn: [300, 262],
+  obstacles: [[376, 205, 56, 9]], // the advert screen
+  hotspots: [
+    {
+      id: 'average', name: 'Average', area: [0, 70, 118, 190], stand: [130, 250],
+      look: 'Average. Clothes for people who want to look like everybody else. Closed for the night, and nobody misses it.',
+      use: "Closed. And I'd look average in anything they sell. I already do.",
+    },
+    {
+      id: 'averageSign', name: 'sign', area: [98, 18, 128, 48], stand: [150, 240],
+      look: '"Average." At least they\'re honest.',
+    },
+    {
+      id: 'wcSign', name: 'restroom sign', area: [172, 74, 18, 18], stand: [175, 200],
+      look: 'Toilets, in there. Even I can follow that.',
+    },
+    {
+      id: 'signs', name: 'signs', area: [208, 80, 80, 26], stand: [250, 170],
+      look: "Arrows and pictograms. Up, down, left, right, and a wheelchair. Everything's somewhere else.",
+    },
+    {
+      id: 'screen', name: 'advert screen', area: [378, 100, 52, 112], stand: [360, 225],
+      look: 'An advert screen, swirling green and blue. Selling something. Calm, probably.',
+      use: "It's not a touch screen. I'm getting a feeling about Nova's screens.",
+    },
+    {
+      id: 'discount', name: 'discount shop', area: [432, 40, 208, 205], stand: [440, 240],
+      look: 'A discount shop. Biscuits, batteries, shampoo, everything with a yellow price tag. Closed now.',
+      use: "Seven fifty would go a long way in there. But it's the bus to Kallio, and they're shut.",
+    },
+    {
+      id: 'toilets', name: 'restrooms', area: [150, 88, 18, 100], stand: [170, 198],
+      exit: { to: 'novaToilet', at: [140, 250] },
+      look: 'The doorway to the restrooms.',
+    },
+    {
+      // Through to the corridor in front of it (novaHall), where the liquor store is for now.
+      id: 'holi', name: 'Holi Market', area: [328, 62, 92, 108], stand: [345, 172],
+      exit: { to: 'novaHall', at: [100, 240] },
+      look: 'Holi Market, the liquor store. Open till nine, lit up like a church. Holy, holy, holy.',
+    },
+    {
+      id: 'farEnd', name: 'end of the hallway', area: [205, 106, 120, 44], stand: [262, 156],
+      exit: { to: 'novaHall', at: [430, 242] },
+      look: 'The hallway turns left at the end: the back stairwell door is round there. Straight on, an escalator down.',
+    },
+    {
+      id: 'toLobby', name: 'lobby', area: [160, 256, 300, 14], stand: [300, 266],
+      exit: { to: 'novaLobby', at: [320, 162] },
+      look: 'Back to the lobby, behind me.',
     },
   ],
 };
@@ -1684,9 +1757,9 @@ const novaHall: Room = {
   ],
   hotspots: [
     {
-      id: 'toLobby', name: 'lobby', area: [0, 60, 30, 210], stand: [10, 240],
-      exit: { to: 'novaLobby', at: [320, 162] },
-      look: 'Back to the lobby: the café, the doors up to the station, and the escalator down to the main doors.',
+      id: 'toLobby', name: 'hallway', area: [0, 60, 30, 210], stand: [10, 240],
+      exit: { to: 'novaHallway', at: [262, 158] },
+      look: 'Back along the hallway, to the lobby: the café, the doors up to the station, and the escalator down to the main doors.',
     },
     {
       id: 'liquor', name: 'liquor store', area: [12, 65, 136, 127], stand: [100, 222],
@@ -1775,7 +1848,7 @@ const novaHall: Room = {
 // The public restroom in Malmin Nova. Not painted from a photo: yellowish tiles, two sinks,
 // soap dispensers and a hand dryer somebody has beaten up and taped over. Washing the
 // cardigan (story.md, step 4): drag it onto a sink, and the player washes it and tries the
-// dryer by himself. The door goes out to the corridor (novaHall).
+// dryer by himself. The door goes out to the hallway (novaHallway).
 const washable = (): boolean => !flag('cardiganWet') && !flag('cardiganDry');
 const washCardigan = {
   when: washable,
@@ -1866,8 +1939,8 @@ const novaToilet: Room = {
     },
     {
       id: 'door', name: 'door', area: [80, 8, 65, 250], stand: [140, 250],
-      exit: { to: 'novaHall', at: [458, 208] },
-      look: 'The way out, to the corridor.',
+      exit: { to: 'novaHallway', at: [172, 200] },
+      look: 'The way out, to the hallway.',
     },
   ],
 };
@@ -2131,5 +2204,5 @@ const roof: Room = {
 };
 
 export const ROOMS: Record<string, Room> = {
-  tube, stairs, asema, passage, malmintori, square, novaLobby, novaHall, novaToilet, novaStairs, roof, makalu, piritori, vaasankatu, bouncer, iltakoulu,
+  tube, stairs, asema, passage, malmintori, square, novaLobby, novaHallway, novaHall, novaToilet, novaStairs, roof, makalu, piritori, vaasankatu, bouncer, iltakoulu,
 };

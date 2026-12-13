@@ -123,14 +123,14 @@ How it plays:
      - Both clues work in either order; the new dialogue choice shows only once the guard has stopped the main character and he has seen the poster.
    - **(simpler alternative)** If the poster is too much: the main character tells him the liquor store is running a free tasting. Timing alone then gates it.
 7. **Drying.** On the landing below the roof, a tool box has zip ties and wire cutters. Held up to a fan, the wet cardigan blows off and lands on the roof a couple of metres away; the main character picks it up and won't try that again ("It needs tying on properly"). Zip ties onto the fan's guard first, then the cardigan onto the zip ties: it goes round with the fan, and after a "Five minutes later" card he takes it off, warm and dry and smelling of doughnuts. The zip ties stay in the inventory, as it's a big bundle and only one or two go at a time. (Built in the test game: wash the cardigan in the restroom, then take the stairs up, or start on the roof with `?room=roof&give=cardigan,zipties&flags=gotCardigan,cardiganStinks,cardiganWet`.)
-8. **The shop run.** He puts on the warm, dry cardigan and goes in. A "5 minutes later" card. He comes back with a whole beef tenderloin, and a sirloin for himself as his fee.
-9. **The ankle.** The tenderloin goes round the courier's ankle and the cold takes the swelling down enough for him to hobble home from Malmintori. The bike stays outside Nova until tomorrow, if it's still there. The main character heads for the bus stop.
+8. **The shop run.** He puts on the warm, dry cardigan and goes into Spectrum, the big supermarket on Malmintori (the real one is a Prisma: prism, spectrum of light). That's a game inside the game: a top-down maze chase in Spectrum's aisles, our own design. The player steers the beanie guy with only two big buttons, turn left and turn right (tap twice to turn round). First he presses three red buttons in the corners of the shop to unlock the meat counter in the middle, then grabs the sirloin and gets out the door. Three Securinator guards walk the aisles. They're slow and not very bright (one follows him, one tries to cut him off, one mostly wanders, and they stop now and then to look at nothing), so it's passable in a few tries. He has three tries a round; caught three times, the player can try again or skip it, and either way he comes back with the sirloin. He keeps nothing for himself: he's a vegetarian. (Built in the test game: give him the dry cardigan, or start with `?room=malmintori&give=cardigan&flags=needCold,metBeanie,gotCardigan,cardiganStinks,cardiganWet,cardiganDry,courierLoaded` and double-tap him. Until it's won or skipped, "How did the shopping go?" sends him back in.)
+9. **The ankle.** The sirloin, frozen solid, goes round the courier's ankle and the cold takes the swelling down enough for him to hobble home from Malmintori. The bike stays outside Nova until tomorrow, if it's still there. The main character heads for the bus stop. (Not built yet: so far the sirloin goes in the inventory, and using it on the courier only gets "That's going on his ankle, as soon as I work out how to keep it there.")
 
 Puzzle structure: the chain is long and mostly linear. **(suggestion)** To give a stuck player something else to work on, the shirtless guy is also barefoot (he sold his shoes), so he could need something on his feet as well: the old ladies' knitted socks left on the passage windowsill. That gives a second branch (feet) next to the cardigan (top), solvable in any order. If this is used, the "nobody looks at feet" line in the draft below changes.
 
 The gopnik has no part in this chain. He squats and smokes, the first appearance of the game's recurring statue character (see Characters). **(suggestion)** Talking to him gets one word: asked how to get swelling down, he blows out smoke and says "Нет." ("No.")
 
-The zip ties and wire cutters stay in the inventory: they fix the umbrella in Kallio. **(suggestion)** The ties also tie the tenderloin round the ankle.
+The zip ties and wire cutters stay in the inventory: they fix the umbrella in Kallio. **(suggestion)** The ties also tie the sirloin round the ankle.
 
 #### Draft dialogue: the shop run
 
@@ -170,7 +170,7 @@ Giving it to him dry:
 > **Hero:** On a roof.  
 > **Beanie guy:** Respect. *(buttons it up to the neck)* Wait here. Don't talk to anyone. *(over his shoulder)* Especially not anyone.
 
-*5 minutes later.*
+*5 minutes later.* (In the test game, this is the Spectrum maze chase in step 8, and he comes back with only the sirloin: "Told you. Zero euros." / "Frozen solid. Wrap that round his ankle and he'll be dancing." / "I'd keep it as my fee, but I'm a vegetarian." The older draft below has a tenderloin and a sirloin.)
 
 > **Beanie guy:** *(walking back fast, the cardigan bulging)* Didn't run. Never run. Running is how they know.  
 > *He pulls out a whole beef tenderloin, still in its plastic.*  

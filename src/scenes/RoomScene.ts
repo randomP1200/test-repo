@@ -556,7 +556,7 @@ export class RoomScene extends Phaser.Scene {
     const had = [...state.inventory];
     this.scene.pause();
     this.scene.launch(key, data);
-    this.scene.get(key).events.once('overlay-closed', (line?: string) => {
+    this.scene.get(key).events.once('overlay-closed', (line?: string, next?: string) => {
       if (then) {
         // The scene has faded to black; this room never comes back, the next one fades in.
         state.room = then.to;
@@ -570,7 +570,8 @@ export class RoomScene extends Phaser.Scene {
       this.updateSentence();
       // The room's clock stood still while it was paused; wait one tick so the
       // line's timer counts from now rather than from when the overlay opened.
-      if (line) this.time.delayedCall(30, () => this.say(line));
+      if (next) this.time.delayedCall(30, () => this.openOverlay(next));
+      else if (line) this.time.delayedCall(30, () => this.say(line));
     });
   }
 

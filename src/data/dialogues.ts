@@ -295,6 +295,8 @@ const beanieTopics: DialogueChoice[] = [
   { text: 'About the cardigan.', show: () => has('cardigan') && flag('cardiganStinks') && !flag('cardiganWet') && !flag('cardiganDry'), next: 'washIt' },
   { text: "It's washed.", show: () => has('cardigan') && flag('cardiganWet'), next: 'dripping' },
   { text: "Washed and dried. Here.", show: () => has('cardigan') && flag('cardiganDry'), next: 'dryCardigan' },
+  // If the shop run was left half way (the game closed during it), he goes back in.
+  { text: 'How did the shopping go?', show: () => flag('cardiganGiven') && !flag('shopRunDone'), next: 'notYet', scene: 'shop' },
   { text: 'See you around.', next: 'bye' },
 ];
 
@@ -304,6 +306,10 @@ const beanie: Dialogue = {
   start: () => {
     const first = !flag('metBeanie');
     setFlag('metBeanie');
+    if (flag('shopRunDone') && !flag('beanieBack')) {
+      setFlag('beanieBack');
+      return 'back';
+    }
     return first ? 'first' : 'again';
   },
   nodes: {
@@ -381,12 +387,41 @@ const beanie: Dialogue = {
       say: ["It's dripping.", 'Guy walks into a supermarket dripping wet. Who do they watch? Dripping guy.', 'Dry it.'],
       choices: [],
     },
-    // The shop run comes next (story.md, step 8); for now he only approves.
+    // He puts it on and does the shop run (story.md, step 8): the heist in Spectrum (ShopScene).
     dryCardigan: {
       say: ["Oh. That's warm. And it smells of... doughnuts?", 'Where did you dry this?'],
-      choices: [{ text: 'On a roof.', next: 'respect' }],
+      choices: [
+        {
+          text: 'On a roof.',
+          next: 'respect',
+          then: () => {
+            remove('cardigan');
+            setFlag('cardiganGiven');
+          },
+          scene: 'shop',
+        },
+      ],
     },
-    respect: { say: ['Respect.', 'Hang on to it a minute. I need to get my head right before I go shopping.'], choices: [] },
+    respect: {
+      say: [
+        'Respect.',
+        'There. Buttons and everything. I look like a man who buys his meat.',
+        "Spectrum's meat counter, then. Wait here. Don't look at anyone.",
+      ],
+      choices: [],
+    },
+    notYet: {
+      say: ["Not yet. Those Securinators, man. They're slow, but there's a lot of them.", 'Right. Once more.'],
+      choices: [],
+    },
+    back: {
+      say: [
+        'Told you. Zero euros.',
+        "Frozen solid. Wrap that round his ankle and he'll be dancing.",
+        "I'd keep it as my fee, but I'm a vegetarian.",
+      ],
+      choices: beanieTopics,
+    },
     bye: { say: ['Not if I see you first.'], choices: [] },
   },
 };

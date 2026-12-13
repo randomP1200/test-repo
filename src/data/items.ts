@@ -49,4 +49,8 @@ export const ITEMS: Record<string, Item> = {
     name: 'shopping trolley',
     look: "A shopping trolley from the station hall. Don't ask where I'm keeping it. One wheel has ideas of its own.",
   },
+  sirloin: {
+    name: 'sirloin',
+    look: "A whole sirloin from Spectrum, still in its packaging, frozen solid. Cold as a gravestone. Exactly what a swollen ankle wants.",
+  },
 };

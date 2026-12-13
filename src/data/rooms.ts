@@ -464,7 +464,11 @@ const malmintori: Room = {
       visible: courierAtTori,
       look: "The courier, in a shopping trolley with three wheels, outside Malmintori, in the rain. Not his finest hour.",
       talk: 'courier',
-      useItem: { cash: "He's broke too. Let him keep his own half." },
+      useItem: {
+        cash: "He's broke too. Let him keep his own half.",
+        // Wrapping it round his ankle is the next step (story.md, step 9).
+        sirloin: "Frozen solid. That's going on his ankle, as soon as I work out how to keep it there.",
+      },
     },
     {
       id: 'shopList', name: 'shop sign', area: [530, 0, 44, 110], stand: [520, 230],

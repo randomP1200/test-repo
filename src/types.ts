@@ -354,6 +354,8 @@ export interface DialogueChoice {
   then?: () => void;
   /** What the player says back in the room once the conversation is over. */
   after?: string;
+  /** A full-screen scene to play once the conversation is over, e.g. a minigame (its key). */
+  scene?: string;
 }
 
 export interface Item {

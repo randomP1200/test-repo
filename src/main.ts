@@ -6,6 +6,7 @@ import { RoomScene } from './scenes/RoomScene';
 import { DialogueScene } from './scenes/DialogueScene';
 import { DeliveryScene } from './scenes/DeliveryScene';
 import { ChatScene } from './scenes/ChatScene';
+import { ShopScene } from './scenes/ShopScene';
 
 // A new game opens with the intro; a saved one carries on where it was (?intro plays it anyway).
 // ?room=piritori starts in that room, for trying out rooms the story doesn't reach yet.
@@ -17,7 +18,7 @@ for (const item of params.get('give')?.split(',') ?? []) give(item);
 for (const f of params.get('flags')?.split(',') ?? []) setFlag(f);
 if (params.has('give') || params.has('flags')) save();
 const intro = (!hadSave && !jump) || params.has('intro');
-const rest = [DialogueScene, DeliveryScene, ChatScene];
+const rest = [DialogueScene, DeliveryScene, ChatScene, ShopScene];
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,

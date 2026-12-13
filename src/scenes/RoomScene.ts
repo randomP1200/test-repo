@@ -603,7 +603,12 @@ export class RoomScene extends Phaser.Scene {
         if (step.shake) this.cameras.main.shake(step.shake, 0.006);
         for (const m of step.move ?? []) {
           const img = this.props.find((p) => p.prop.key === m.key)?.img;
-          if (img) this.tweens.add({ targets: img, x: m.to[0], y: m.to[1], duration: m.ms });
+          if (!img) continue;
+          const to: Record<string, number> = {};
+          if (m.to) [to.x, to.y] = m.to;
+          if (m.alpha !== undefined) to.alpha = m.alpha;
+          if (m.scale !== undefined) to.scale = m.scale / RENDER_SCALE;
+          this.tweens.add({ targets: img, ...to, duration: m.ms });
         }
         const moving = Math.max(0, ...(step.move ?? []).map((m) => m.ms));
         const wait = step.wait ?? Math.max(moving, step.line ? 1800 + step.line.length * 55 : 0);

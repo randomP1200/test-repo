@@ -30,7 +30,7 @@ The story starts in Malmi, moves around Helsinki and the surrounding areas, then
   - **(suggestion)** More cameos: in the crowd at Friday's gig, or on the deck of the Stockholm ferry. Abroad, one unexplained appearance, squatting on the cobbles outside Rouen Cathedral or on the steps of the Hagia Sophia. Saved for the very end: the one time he stands up.
 - **The beanie guy.** One of the three guys outside Malmintori. Skinny as a skeleton and very pale, almost grey: you can count his ribs. Shirtless and barefoot in the rain (he sold his shoes), in a black flame-pattern beanie, early-2000s sport sunglasses and sweatpants. Sunken, bloodshot eyes, a couple of teeth missing, picked scabs on his face and chest: an obvious junkie. Jittery, can't keep still, keeps checking over his shoulder. Friendly enough, but there's something sly and a bit nasty in his grin. A shoplifter by trade. He does the shop run in the courier's ankle chain.
 - **The roadie.** The greasy-haired guy in the green bomber jacket, the second of the three. A roadie for an old local metal band until they split up, out of work ever since. **(suggestion)** The band: Kiskopora ("rail drill", a nod to Malmi's railway; name not decided, and our own invention, not a real band). Long greasy hair, scuff marks on his face, a scar on his forehead, MOTÖRHEAD and NUCLEAR ASSAULT patches on the bomber's chest, ripped jeans and boots. Already well drunk, and running out of juice. He causes the scene in the liquor store.
-- **The Securinator guards.** Two mall security guards inside Malmin Nova, from a made-up security company, Securinator, in black uniforms. A tall Black man with a shaved head and a short beard, who keeps the back stairwell door and won't let anyone up; and a stocky blonde woman with her hair in a tight bun, who keeps an eye on the liquor store. Bored, calm, seen it all. When the roadie kicks off in the liquor store, the two of them hogtie him with zip ties and carry him away between them, which leaves the stairwell door free.
+- **The Securinator guards.** Two mall security guards inside Malmin Nova, from a made-up security company, Securinator, in black uniforms. A tall Black man with a shaved head and a short beard, who keeps the back stairwell door and won't let anyone up; and a stocky blonde woman with her hair in a tight bun, who keeps an eye on the liquor store. Bored, calm, seen it all. When the roadie kicks off in the liquor store, the two of them wrestle him in a cartoon fight cloud, hogtie him with zip ties and carry him away between them, which leaves the stairwell door free.
 - **The barkeep at Harry's.** No name. Looks like a young, slightly chubby Eddy Merckx: dark combed-back hair with sideburns, and a bowling shirt.
 - **The mysterious figure.** Eavesdrops on the main character and the professor at Harry's Bar. Probably linked to the murder.
 - **The secret society.** A brotherhood in the spirit of the Templars or The Da Vinci Code, linked to old monasteries. Our own invention, not a real group.
@@ -237,12 +237,14 @@ Inside Malmin Nova, heard from by the restrooms:
 > **Roadie:** *(off)* I've had enough? I'll tell you who's had enough! *(a crash)*  
 > **Woman guard:** Not again. *(runs into the shop)*  
 > **Man guard:** *(into his radio)* Two here. On my way. *(runs after her)*  
-> *(A fight cloud rolls out of the shop door: boots, fists, a beer can, handcuffs, zip ties.)*  
+> *(An old-school cartoon fight cloud rolls out of the shop door, heads, fists and boots popping out of it all round.)*  
 > **Roadie:** Get off me! I was in the BAND!  
-> **Woman guard:** Hands behind your back, sir.  
-> **Man guard:** Zip ties. The long ones.  
+> **Woman guard:** Hands behind your back, sir!  
+> **Man guard:** Zip ties! The long ones!  
+> *(The dust clears: the roadie hogtied on the floor, the woman kneeling to pull the zip tie tight, the man dusting off his hands.)*  
 > **Roadie:** ROYALTIES!  
-> *(The guards walk off carrying him between them, hogtied.)*  
+> **Man guard:** That's the third time this month.  
+> *(The guards walk off carrying him between them.)*  
 > **Roadie:** This is police brutality!  
 > **Man guard:** We're not the police, sir.  
 > **Roadie:** *(off)* I want my CRATE!  

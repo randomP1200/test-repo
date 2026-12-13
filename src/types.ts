@@ -82,10 +82,14 @@ export interface Step {
   shake?: number;
 }
 
-/** A prop sliding to a new place, in a step of an `Act`. */
+/** A prop sliding to a new place, fading or growing, in a step of an `Act`. */
 export interface Move {
   key: string;
-  to: Point;
+  to?: Point;
+  /** How see-through it ends up: 0 is gone. */
+  alpha?: number;
+  /** How big it ends up against its picture's size. It grows from its top-left corner. */
+  scale?: number;
   ms: number;
 }
 

@@ -1257,7 +1257,7 @@ const iltakoulu: Room = {
 // storms the liquor store for his "royalties" (flag roadieStorms; the conversation that leads
 // there isn't built yet), there's a scuffle, and the two of them carry him off hogtied, which
 // leaves the stairwell door free (flag guardsGone). For now the way in is `?room=novaHall`.
-/** How far the scuffle has got: 0 before it, then each guard running, the fight, the carry-off. */
+/** How far the scuffle has got: 0 before it, then each guard running, the fight cloud, it clearing, him hogtied, the carry-off. */
 let scuffle = 0;
 /** The man at the stairwell door holding his hand up to stop the player. */
 let stopping = false;
@@ -1275,16 +1275,19 @@ const scuffleAct = {
     { then: () => (scuffle = 3), move: [{ key: 'nova-guard-m-run', to: [175, 82.5] as Point, ms: 1300 }] },
     {
       then: () => (scuffle = 4),
-      move: [{ key: 'nova-cloud', to: [156, 68] as Point, ms: 1500 }],
+      move: [{ key: 'nova-cloud', to: [167.5, 68] as Point, ms: 1500 }],
       by: 'nova-cloud',
       line: 'Get off me! I was in the BAND!',
       shake: 300,
     },
-    { by: 'nova-cloud', line: 'Hands behind your back, sir.' },
-    { by: 'nova-cloud', line: 'Zip ties. The long ones.', shake: 200 },
-    { by: 'nova-cloud', line: 'ROYALTIES!' },
+    { by: 'nova-cloud', line: 'Hands behind your back, sir!' },
+    { by: 'nova-cloud', line: 'Zip ties! The long ones!', shake: 200 },
+    // The dust clears: hogtied on the floor.
+    { then: () => (scuffle = 5), move: [{ key: 'nova-cloud', to: [152, 47] as Point, alpha: 0, scale: 1.25, ms: 700 }], wait: 900 },
+    { then: () => (scuffle = 6), by: 'nova-tie', line: 'ROYALTIES!' },
+    { by: 'nova-tie', line: "That's the third time this month." },
     {
-      then: () => (scuffle = 5),
+      then: () => (scuffle = 7),
       move: [{ key: 'nova-carry', to: [-30, 85] as Point, ms: 2800 }],
       by: 'nova-carry',
       line: 'This is police brutality!',
@@ -1293,7 +1296,7 @@ const scuffleAct = {
     { move: [{ key: 'nova-carry', to: [-260, 85] as Point, ms: 2200 }], by: [40, 120] as Point, line: 'I want my CRATE!' },
     {
       then: () => {
-        scuffle = 6;
+        scuffle = 8;
         setFlag('guardsGone');
       },
       line: "And nobody's minding the stairwell door.",
@@ -1327,13 +1330,15 @@ const novaHall: Room = {
     },
     { key: 'nova-guard-f-run', x: 80, y: 103.5, baseline: 214, visible: () => guardsHere() && scuffle === 1 },
     {
-      key: 'nova-cloud', x: 124, y: 46, baseline: 236,
-      visible: () => scuffle === 4,
-      life: { kind: 'loop', frames: ['nova-cloud2', 'nova-cloud3'], fps: 7, jitter: 1.5 },
+      key: 'nova-cloud', x: 135.5, y: 46, baseline: 236.1,
+      visible: () => scuffle === 4 || scuffle === 5,
+      life: { kind: 'loop', frames: ['nova-cloud2', 'nova-cloud3', 'nova-cloud4'], fps: 6, jitter: 1.5 },
     },
+    // Under the cloud as it clears: the roadie hogtied on the floor, the guards over him.
+    { key: 'nova-tie', x: 110.5, y: 73, baseline: 236, visible: () => scuffle === 5 || scuffle === 6 },
     {
       key: 'nova-carry', x: 108, y: 85, baseline: 232,
-      visible: () => scuffle === 5,
+      visible: () => scuffle === 7,
       life: { kind: 'loop', frames: ['nova-carry2'], fps: 3, bob: 1.5 },
     },
   ],

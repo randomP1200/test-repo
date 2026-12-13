@@ -6,7 +6,8 @@ import { COLORS, FONT } from '../ui';
 
 // The shop run (story.md, step 8): the beanie guy's heist in Spectrum, the supermarket in
 // Malmintori, played as a little maze-chase game seen from above. He runs on his own; the
-// player only turns him left or right (or round, with a quick double tap). First the three
+// player steers him with an on-screen joystick (one in each side panel, for either thumb) or
+// the arrow keys, and he takes the next opening that way. First the three
 // red buttons in the corners, which unlock the meat counter in the middle; then the sirloin
 // off the counter; then out through the door he came in by. Three Securinator guards walk the
 // aisles, slowly and not very cleverly. Three catches and the run is over: try again, or
@@ -54,8 +55,10 @@ const RUN = 4.6;
 const WALK = 2.4;
 const WALK_HOT = 2.8;
 const LIVES = 3;
-/** Two taps on the same button within this many ms: turn right round. */
-const DOUBLE_TAP = 300;
+/** The joystick: base and knob radius, and how far the knob must go before it counts. */
+const STICK_R = 40;
+const KNOB_R = 17;
+const STICK_DEAD = 7;
 
 /** Said back outside Malmintori. */
 const WON = "There he is. Out the door, cardigan flapping, a whole sirloin under his arm. Nobody's even running after him.";
@@ -88,6 +91,8 @@ interface Guard extends Actor {
   startDelay: number;
 }
 
+type StickDraw = (kx: number, ky: number, dir: number) => void;
+
 type Phase = 'intro' | 'play' | 'caught' | 'over' | 'won';
 
 export class ShopScene extends Phaser.Scene {
@@ -97,8 +102,11 @@ export class ShopScene extends Phaser.Scene {
   private unlocked = false;
   private hasMeat = false;
   private lives = LIVES;
-  private queued = 0;
-  private lastTap = { turn: 0, at: 0 };
+  /** A direction (0 up, 1 right, 2 down, 3 left) waiting for the next opening, or -1. */
+  private queued = -1;
+  /** Where the joystick is pushed, or -1. */
+  private stickDir = -1;
+  private stick: { x: number; y: number; id: number; draw: StickDraw } | null = null;
   private phase: Phase = 'intro';
   private closing = false;
   private fails = 0;
@@ -122,8 +130,9 @@ export class ShopScene extends Phaser.Scene {
     this.unlocked = false;
     this.hasMeat = false;
     this.lives = LIVES;
-    this.queued = 0;
-    this.lastTap = { turn: 0, at: 0 };
+    this.queued = -1;
+    this.stickDir = -1;
+    this.stick = null;
     this.phase = 'intro';
     this.closing = false;
     this.fails = 0;
@@ -161,12 +170,15 @@ export class ShopScene extends Phaser.Scene {
     });
     this.guards = [g(13, 7, 'm', 'him', 0.55, 1200), g(17, 13, 'f', 'ahead', 0.45, 2600), g(13, 13, 'm', 'wander', 0.15, 4000)];
 
-    this.input.keyboard?.on('keydown-LEFT', () => this.turn(-1));
-    this.input.keyboard?.on('keydown-A', () => this.turn(-1));
-    this.input.keyboard?.on('keydown-RIGHT', () => this.turn(1));
-    this.input.keyboard?.on('keydown-D', () => this.turn(1));
-    this.input.keyboard?.on('keydown-DOWN', () => this.turn(2));
-    this.input.keyboard?.on('keydown-S', () => this.turn(2));
+    const keys: [string, number][] = [
+      ['UP', 0], ['W', 0], ['RIGHT', 1], ['D', 1], ['DOWN', 2], ['S', 2], ['LEFT', 3], ['A', 3],
+    ];
+    for (const [key, d] of keys) this.input.keyboard?.on(`keydown-${key}`, () => this.want(d));
+    this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
+      if (this.stick && p.id === this.stick.id) this.moveStick(p);
+    });
+    this.input.on('pointerup', (p: Phaser.Input.Pointer) => this.releaseStick(p));
+    this.input.on('pointerupoutside', (p: Phaser.Input.Pointer) => this.releaseStick(p));
 
     this.resetRun();
     this.showIntro();
@@ -265,7 +277,7 @@ export class ShopScene extends Phaser.Scene {
     }
   }
 
-  /** The sign, the status, the lives, and the two big turn buttons. */
+  /** The sign, the status, the lives, and the two joysticks. */
   private drawSide(): void {
     const left = OX / 2;
     // SPECTRUM, in the colours of the spectrum.
@@ -283,7 +295,7 @@ export class ShopScene extends Phaser.Scene {
       this.livesIcons.push(this.add.image(STAGE_W - OX / 2 - 22 + i * 22, 26, 'shop-beanie').setDisplaySize(18, 18));
     }
     this.text(STAGE_W - OX / 2, 40, 'tries left', 8, '#8f8aa3').setOrigin(0.5, 0);
-    this.text(STAGE_W - OX / 2, 58, 'Turn him with the\nbuttons, or ← and →.\nTap twice to turn round.', 8, '#8f8aa3')
+    this.text(STAGE_W - OX / 2, 58, 'Steer him with either\nstick, or the arrow keys.\nHe takes the next\nturning that way.', 8, '#8f8aa3')
       .setOrigin(0.5, 0)
       .setAlign('center')
       .setLineSpacing(2);
@@ -293,36 +305,66 @@ export class ShopScene extends Phaser.Scene {
       .setDepth(20)
       .setVisible(false);
 
-    this.turnButton(OX / 2, 205, -1);
-    this.turnButton(STAGE_W - OX / 2, 205, 1);
+    this.joystick(OX / 2, 205);
+    this.joystick(STAGE_W - OX / 2, 205);
   }
 
-  private turnButton(x: number, y: number, turn: -1 | 1): void {
-    const r = 42;
+  /** A joystick: grab the knob (or anywhere near it) and push it the way he should go. */
+  private joystick(x: number, y: number): void {
     const g = this.add.graphics().setDepth(5);
-    const draw = (down: boolean) => {
+    const draw: StickDraw = (kx, ky, dir) => {
+      const active = kx !== x || ky !== y;
       g.clear();
-      g.fillStyle(down ? 0xe0a84a : 0x2e2840, 0.95).fillCircle(x, y, r);
-      g.lineStyle(2, 0x4b4366, 1).strokeCircle(x, y, r);
-      // A curved arrow over the top, coming down on the side it turns to.
-      const col = down ? 0x1b1726 : 0xe8e2d0;
-      const rad = 15;
-      g.lineStyle(5, col, 1).beginPath();
-      if (turn < 0) g.arc(x, y + 6, rad, 0, -Math.PI, true);
-      else g.arc(x, y + 6, rad, -Math.PI, 0, false);
-      g.strokePath();
-      const tip = x + turn * rad;
-      g.fillStyle(col, 1).fillTriangle(tip - 7, y + 4, tip + 7, y + 4, tip, y + 14);
+      g.fillStyle(0x2e2840, 0.95).fillCircle(x, y, STICK_R);
+      g.lineStyle(2, active ? 0xe0a84a : 0x4b4366, 1).strokeCircle(x, y, STICK_R);
+      // An arrowhead on the rim for each way, the pushed one lit.
+      for (let d = 0; d < 4; d++) {
+        const [ax, ay] = [x + DX[d] * (STICK_R - 8), y + DY[d] * (STICK_R - 8)];
+        const [px, py] = [-DY[d], DX[d]];
+        g.fillStyle(d === dir ? 0xe0a84a : 0x6a6286, 1).fillTriangle(
+          ax + DX[d] * 4, ay + DY[d] * 4,
+          ax + px * 5 - DX[d] * 2, ay + py * 5 - DY[d] * 2,
+          ax - px * 5 - DX[d] * 2, ay - py * 5 - DY[d] * 2,
+        );
+      }
+      g.fillStyle(0x000000, 0.3).fillCircle(kx + 1.5, ky + 2.5, KNOB_R);
+      g.fillStyle(active ? 0xe0a84a : 0xe8e2d0, 1).fillCircle(kx, ky, KNOB_R);
+      g.lineStyle(2, 0x1b1726, 0.5).strokeCircle(kx, ky, KNOB_R);
+      g.lineStyle(1.5, 0xffffff, active ? 0.35 : 0.6).strokeCircle(kx - 1, ky - 1, KNOB_R - 5);
     };
-    draw(false);
-    this.text(x, y + r + 4, turn < 0 ? 'LEFT' : 'RIGHT', 10, '#8f8aa3').setOrigin(0.5, 0).setDepth(5);
-    const zone = this.add.zone(x, y, r * 2, r * 2).setInteractive({ useHandCursor: true }).setDepth(5);
-    zone.on('pointerdown', () => {
-      draw(true);
-      this.turn(turn);
+    draw(x, y, -1);
+    const zone = this.add.zone(x, y, STICK_R * 2.8, STICK_R * 2.8).setInteractive().setDepth(5);
+    zone.on('pointerdown', (p: Phaser.Input.Pointer) => {
+      if (this.stick) return;
+      this.stick = { x, y, id: p.id, draw };
+      this.moveStick(p);
     });
-    zone.on('pointerup', () => draw(false));
-    zone.on('pointerout', () => draw(false));
+  }
+
+  private moveStick(p: Phaser.Input.Pointer): void {
+    const s = this.stick;
+    if (!s) return;
+    const pt = this.cameras.main.getWorldPoint(p.x, p.y);
+    let [dx, dy] = [pt.x - s.x, pt.y - s.y];
+    const len = Math.hypot(dx, dy);
+    const max = STICK_R - KNOB_R + 4;
+    if (len > max) [dx, dy] = [(dx * max) / len, (dy * max) / len];
+    let dir = -1;
+    if (len > STICK_DEAD) dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : dy > 0 ? 2 : 0;
+    // Keep the knob off dead centre while it's held, so it shows as grabbed.
+    s.draw(s.x + (dx || 0.01), s.y + dy, dir);
+    if (dir !== this.stickDir) {
+      this.stickDir = dir;
+      if (dir >= 0) this.want(dir);
+    }
+  }
+
+  private releaseStick(p: Phaser.Input.Pointer): void {
+    const s = this.stick;
+    if (!s || p.id !== s.id) return;
+    s.draw(s.x, s.y, -1);
+    this.stick = null;
+    this.stickDir = -1;
   }
 
   private text(x: number, y: number, s: string, size: number, color: string): Phaser.GameObjects.Text {
@@ -352,7 +394,7 @@ export class ShopScene extends Phaser.Scene {
   /** Back to where they started, for a fresh try or after a catch. */
   private resetPositions(): void {
     Object.assign(this.hero, { c: 29, r: 19, p: 0, dir: 3, moving: true, anim: 0 });
-    this.queued = 0;
+    this.queued = -1;
     for (const g of this.guards) {
       Object.assign(g, { c: g.home[0], r: g.home[1], p: 0, dir: 1, moving: true, waitUntil: this.time.now + g.startDelay });
     }
@@ -372,39 +414,28 @@ export class ShopScene extends Phaser.Scene {
 
   // ---------------------------------------------------------------- input
 
-  /** -1 left, 1 right, 2 right round. A turn waits for the next opening that way. */
-  private turn(t: number): void {
+  /** 0 up, 1 right, 2 down, 3 left. He goes that way now if he can, or at the next opening. */
+  private want(d: number): void {
     if (this.phase !== 'play') return;
-    const now = this.time.now;
     const h = this.hero;
-    if (t !== 2 && this.lastTap.turn === t && now - this.lastTap.at < DOUBLE_TAP) t = 2;
-    this.lastTap = { turn: t === 2 ? 0 : t, at: now };
-    if (t === 2) {
-      this.queued = 0;
-      if (h.moving && h.p > 0) {
-        // Turn round between two tiles: he's now heading back to the one he came from.
-        Object.assign(h, { c: h.c + DX[h.dir], r: h.r + DY[h.dir], p: 1 - h.p, dir: (h.dir + 2) % 4 });
-      } else {
-        h.dir = (h.dir + 2) % 4;
-        h.moving = this.open(h.c + DX[h.dir], h.r + DY[h.dir]);
-      }
+    const opens = (dir: number) => this.open(h.c + DX[dir], h.r + DY[dir]);
+    if (h.moving && d === h.dir) {
+      this.queued = -1;
       return;
     }
-    const nd = (h.dir + t + 4) % 4;
-    if (!h.moving || h.p === 0) {
-      // Standing still: turn on the spot, and go if that way is open.
-      h.dir = nd;
-      h.moving = this.open(h.c + DX[nd], h.r + DY[nd]);
-      this.queued = 0;
+    if (h.moving && h.p > 0 && d === (h.dir + 2) % 4) {
+      // Turn round between two tiles: he's now heading back to the one he came from.
+      Object.assign(h, { c: h.c + DX[h.dir], r: h.r + DY[h.dir], p: 1 - h.p, dir: d });
+      this.queued = -1;
       return;
     }
-    if (h.p < 0.3 && this.open(h.c + DX[nd], h.r + DY[nd])) {
-      // Only just past an opening: let him take it anyway.
-      Object.assign(h, { p: 0, dir: nd });
-      this.queued = 0;
+    // Standing still, on a tile, or only just past an opening: take it now.
+    if ((!h.moving || h.p < 0.3) && opens(d)) {
+      Object.assign(h, { p: 0, dir: d, moving: true });
+      this.queued = -1;
       return;
     }
-    this.queued = t;
+    this.queued = h.moving ? d : -1;
   }
 
   // ---------------------------------------------------------------- the game
@@ -412,6 +443,8 @@ export class ShopScene extends Phaser.Scene {
   update(_time: number, delta: number): void {
     if (this.phase !== 'play') return;
     const dt = Math.min(delta, 50) / 1000;
+    // Held against a wall, the stick takes him the moment that way is open.
+    if (!this.hero.moving && this.stickDir >= 0) this.want(this.stickDir);
     this.stepHero(dt);
     for (const g of this.guards) this.stepGuard(g, dt);
     this.place(this.hero);
@@ -438,12 +471,9 @@ export class ShopScene extends Phaser.Scene {
       h.r += DY[h.dir];
       this.arrive();
       if (this.phase !== 'play') return;
-      if (this.queued) {
-        const nd = (h.dir + this.queued + 4) % 4;
-        if (this.open(h.c + DX[nd], h.r + DY[nd])) {
-          h.dir = nd;
-          this.queued = 0;
-        }
+      if (this.queued >= 0 && this.open(h.c + DX[this.queued], h.r + DY[this.queued])) {
+        h.dir = this.queued;
+        this.queued = -1;
       }
       if (!this.open(h.c + DX[h.dir], h.r + DY[h.dir])) {
         h.moving = false;
@@ -590,9 +620,9 @@ export class ShopScene extends Phaser.Scene {
   /** An arrow on him for a turn he's waiting to make. */
   private drawHint(): void {
     const g = this.hintG.clear();
-    if (!this.queued) return;
+    if (this.queued < 0) return;
     const h = this.hero;
-    const nd = (h.dir + this.queued + 4) % 4;
+    const nd = this.queued;
     const [x, y] = this.at(...this.pos(h));
     const [ax, ay] = [x + DX[nd] * 10, y + DY[nd] * 10];
     g.fillStyle(0xe0a84a, 1);

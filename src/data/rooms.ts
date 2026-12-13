@@ -1508,7 +1508,7 @@ const iltakoulu: Room = {
 // keep watch: the man by the stairwell door, who won't let anyone up, and the woman by the
 // liquor store. Once the player tells the roadie about the poster (dialogues.ts), he storms the
 // liquor store for his "royalties" (flag roadieStorms): there's a scuffle, and the two guards
-// carry him off hogtied, down the hallway, which leaves the stairwell door free (flag guardsGone).
+// carry him off hogtied, across to the bottom right where their room is, which leaves the stairwell door free (flag guardsGone).
 // The guards' pictures were painted for an earlier stand-in of this room, so they're scaled to
 // this one's perspective (Prop.scale), and the running ones mirrored to run left.
 /** How far the scuffle has got: 0 before it, then each guard running, the fight cloud, it clearing, him hogtied, the carry-off. */
@@ -1540,21 +1540,22 @@ const scuffleAct = {
     { then: () => (scuffle = 5), move: [{ key: 'nova-cloud', to: [52, 70] as Point, alpha: 0, scale: 0.97, ms: 700 }], wait: 900 },
     { then: () => (scuffle = 6), by: 'nova-tie', line: 'ROYALTIES!' },
     { by: 'nova-tie', line: "That's the third time this month." },
+    // Off across the floor to the bottom right, where the guards' room is, still yelling. Each stop
+    // keeps the carry's feet on the floor at the size the perspective gives there.
     {
       then: () => (scuffle = 7),
-      move: [{ key: 'nova-carry', to: [97, 111] as Point, scale: 0.436, ms: 2800 }],
+      move: [{ key: 'nova-carry', to: [176, 101] as Point, scale: 1.016, ms: 2600 }],
       by: 'nova-carry',
       line: 'This is police brutality!',
     },
-    { move: [{ key: 'nova-carry', to: [140, 115] as Point, scale: 0.241, ms: 2400 }], by: 'nova-carry', line: "We're not the police, sir. They're waiting outside." },
-    // Off down the hallway towards the lobby, still yelling.
+    { move: [{ key: 'nova-carry', to: [330, 98] as Point, scale: 1.14, ms: 2200 }], by: 'nova-carry', line: "We're not the police, sir. They're waiting outside." },
     {
-      move: [{ key: 'nova-carry', to: [152, 118] as Point, scale: 0.15, alpha: 0, ms: 2200 }],
-      by: [165, 110] as Point,
+      move: [{ key: 'nova-carry', to: [680, 94] as Point, scale: 1.4, ms: 2600 }],
+      by: [590, 190] as Point,
       line: 'You communists! You fascists! I thought this was a free country!',
       shake: 200,
     },
-    { by: [160, 105] as Point, line: 'I want my CRATE!' },
+    { by: [600, 200] as Point, line: 'I want my CRATE!' },
     {
       then: () => {
         scuffle = 8;
@@ -1759,7 +1760,8 @@ const novaHall: Room = {
     // Under the cloud as it clears: the roadie hogtied on the floor, the guards over him.
     { key: 'nova-tie', x: 21.8, y: 94, baseline: 228, scale: 0.822, visible: () => scuffle === 5 || scuffle === 6 },
     {
-      key: 'nova-carry', x: 16.1, y: 103, baseline: 228, scale: 0.85,
+      // Drawn in front of the player: it comes across the foreground.
+      key: 'nova-carry', x: 16.1, y: 103, baseline: 270, scale: 0.85,
       visible: () => scuffle === 7,
       life: { kind: 'loop', frames: ['nova-carry2'], fps: 3, bob: 1.5 },
     },
@@ -1785,7 +1787,10 @@ const novaHall: Room = {
     },
     {
       id: 'screen', name: 'advert screen', area: [112, 100, 32, 66], stand: [160, 180],
-      look: 'The back of the same advert screen. Swirling away at nobody from this side too.',
+      look: () => {
+        setFlag('sawPoster');
+        return '"Fränk 16 & Ratapäälliköt, 30: reunion lager. Holi Market." The same ad as the poster, glowing.';
+      },
     },
     {
       id: 'sign', name: 'sign', area: [135, 0, 350, 52], stand: [300, 200],

@@ -45,7 +45,21 @@ A Viking pendant found in the Sipoonkorpi swamp. It has some power or meaning th
 - **(suggestion) The orb is Christian.** A royal orb with a cross on top (a *globus cruciger*), the symbol of a Christian ruler. A pagan Thor's hammer as the key to a Christian orb would stand for the peace between Rollo's Vikings and the Franks: Rollo was baptised when he received Normandy in 911. It fits the idea of the pendant as one half of a pair.
 - **(suggestion) The eyes.** The face's two round eyes could matter too: line them up with something, or let light through them in the Cité Immersive Viking projection.
 - **The orb is the piece the professor hid in the Cité Immersive Viking.** They steal it during the break-in.
-- **Still open:** where do they take it to use the key, and what does it open or reveal?
+- **The pendant is the first of three keys to the orb.** See below.
+
+## The orb and the staff
+
+How it works:
+- The orb has one keyhole. The pendant goes in, and a second hole opens. The second key goes in, and a third hole opens. The third key goes in, and a fourth hole opens, which takes a long rod.
+- So the orb takes three keys in all, the pendant first, and then the rod. Put together, it's a staff: the rod with the orb on top and the three keys sticking out of it. It looks a bit like a papal cross staff, but it doesn't have to be linked to the church.
+- **The rod is in Bursa**, in Turkey, where İskender kebab was invented. A legendary kebab place there uses it as its kebab skewer, and the hero has to steal it.
+
+Suggestions:
+- **(suggestion) The orb drives the route.** Each time a hole opens, there's an engraved clue inside pointing to where the next key is.
+- **(suggestion) The kebab gag.** İskender Efendi is said to have come up with roasting the meat on a vertical spit in Bursa in the 1860s. In the game, his very first vertical spit was the rod. It has been turning meat for 150 years, and nobody knew what it was. Bursa was the Byzantine city of Prusa until 1326, so a rod from the Byzantine side, Varangian Guard times, ending up there is believable.
+- **(suggestion)** The kebab place is our own invention, not the real Kebapçı İskender, which the family still runs, since the hero steals their skewer.
+- **(suggestion) What the finished staff opens: the Lemminkäinen temple in Sipoo.** Harald Hardrada made his fortune in the emperor's Varangian Guard in Constantinople, then went home through Kyiv, where he married Yaroslav the Wise's daughter, and Novgorod, and sailed on to Sweden. The Viking sea route east ran along Finland's south coast, past Sipoo. So in the game, Ior Bock's treasure legend is true, but not the way he told it: the treasure is part of Harald's Byzantine hoard, hidden on the coast on his way home. And the pendant came out of a swamp a few kilometres from the lock it finally opens.
+- **Still open:** where the second and third keys are (candidates: Champagne or Orval, and Foinikas), what is inside the temple besides gold, and what the eavesdropper's group wants with it.
 
 ## Inventory items to remember
 
@@ -349,8 +363,9 @@ The Ior Bock lore goes into the story at some point.
 - **The real background.** The Temple of Lemminkäinen is a cave at Gumbostrand in Sipoo, the same municipality as Sipoonkorpi. From the 1980s on, Ior Bock (1942–2010), a Helsinki tour guide and self-styled mystic, told a "family saga" that put an ancient pagan temple full of treasure inside the hill. Digging started in 1987 and found nothing, and treasure hunters were still at it in the 2020s. A real treasure legend in Sipoo sits nicely next to a Viking find in a Sipoo swamp.
 - **The scene.** The temple is opened. Inside, a circle of old men who all look like Ior Bock, in monk-like robes. One of them says: "It's time for the holy circle of saunasolmu." The hero: "Shit, that's my cue to leave." The old men drop their robes. Fade out.
 - Bock himself died in 2010, so the old men are lookalike followers, not him.
-- **(suggestion) Placement: the weekend after the gig.** Looking up the pendant online, the first thing he finds is the Lemminkäinen legend: a pagan treasure in Sipoo, a few kilometres from where he found the pendant. He goes to look and walks into the ceremony. For a moment he, and the player, think the robed men are the secret society. They aren't. After that he finds the professor's name instead.
-- **(suggestion) Or at the very end.** Back from the journey, the temple is opened for real, and the circle is the game's last joke before the credits.
+- **(suggestion) Placement: set up early, pay off at the end.**
+  - **The weekend after the gig.** Looking up the pendant online, the first thing he finds is the Lemminkäinen legend: a pagan treasure in Sipoo, a few kilometres from where he found the pendant. He goes to the cave. Robed old men are chanting outside it, and for a moment he, and the player, think they're the secret society. He notices a strange round hollow carved in the rock, doesn't know what it is, and leaves. After that he finds the professor's name instead.
+  - **The ending.** Back from the journey with the finished staff, it fits the hollow. The temple opens, and then the holy circle of saunasolmu is the game's last joke before the credits.
 
 ### Act 3, Monday: the professor
 
@@ -439,7 +454,7 @@ Suggestions to build on these:
 **The night break-in**
 - A classic adventure set piece: three unlikely burglars in a dark immersive show, with projections and sound effects going off around them.
 - They steal the orb, the piece the professor hid there.
-- They take it somewhere to use the pendant as its key. Where is still open.
+- The pendant clicks into the orb's keyhole, and a second hole opens. Now they need the second key (see the orb and the staff).
 - The eavesdropper attacks again.
 
 **Other places in Rouen (suggestion)**
@@ -455,7 +470,7 @@ Real history to build on (suggestions):
 - **Orval.** A Trappist abbey and brewery with a legend about a lost ring brought back from a spring by a trout. The trout with the ring is on its logo, and the legend suits a mystery about an old piece of jewellery.
 - **The eastern route.** Finland was on the Vikings' route through Russia to Constantinople, where Vikings served in the emperor's guard. There's Viking-age runic graffiti carved into the Hagia Sophia in Istanbul, which could be a great late-game location.
 - **The Templars' last base.** The Templars bought Cyprus from Richard the Lionheart in 1191, and after Acre fell in 1291 their headquarters moved to Cyprus, where they stayed until the order was broken up in 1307–1312. A believable place for them to hide something just before the end. See Foinikas under locations abroad.
-- **Possible route:** Helsinki → Gotland or Sweden → Belgian monasteries → Normandy → Istanbul. Pick two or three of these, not all.
+- **(suggestion) Route for the keys:** Rouen (the orb, the pendant) → the second key in Champagne or at Orval → the third key at Foinikas, Cyprus → Istanbul → Bursa (the rod) → back to Sipoo and the Lemminkäinen temple.
 
 ## Real ancestry to build on
 
@@ -490,6 +505,8 @@ So the monks link the wine regions, the Templars and the Trappist breweries. I l
 
 ### A possible core mystery (suggestion)
 
+Partly replaced by the orb and the staff: the pendant is now the first of three keys, not one half of a pair. The peace between Rollo and the Burgundians could still be the story behind the first two keys.
+
 - The pendant is one half of a pair, made when Rollo's Vikings and the Burgundians made peace.
 - The other half went to Burgundy with a marriage and ended up in the care of Cistercian monks. They hid it, and the secret passed on to the Templars and later to the Trappists.
 - The secret society are the guardians. The eavesdropper's group wants to bring the two halves together for their own ends.
@@ -505,7 +522,8 @@ So the monks link the wine regions, the Templars and the Trappist breweries. I l
   - The reservoir is a dam lake, far too big to drain, and its level already rises and falls: in wet winters the water reaches the houses, in dry years the village stands on dry ground. **(suggestion)** So a dry year has already dropped the water, and the doorway is in a smaller basin at the foot of the cliff, an old rock-cut cistern cut off from the lake by a low wall. Drain that: open an old sluice, or siphon it out with a hose. Or open the dam's bottom outlet, then a "three days later" card.
   - **(suggestion)** Placement: after France, on the way east, before Istanbul.
   - For concept art, start from a freely licensed photo (Wikimedia Commons, for example) or our own, not a watermarked stock photo.
-- **Istanbul:** the Hagia Sophia and its Viking runes, following Harald Hardrada's trail. A possible finale.
+- **Istanbul:** the Hagia Sophia and its Viking runes, following Harald Hardrada's trail. **(suggestion)** The runes point on to Bursa.
+- **Bursa:** where İskender kebab was invented, and the first Ottoman capital. The rod for the staff is the kebab skewer in a legendary kebab place, and the hero steals it.
 
 ## Art direction
 
@@ -538,7 +556,7 @@ So the monks link the wine regions, the Templars and the Trappist breweries. I l
 ## Open questions
 
 1. ~~Tone~~ Decided: mostly a dark historical mystery with glimpses of comedy.
-2. What is the pendant's secret? (See the suggested core mystery above.)
+2. Partly answered: the pendant is the first of three keys to the orb, which becomes a staff (see the orb and the staff). What the finished staff opens is still open.
 3. The main character's name. (Decided so far: 20 years old, works at a liquor store, lives in Malmi.)
 4. Partly answered: the gig is the friend's band's big chance in front of record company people. What does the main character himself get out of it?
 5. Who is the mysterious figure, and what do they want?

@@ -1410,7 +1410,14 @@ const scuffleAct = {
       line: 'This is police brutality!',
     },
     { move: [{ key: 'nova-carry', to: [-150, 85] as Point, ms: 2400 }], by: 'nova-carry', line: "We're not the police, sir. They're waiting outside." },
-    { move: [{ key: 'nova-carry', to: [-260, 85] as Point, ms: 2200 }], by: [40, 120] as Point, line: 'I want my CRATE!' },
+    // Out of the picture, still yelling.
+    {
+      move: [{ key: 'nova-carry', to: [-260, 85] as Point, ms: 2200 }],
+      by: [60, 120] as Point,
+      line: 'You communists! You fascists! I thought this was a free country!',
+      shake: 200,
+    },
+    { by: [30, 125] as Point, line: 'I want my CRATE!' },
     {
       then: () => {
         scuffle = 8;

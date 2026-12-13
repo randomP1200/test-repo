@@ -253,7 +253,8 @@ Inside Malmin Nova, heard from by the restrooms:
 > **Man guard:** That's the third time this month.  
 > *(The guards walk off carrying him between them.)*  
 > **Roadie:** This is police brutality!  
-> **Man guard:** We're not the police, sir.  
+> **Man guard:** We're not the police, sir. They're waiting outside.  
+> **Roadie:** *(carried out of the picture)* You communists! You fascists! I thought this was a free country!  
 > **Roadie:** *(off)* I want my CRATE!  
 > **Hero:** And nobody's minding the stairwell door.
 

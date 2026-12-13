@@ -342,6 +342,16 @@ The BMW:
 - **(suggestion)** During the gig, a stranger shows a little too much interest in the pendant, a first hint of danger. He could be one of the "record company people".
 - **(suggestion)** Over the weekend the main character looks up the pendant online and finds the professor's name at the university.
 
+### The Lemminkäinen temple (placement open)
+
+The Ior Bock lore goes into the story at some point.
+
+- **The real background.** The Temple of Lemminkäinen is a cave at Gumbostrand in Sipoo, the same municipality as Sipoonkorpi. From the 1980s on, Ior Bock (1942–2010), a Helsinki tour guide and self-styled mystic, told a "family saga" that put an ancient pagan temple full of treasure inside the hill. Digging started in 1987 and found nothing, and treasure hunters were still at it in the 2020s. A real treasure legend in Sipoo sits nicely next to a Viking find in a Sipoo swamp.
+- **The scene.** The temple is opened. Inside, a circle of old men who all look like Ior Bock, in monk-like robes. One of them says: "It's time for the holy circle of saunasolmu." The hero: "Shit, that's my cue to leave." The old men drop their robes. Fade out.
+- Bock himself died in 2010, so the old men are lookalike followers, not him.
+- **(suggestion) Placement: the weekend after the gig.** Looking up the pendant online, the first thing he finds is the Lemminkäinen legend: a pagan treasure in Sipoo, a few kilometres from where he found the pendant. He goes to look and walks into the ceremony. For a moment he, and the player, think the robed men are the secret society. They aren't. After that he finds the professor's name instead.
+- **(suggestion) Or at the very end.** Back from the journey, the temple is opened for real, and the circle is the game's last joke before the credits.
+
 ### Act 3, Monday: the professor
 
 - He calls the university and gets hold of the professor.
@@ -444,6 +454,7 @@ Real history to build on (suggestions):
 - **Viking raids on monasteries.** Vikings raided monasteries, including in what is now Belgium and the Netherlands. A relic taken in a raid, later hidden and guarded by monks, is believable.
 - **Orval.** A Trappist abbey and brewery with a legend about a lost ring brought back from a spring by a trout. The trout with the ring is on its logo, and the legend suits a mystery about an old piece of jewellery.
 - **The eastern route.** Finland was on the Vikings' route through Russia to Constantinople, where Vikings served in the emperor's guard. There's Viking-age runic graffiti carved into the Hagia Sophia in Istanbul, which could be a great late-game location.
+- **The Templars' last base.** The Templars bought Cyprus from Richard the Lionheart in 1191, and after Acre fell in 1291 their headquarters moved to Cyprus, where they stayed until the order was broken up in 1307–1312. A believable place for them to hide something just before the end. See Foinikas under locations abroad.
 - **Possible route:** Helsinki → Gotland or Sweden → Belgian monasteries → Normandy → Istanbul. Pick two or three of these, not all.
 
 ## Real ancestry to build on
@@ -490,6 +501,10 @@ So the monks link the wine regions, the Templars and the Trappist breweries. I l
 - **Champagne:** Troyes and the Templars, Clairvaux Abbey, the chalk cellars of Reims or Épernay (dark and atmospheric: puzzles with riddling racks and wine labels as codes).
 - **Burgundy:** the hill of Vergy, Cîteaux Abbey, the Clos de Vougeot vineyard.
 - **Belgium:** Trappist abbeys such as Orval.
+- **Cyprus: Foinikas.** An abandoned village near Paphos, its ruins on top of a cliff above the Asprokremmos reservoir. Local legend says the Knights Templar founded it. The evidence is thin, which suits a game about where history ends and legend begins. Puzzle: drain the water basin below the cliff, and a doorway to something appears at the bottom.
+  - The reservoir is a dam lake, far too big to drain, and its level already rises and falls: in wet winters the water reaches the houses, in dry years the village stands on dry ground. **(suggestion)** So a dry year has already dropped the water, and the doorway is in a smaller basin at the foot of the cliff, an old rock-cut cistern cut off from the lake by a low wall. Drain that: open an old sluice, or siphon it out with a hose. Or open the dam's bottom outlet, then a "three days later" card.
+  - **(suggestion)** Placement: after France, on the way east, before Istanbul.
+  - For concept art, start from a freely licensed photo (Wikimedia Commons, for example) or our own, not a watermarked stock photo.
 - **Istanbul:** the Hagia Sophia and its Viking runes, following Harald Hardrada's trail. A possible finale.
 
 ## Art direction

@@ -1572,6 +1572,13 @@ let scuffle = 0;
 /** The man at the stairwell door holding his hand up to stop the player. */
 let stopping = false;
 const guardsHere = (): boolean => !flag('guardsGone');
+// The Fränk 16 reunion lager ad in Holi Market, on the poster and the screen.
+const readFrankAd = (lead = ''): string => {
+  setFlag('sawPoster');
+  return flag('heardBand')
+    ? `${lead}"Fränk 16 & Ratapäälliköt, 30: reunion lager." That's the bomber guy's band! Four old rockers and a can, and no roadie in sight.`
+    : `${lead}"Fränk 16 & Ratapäälliköt, 30: reunion lager." Four grey metalheads with their arms folded, and a beer can. Never heard of them.`;
+};
 const store: Point = [70, 110];
 const scuffleAct = {
   when: () => flag('roadieStorms') && guardsHere(),
@@ -1831,22 +1838,17 @@ const novaHall: Room = {
           : 'Holi Market, the liquor store. Wine on the left, the hard stuff further in, and a cashier who has seen it all.',
       use: "I've got 7,50 and it's bus fare. Not tonight.",
     },
+    // The Fränk 16 ad, on the poster and the screen. Looking or double-tapping both count as
+    // having seen it (sawPoster), for the roadie's beer run.
     {
       id: 'poster', name: 'poster', area: [8, 72, 26, 100], stand: [110, 238],
-      look: () => {
-        setFlag('sawPoster');
-        return flag('heardBand')
-          ? '"Fränk 16 & Ratapäälliköt, 30: reunion lager." That\'s the bomber guy\'s band! Four old rockers and a can, and no roadie in sight.'
-          : '"Fränk 16 & Ratapäälliköt, 30: reunion lager." Four grey metalheads with their arms folded, and a beer can. Never heard of them.';
-      },
-      use: "It's behind glass. And I don't need a poster, I need a fan.",
+      look: () => readFrankAd(),
+      use: () => readFrankAd("It's behind glass. "),
     },
     {
       id: 'screen', name: 'advert screen', area: [112, 100, 32, 66], stand: [160, 180],
-      look: () => {
-        setFlag('sawPoster');
-        return '"Fränk 16 & Ratapäälliköt, 30: reunion lager. Holi Market." The same ad as the poster, glowing.';
-      },
+      look: () => readFrankAd(),
+      use: () => readFrankAd("Not a touch screen. "),
     },
     {
       id: 'sign', name: 'sign', area: [135, 0, 350, 52], stand: [300, 200],

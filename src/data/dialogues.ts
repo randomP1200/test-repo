@@ -471,12 +471,12 @@ const roadieTopics: DialogueChoice[] = [
   { text: 'Nice patches.', once: true, next: 'patches' },
   { text: "You've had a few, haven't you?", once: true, next: 'drunk' },
   // Sending him into the liquor store (story.md, step 6): he'll be refused, there'll be a scene,
-  // and the guards will leave the stairwell door. Once the guard has stopped the player, and
-  // the player knows Fränk 16 & Ratapäälliköt was his band and has seen the poster in Nova.
+  // and the guards will leave the stairwell door. Once the player knows Fränk 16 & Ratapäälliköt
+  // was his band and has seen their ad in Nova's liquor store.
   {
     text: "Your old band's got its own beer now.",
     once: true,
-    show: () => flag('heardBand') && flag('sawPoster') && flag('guardStopped') && !flag('roadieStorms'),
+    show: () => flag('heardBand') && flag('sawPoster') && !flag('roadieStorms'),
     next: 'reunion',
   },
   { text: 'See you.', next: 'bye' },

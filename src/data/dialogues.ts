@@ -61,7 +61,10 @@ const courier: Dialogue = {
   name: 'Courier',
   portrait: 'portrait-courier',
   start: () => {
-    if (flag('trolleyBroke')) return flag('needCold') ? 'stillCold' : 'broken';
+    if (flag('trolleyBroke')) {
+      if (has('sirloin')) return flag('sirloinShown') ? 'sirloinAgain' : 'sirloin';
+      return flag('needCold') ? 'stillCold' : 'broken';
+    }
     if (flag('courierLoaded')) return 'loaded';
     if (flag('helpHome')) return 'waiting';
     if (flag('paid')) return 'stuck';
@@ -274,6 +277,31 @@ const courier: Dialogue = {
       choices: [{ text: "I'm on it.", next: 'bye' }],
     },
     bye: { say: ["Yeah. I'll be here. Obviously."], choices: [] },
+
+    // ---- the sirloin (story.md, step 9); the zip ties then go on with a fade (rooms.ts)
+    sirloin: {
+      say: ['Is that... a whole sirloin?'],
+      choices: [{ text: "Don't ask where it came from.", next: 'sirloinHow' }],
+    },
+    sirloinHow: {
+      say: [
+        "I wasn't going to.",
+        "Frozen solid, too. That's perfect.",
+        "But how's it staying on? I'm not hobbling home holding a steak to my ankle like a phone.",
+      ],
+      choices: [
+        {
+          text: 'Leave that to me.',
+          next: 'bye',
+          then: () => setFlag('sirloinShown'),
+          after: 'Something to strap it on with. Something that pulls tight and never lets go.',
+        },
+      ],
+    },
+    sirloinAgain: {
+      say: ["It's going soft at the edges. Whatever you're doing, do it fast."],
+      choices: [{ text: "I'm on it.", next: 'bye' }],
+    },
   },
 };
 

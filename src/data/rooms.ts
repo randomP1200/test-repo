@@ -14,7 +14,38 @@ const bagHere = (): boolean => (!flag('gotJob') || flag('paid')) && !flag('couri
 const trolleyInHall = (): boolean => !flag('gotTrolley');
 const courierSits = (): boolean => !flag('courierLoaded');
 const courierInPassageTrolley = (): boolean => flag('courierLoaded') && !flag('trolleyBroke');
-const courierAtTori = (): boolean => flag('trolleyBroke');
+const courierAtTori = (): boolean => flag('trolleyBroke') && !flag('courierGone');
+// The ankle (story.md, step 9): zip-tied, he stands up by the empty trolley, says his
+// thanks and hobbles off home. `hobbling` is where that's got to: 0 standing, 1 on his way.
+let hobbling = 0;
+const courierUp = (): boolean => flag('ankleTied') && !flag('courierGone');
+
+const ankleAct = {
+  when: courierUp,
+  steps: [
+    { then: () => (hobbling = 0), by: 'tori-courier-hobble', line: "It's cold. That's actually... good." },
+    { by: 'tori-courier-hobble', line: 'My mum used to put frozen peas on things like this.' },
+    { line: 'Peas. Say that to him, I dare you.', face: -1 as const },
+    { by: 'tori-flames', line: "You don't put peas on a man." },
+    { by: 'tori-courier-hobble', line: 'Better. I can make it home from here. Slowly.' },
+    { by: 'tori-courier-hobble', line: "The bike can wait till tomorrow. If it's still there." },
+    { by: 'tori-courier-hobble', line: "Thanks. Really. And tomorrow I eat the sirloin. Best dinner I'll have had all month." },
+    {
+      then: () => (hobbling = 1),
+      move: [{ key: 'tori-courier-go', to: [30, 167] as Point, ms: 3600 }],
+      by: 'tori-flames',
+      line: 'Enjoy it, man. Vegetarian, me.',
+    },
+    { move: [{ key: 'tori-courier-go', to: [-60, 167] as Point, ms: 3200 }], wait: 3300 },
+    {
+      then: () => {
+        hobbling = 0;
+        setFlag('courierGone');
+      },
+      line: "Right. The bus to Kallio. Jomppe's buying.",
+    },
+  ],
+};
 
 /**
  * The courier's e-bike stands outside Malmin Nova until the player rides it to Makalu,
@@ -438,7 +469,19 @@ const malmintori: Room = {
       life: { kind: 'smoke', drag: 'tori-gopnik-smoke', tip: [241.9, 214.5], mouth: [242.6, 196.6] },
     },
     // The broken-down trolley with the courier in it, at the far left.
-    { key: 'tori-trolley', x: 40, y: 163.5, baseline: 248, visible: courierAtTori, obstacle: [8, 206, 136, 42] }, // and the corner behind it
+    {
+      key: 'tori-trolley', x: 40, y: 163.5, baseline: 248,
+      visible: () => courierAtTori() && !flag('ankleTied'),
+      obstacle: [8, 206, 136, 42], // and the corner behind it
+    },
+    // Once he's out of it: the empty trolley, and him with the sirloin zip-tied to his ankle.
+    { key: 'tori-trolley-empty', x: 44, y: 172, baseline: 247, visible: () => flag('ankleTied'), obstacle: [8, 206, 136, 42] },
+    { key: 'tori-courier-hobble', x: 118, y: 167, baseline: 253, visible: () => courierUp() && hobbling === 0 },
+    {
+      key: 'tori-courier-go', x: 118, y: 167, baseline: 253,
+      visible: () => courierUp() && hobbling === 1,
+      life: { kind: 'loop', frames: ['tori-courier-hobble2'], fps: 2.5, bob: 1 },
+    },
     { key: 'tori-bomber', x: 259.4, y: 164.9, baseline: 230.5, visible: () => roadieHere(), life: { kind: 'sip', sip: 'tori-bomber-sip' } },
     {
       key: 'tori-flames', x: 292.7, y: 165.4, baseline: 230.5,
@@ -446,6 +489,7 @@ const malmintori: Room = {
     },
   ],
   rain: { ground: [[0, 205, 640, 65]] },
+  onEnter: ankleAct,
 
   hotspots: [
     {
@@ -464,11 +508,31 @@ const malmintori: Room = {
       visible: courierAtTori,
       look: "The courier, in a shopping trolley with three wheels, outside Malmintori, in the rain. Not his finest hour.",
       talk: 'courier',
+      // The sirloin goes on his ankle (story.md, step 9): showing it to him, then the zip ties.
+      itemTalk: { sirloin: () => (flag('sirloinShown') ? 'sirloinAgain' : 'sirloin') },
+      fade: {
+        when: () => has('sirloin') && !flag('ankleTied'),
+        item: 'zipties',
+        dragOnly: true,
+        startLine: 'Sirloin on the ankle, zip ties round it. Pull tight.',
+        card: 'Zip. Zip. Zip. Zip.',
+        then: () => {
+          remove('sirloin');
+          setFlag('ankleTied');
+        },
+        at: [204, 246],
+        face: -1,
+      },
       useItem: {
         cash: "He's broke too. Let him keep his own half.",
-        // Wrapping it round his ankle is the next step (story.md, step 9).
-        sirloin: "Frozen solid. That's going on his ankle, as soon as I work out how to keep it there.",
+        zipties: "Zip-tie him into the trolley? He isn't going anywhere anyway.",
       },
+    },
+    {
+      id: 'emptyTrolley', name: 'shopping trolley', area: [48, 176, 96, 70], stand: [166, 250],
+      visible: () => flag('courierGone'),
+      look: "Three wheels and no courier. Somebody from the station hall will come looking for it. Not me.",
+      use: "It's got three wheels, and I've got two legs. I'll walk.",
     },
     {
       id: 'shopList', name: 'shop sign', area: [530, 0, 44, 110], stand: [520, 230],

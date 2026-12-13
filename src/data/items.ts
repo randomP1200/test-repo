@@ -21,4 +21,8 @@ export const ITEMS: Record<string, Item> = {
     name: '7,50 €',
     look: "Seven euros fifty. Enough for the bus to Kallio and back. The beer's on my friend.",
   },
+  trolley: {
+    name: 'shopping trolley',
+    look: "A shopping trolley from the station hall. Don't ask where I'm keeping it. One wheel has ideas of its own.",
+  },
 };

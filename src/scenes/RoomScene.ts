@@ -3,7 +3,7 @@ import { STAGE_W, STAGE_H, ROOM_H, RENDER_SCALE } from '../config';
 import { ROOMS } from '../data/rooms';
 import { ITEMS } from '../data/items';
 import { state, save, resetState, hadSave } from '../state';
-import type { Exit, Hotspot, Point, Prop, Reaction, Rect, Ride, Room } from '../types';
+import type { Exit, Fade, Hotspot, Point, Prop, Reaction, Rect, Ride, Room } from '../types';
 import { COLORS, FONT } from '../ui';
 import { asset } from '../assets';
 import { Weather } from './weather';
@@ -54,6 +54,8 @@ interface SceneData {
   intro?: boolean;
   /** Out of a close-up of this part of the room: start zoomed in on it, then zoom out. */
   zoomOut?: Rect;
+  /** After something done off screen (a hotspot's `fade`): fade in slowly, as if time has passed. */
+  slow?: boolean;
 }
 
 /** Everything the rooms show. The intro queues it too, so it loads while the intro plays. */
@@ -272,7 +274,7 @@ export class RoomScene extends Phaser.Scene {
       this.updateSentence();
     });
 
-    cam.fadeIn(this.initData.intro ? 600 : this.initData.quick ? 120 : 250, 0, 0, 0);
+    cam.fadeIn(this.initData.intro || this.initData.slow ? 600 : this.initData.quick ? 120 : 250, 0, 0, 0);
     const zoomOut = this.initData.zoomOut;
     if (zoomOut) {
       // Back out of a close-up: from that part of the room out to the whole of it.
@@ -398,9 +400,12 @@ export class RoomScene extends Phaser.Scene {
     return !this.obstacles().some(([ox, oy, ow, oh]) => x > ox - 4 && x < ox + ow + 4 && y > oy - 2 && y < oy + oh + 2);
   }
 
-  /** The room's obstacles, and the bike while it's parked here: walk round the front of it. */
+  /** The room's obstacles, the shown props' ones, and the bike while it's parked here: walk round the front of it. */
   private obstacles(): Rect[] {
-    const fixed = this.room.obstacles ?? [];
+    const fixed = [
+      ...(this.room.obstacles ?? []),
+      ...(this.room.props ?? []).filter((p) => p.obstacle && (!p.visible || p.visible())).map((p) => p.obstacle!),
+    ];
     const bike = this.room.bike;
     if (!bike || !bike.here() || this.mounted) return fixed;
     const [bx, by] = bike.at;
@@ -486,6 +491,11 @@ export class RoomScene extends Phaser.Scene {
       return;
     }
 
+    if (h.fade?.when() && (action === 'use' || (action === 'item' && item === h.fade.item))) {
+      this.fadeTo(h.fade);
+      return;
+    }
+
     if (action === 'item' && item) {
       reaction = h.useItem?.[item] ?? `I don't think the ${ITEMS[item].name} works on the ${h.name}.`;
     } else if (h.exit) {
@@ -541,6 +551,22 @@ export class RoomScene extends Phaser.Scene {
       // line's timer counts from now rather than from when the overlay opened.
       if (line) this.time.delayedCall(30, () => this.say(line));
     });
+  }
+
+  /** Fade to black, do something off screen, and fade back in (see `Fade`). */
+  private fadeTo(f: Fade): void {
+    this.leaving = true;
+    this.hideHints();
+    this.setInventory(false);
+    this.speechUntil = 0;
+    const cam = this.cameras.main;
+    cam.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+      f.then?.();
+      state.room = f.to ?? this.room.id;
+      save();
+      this.scene.restart({ spawn: f.at, face: f.face, message: f.line, slow: true } satisfies SceneData);
+    });
+    cam.fadeOut(500, 0, 0, 0);
   }
 
   private goToRoom(to: string, at: Point, quick = false, ride?: SceneData['ride'], zoom?: Pick<Exit, 'zoomIn' | 'zoomOut'>): void {

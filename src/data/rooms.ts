@@ -1,5 +1,5 @@
 import type { Rect, Room, Walker } from '../types';
-import { flag, setFlag, give, has } from '../state';
+import { flag, setFlag, give, has, remove } from '../state';
 import { rect, rainThrough } from './paint';
 
 // ---------------------------------------------------------------------------
@@ -8,7 +8,13 @@ import { rect, rainThrough } from './paint';
 // ---------------------------------------------------------------------------
 
 /** The courier's bag sits beside him, except while the player has it. */
-const bagHere = (): boolean => !flag('gotJob') || flag('paid');
+const bagHere = (): boolean => (!flag('gotJob') || flag('paid')) && !flag('courierLoaded');
+// Helping the courier home: the trolley from the station hall, the courier in it in the
+// passage, and the trolley broken down outside Malmintori with him still in it.
+const trolleyInHall = (): boolean => !flag('gotTrolley');
+const courierSits = (): boolean => !flag('courierLoaded');
+const courierInPassageTrolley = (): boolean => flag('courierLoaded') && !flag('trolleyBroke');
+const courierAtTori = (): boolean => flag('trolleyBroke');
 
 /**
  * The courier's e-bike stands outside Malmin Nova until the player rides it to Makalu,
@@ -181,7 +187,6 @@ const asema: Room = {
   perspective: { horizon: 120, scale: 1.03 },
   spawn: [240, 230],
   obstacles: [
-    [20, 235, 72, 17], // the trolley
     [114, 172, 17, 4], // the pillar
     [146, 163, 25, 6], // the kiosk's board
     [446, 200, 33, 27], // the stool with the crate
@@ -189,7 +194,9 @@ const asema: Room = {
   props: [
     { key: 'asema-wall', x: 13, y: 105, baseline: 235 },
     { key: 'asema-pillar', x: 113, y: 94, baseline: 176 },
-    { key: 'asema-trolley', x: 12, y: 176.5, baseline: 245 },
+    // The trolley stays here until the player takes it for the courier.
+    { key: 'asema-trolley-shadow', x: 3, y: 223, visible: trolleyInHall },
+    { key: 'asema-trolley', x: 12, y: 176.5, baseline: 245, visible: trolleyInHall, obstacle: [20, 235, 72, 17] },
   ],
 
   hotspots: [
@@ -236,12 +243,21 @@ const asema: Room = {
     {
       id: 'slush', name: 'slush', area: [344, 190, 78, 16], stand: [380, 214],
       look: "Slush, and it's only October. Somebody's tracked winter in early.",
-      use: "I'm not touching that.",
+      use: () => (flag('needCold') ? "Cold, yes. But you can't wrap slush round an ankle, and it's half cigarette ends." : "I'm not touching that."),
     },
     {
       id: 'trolley', name: 'shopping trolley', area: [14, 178, 84, 76], stand: [108, 250],
-      look: 'A shopping trolley, a long way from its shop. Somebody pushed it up here and lost interest.',
-      use: 'It rolls. Mostly. One wheel has ideas of its own.',
+      visible: trolleyInHall,
+      look: () =>
+        flag('helpHome')
+          ? 'A shopping trolley. Room for a grown man, if he folds up.'
+          : 'A shopping trolley, a long way from its shop. Somebody pushed it up here and lost interest.',
+      use: () => {
+        if (!flag('helpHome')) return 'It rolls. Mostly. One wheel has ideas of its own.';
+        give('trolley');
+        setFlag('gotTrolley');
+        return "Come on, you. You've got a passenger.";
+      },
     },
     {
       // Behind the end of the white wall, the walkway goes left past the kiosk.
@@ -270,18 +286,20 @@ const passage: Room = {
   bounds: (y) => [350 - (y - 120) * 2.77 + 8, 385 + (y - 120) * 0.79 - 28],
   perspective: { horizon: 115, scale: 1.18 },
   spawn: [40, 256],
-  obstacles: [[72, 182, 168, 44]], // the courier's legs and his bag
   props: [
     // The bag goes with the player while they do his deliveries.
     { key: 'passage-bag', x: 68.5, y: 159, baseline: 226, visible: bagHere },
-    { key: 'passage-courier-shadow', x: 127.5, y: 144.1 },
+    { key: 'passage-courier-shadow', x: 127.5, y: 144.1, visible: courierSits },
     {
-      key: 'passage-courier', x: 127.5, y: 144.1, baseline: 211,
+      // His legs and his bag are in the way.
+      key: 'passage-courier', x: 127.5, y: 144.1, baseline: 211, visible: courierSits, obstacle: [72, 182, 168, 44],
       life: {
         kind: 'rock',
         lean: ['passage-courier-pain-b1', 'passage-courier-pain', 'passage-courier-pain-f1', 'passage-courier-pain-f2', 'passage-courier-pain-f3'],
       },
     },
+    // In the trolley, hugging his bag, ready to be pushed down to Malmintori.
+    { key: 'passage-trolley', x: 133, y: 109.5, baseline: 223, visible: courierInPassageTrolley, obstacle: [134, 196, 112, 26] },
   ],
 
   hotspots: [
@@ -317,8 +335,24 @@ const passage: Room = {
     },
     {
       id: 'farEnd', name: 'Malmintori', area: [336, 92, 62, 30], stand: [370, 152],
+      visible: () => !courierInPassageTrolley(),
       exit: { to: 'malmintori', at: [370, 210] },
       look: 'Down there: Malmintori. Shops, buses, and the kebab place.',
+    },
+    {
+      // With the courier in the trolley, the way down to Malmintori is a push. The next room,
+      // inside Malmintori, isn't built yet: the trolley breaks down out the front.
+      id: 'pushOn', name: 'Malmintori', area: [336, 92, 62, 30], stand: [126, 232],
+      visible: courierInPassageTrolley,
+      look: "Down there: Malmintori, and the way to his place. It's a push.",
+      fade: {
+        when: () => true,
+        then: () => setFlag('trolleyBroke'),
+        to: 'malmintori',
+        at: [166, 250],
+        face: -1,
+        line: 'Clunk. One of the wheels just... left. That trolley has done its last shift.',
+      },
     },
     {
       id: 'bag', name: 'delivery bag', area: [76, 166, 64, 62], stand: [150, 238],
@@ -328,6 +362,19 @@ const passage: Room = {
     },
     {
       id: 'courier', name: 'courier', area: [138, 150, 98, 70], stand: [252, 226],
+      visible: courierSits,
+      // With the trolley from the station hall: in he goes (off screen).
+      fade: {
+        when: () => has('trolley'),
+        item: 'trolley',
+        then: () => {
+          remove('trolley');
+          setFlag('courierLoaded');
+        },
+        at: [126, 232],
+        face: 1,
+        line: 'In he goes, bag and all. He weighs a ton, and the bag weighs another. Now, down to Malmintori.',
+      },
       look: 'A Mol7 courier on the wet floor, holding his ankle and rocking. Whatever he did to it, it hurts.',
       talk: 'courier',
       useItem: {
@@ -339,6 +386,13 @@ const passage: Room = {
           flag('deliveriesDone') ? "I'd better tell him what happened first." : "He lent me those for a reason. Makalu's waiting.",
         cash: "He's broke too. Let him keep his own half.",
       },
+    },
+    {
+      id: 'courierTrolley', name: 'courier', area: [140, 112, 106, 108], stand: [126, 232],
+      visible: courierInPassageTrolley,
+      look: 'The courier, folded into a shopping trolley, hugging his bag. He has never looked less like an independent entrepreneur.',
+      talk: 'courier',
+      useItem: { cash: "He's broke too. Let him keep his own half." },
     },
     {
       id: 'toHall', name: 'station hall', area: [0, 232, 64, 38], stand: [24, 258],
@@ -369,6 +423,8 @@ const malmintori: Room = {
       key: 'tori-gopnik', x: 224.1, y: 185.7, baseline: 230.5,
       life: { kind: 'smoke', drag: 'tori-gopnik-smoke', tip: [241.9, 214.5], mouth: [242.6, 196.6] },
     },
+    // The broken-down trolley with the courier in it, at the far left.
+    { key: 'tori-trolley', x: 40, y: 163.5, baseline: 248, visible: courierAtTori, obstacle: [8, 206, 136, 42] }, // and the corner behind it
     { key: 'tori-bomber', x: 259.4, y: 164.9, baseline: 230.5, life: { kind: 'sip', sip: 'tori-bomber-sip' } },
     {
       key: 'tori-flames', x: 292.7, y: 165.4, baseline: 230.5,
@@ -390,12 +446,19 @@ const malmintori: Room = {
       look: 'Through Malmintori and up the passage to the station.',
     },
     {
+      id: 'courier', name: 'courier', area: [42, 163, 78, 86], stand: [166, 250],
+      visible: courierAtTori,
+      look: "The courier, in a shopping trolley with three wheels, outside Malmintori, in the rain. Not his finest hour.",
+      talk: 'courier',
+      useItem: { cash: "He's broke too. Let him keep his own half." },
+    },
+    {
       id: 'shopList', name: 'shop sign', area: [530, 0, 44, 110], stand: [520, 230],
       look: 'The list of shops. Half of them closed years ago, and nobody has updated the sign.',
       use: 'Way up there. Not my job.',
     },
     {
-      id: 'bin', name: 'rubbish bin', area: [158, 194, 12, 16], stand: [150, 232],
+      id: 'bin', name: 'rubbish bin', area: [158, 194, 12, 16], stand: [166, 232],
       look: "Overflowing with empty cans. I can guess who's been filling it.",
       use: 'No deposit cans in there. Somebody beat me to it.',
     },
@@ -420,6 +483,8 @@ const malmintori: Room = {
       look: "Skin and bones, and pale as a ghost. No shirt, no shoes, flaming beanie and sport sunglasses. In this rain. And he keeps checking over his shoulder, like someone's after him.",
       use: '"Where are your shoes?" "Sold \'em." He says it like it was a great deal.',
       talk: 'beanie',
+      // Not much to say to each other until the courier needs something cold.
+      talkWhen: () => flag('needCold'),
     },
   ],
 };

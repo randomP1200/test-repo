@@ -37,6 +37,25 @@ export interface Hotspot {
   cutscene?: { key: string; when: () => boolean; then?: { to: string; at: Point; face: -1 | 1 } };
   /** Double tap, or dragging `ride.key` onto it, gets on the bike and rides off (while `ride.when()`). */
   ride?: Ride;
+  /** Double tap, or dragging `fade.item` onto it, does something off screen (while `fade.when()`). */
+  fade?: Fade;
+}
+
+/**
+ * Something the player does off screen, like loading the courier into a shopping trolley:
+ * the room fades to black, `then` runs, and the game fades back in, here or in another room,
+ * with the player standing at `at` and saying `line`.
+ */
+export interface Fade {
+  when: () => boolean;
+  /** Dragging this item onto the hotspot also does it. */
+  item?: string;
+  then?: () => void;
+  /** The room to fade back in to; this one if left out. */
+  to?: string;
+  at: Point;
+  face?: -1 | 1;
+  line?: string;
 }
 
 /** A way out of a room, and where the player stands in the next one. */
@@ -142,6 +161,8 @@ export interface Prop {
    */
   baseline?: number;
   visible?: () => boolean;
+  /** Floor the player walks around while the picture is shown, like the room's `obstacles`. */
+  obstacle?: Rect;
   /** Brings the picture to life by switching between more pictures of the same size (src/scenes/life.ts). */
   life?: Life;
 }

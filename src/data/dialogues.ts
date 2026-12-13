@@ -16,7 +16,10 @@ import { flag, setFlag, give, remove, has } from '../state';
 //
 // Visits go: first/again (talk) -> deal (after the offer) -> working (before
 // setting off) / bikeAway (bike left at Makalu) -> payout (after the
-// deliveries) -> after.
+// deliveries) -> stuck (paid, but he can't walk) -> waiting (the player has
+// promised to get him home) -> loaded (in the trolley from the station hall,
+// in the passage) -> broken / stillCold (the trolley broke down outside
+// Malmintori, and he needs something cold on the ankle).
 const courierTopics: DialogueChoice[] = [
   { text: 'Rough night?', once: true, next: 'ankle', then: () => setFlag('courierAnkle') },
   {
@@ -51,11 +54,17 @@ const courierTopics: DialogueChoice[] = [
   { text: 'See you around.', next: 'bye' },
 ];
 
+// After the split: the player offers to get him home (story.md, "helping the courier home").
+const homeChoice: DialogueChoice = { text: 'How are you getting home, on that ankle?', next: 'home' };
+
 const courier: Dialogue = {
   name: 'Courier',
   portrait: 'portrait-courier',
   start: () => {
-    if (flag('paid')) return 'after';
+    if (flag('trolleyBroke')) return flag('needCold') ? 'stillCold' : 'broken';
+    if (flag('courierLoaded')) return 'loaded';
+    if (flag('helpHome')) return 'waiting';
+    if (flag('paid')) return 'stuck';
     if (flag('deliveriesDone')) return 'payout';
     if (flag('bikeOut')) return 'bikeAway';
     if (flag('gotJob')) return 'working';
@@ -203,20 +212,75 @@ const courier: Dialogue = {
       ],
       choices: [{ text: "That gets me to Kallio and back. My friend's buying the beer.", next: 'cheers' }],
     },
-    cheers: { say: ['Lucky you. Drink one for me.'], choices: [] },
-    after: {
+    cheers: { say: ['Lucky you. Drink one for me.'], choices: [homeChoice] },
+
+    // ---- getting him home
+    stuck: {
       say: ['Go on. Kallio. Before your friend drinks your beer.'],
-      choices: [{ text: 'Look after that ankle.', next: 'bye' }],
+      choices: [homeChoice, { text: 'Look after that ankle.', next: 'bye' }],
+    },
+    home: {
+      say: [
+        'Home? Over the tracks and up the hill. Twenty minutes, on two good feet.',
+        "On one, I don't know. I'll sit here until it stops hurting. Or until Monday.",
+      ],
+      choices: [
+        { text: 'A taxi?', once: true, next: 'taxi' },
+        { text: "I'll get you home. Somehow.", next: 'somehow', then: () => setFlag('helpHome') },
+      ],
+    },
+    taxi: {
+      say: ['With seven fifty? A taxi driver would laugh at me through the window and drive off.'],
+      choices: [{ text: "I'll get you home. Somehow.", next: 'somehow', then: () => setFlag('helpHome') }],
+    },
+    somehow: {
+      say: [
+        'Somehow.',
+        "You're serious. You've got your bus fare and you're still here.",
+        "Okay. But I can't hop all the way. You'd have to carry me. Or wheel me, like a sack of potatoes.",
+      ],
+      choices: [],
+    },
+    waiting: {
+      say: ['So. Somehow?', "I'm not hopping. Carry me, or find something with wheels."],
+      choices: [{ text: 'Working on it.', next: 'bye' }],
+    },
+    loaded: {
+      say: ['This is the least dignified moment of my life.', 'And I deliver dinners on a bike, in the rain, for a rating.'],
+      choices: [{ text: 'Hold on to the bag. Next stop, Malmintori.', next: 'puddles' }],
+    },
+    puddles: { say: ['Mind the puddles.'], choices: [] },
+    broken: {
+      say: ["Well. That's that, then.", "And no, I'm not getting out and walking. I tried it in my head. It hurt."],
+      choices: [{ text: 'Can you put any weight on it at all?', next: 'swelling' }],
+    },
+    swelling: {
+      say: [
+        "Look at it. It isn't an ankle any more, it's a balloon. The boot's the only thing holding it together.",
+        'It needs something cold on it, wrapped on tight, to bring the swelling down.',
+        'Then I could hobble. Slowly. Like a pensioner.',
+      ],
+      choices: [{ text: 'Where am I supposed to find something cold?', next: 'where', then: () => setFlag('needCold') }],
+    },
+    where: {
+      say: [
+        "It's October in Malmi. Everything's cold except the things you want cold.",
+        'Ask around. Those guys by the door look like they know where to get things.',
+      ],
+      choices: [],
+    },
+    stillCold: {
+      say: ['Anything cold yet?', "It's started to throb. In time with the rain."],
+      choices: [{ text: "I'm on it.", next: 'bye' }],
     },
     bye: { say: ["Yeah. I'll be here. Obviously."], choices: [] },
   },
 };
 
 // The two guys outside Malmintori who matter for the courier's ankle chain
-// (story.md, "helping the courier home"). For now they can be talked to from the
-// start, and it's small talk that sets them up: the shop run and the liquor store
-// scene come with the broken trolley, which is also when the chat should unlock
-// (use `talkWhen` on their hotspots).
+// (story.md, "helping the courier home"). The beanie guy talks once the courier,
+// stuck in the broken trolley, needs something cold on his ankle (`talkWhen` on
+// his hotspot). The roadie can still be talked to from the start, for now.
 
 // The jittery, shirtless one in the flaming beanie. A shoplifter by trade.
 const beanieTopics: DialogueChoice[] = [
@@ -225,7 +289,8 @@ const beanieTopics: DialogueChoice[] = [
   { text: "Aren't you cold?", once: true, next: 'cold' },
   { text: 'Nice sunglasses.', once: true, next: 'shades' },
   { text: 'What are you doing out here?', once: true, next: 'business', then: () => setFlag('beanieBusiness') },
-  { text: 'Could you get me something, then?', once: true, show: () => flag('beanieBusiness'), next: 'anything' },
+  { text: 'Could you get me something, then?', once: true, show: () => flag('beanieBusiness') && !flag('needCold'), next: 'anything' },
+  { text: 'My friend in the trolley needs something for his ankle.', once: true, show: () => flag('needCold'), next: 'magic' },
   { text: 'See you around.', next: 'bye' },
 ];
 
@@ -260,6 +325,35 @@ const beanie: Dialogue = {
     },
     anything: {
       say: ['Depends. What do you need?', "Nothing? Come back when you know. Everybody needs something, sooner or later.", 'Usually sooner.'],
+      choices: beanieTopics,
+    },
+    // ---- the courier's ankle
+    magic: {
+      say: [
+        "Him? In the trolley? Forget the ankle, man. Think bigger.",
+        "I've got something that'll take him right off his feet. In a good way.",
+        "A little bit of magic, and he floats home on air. Won't feel a thing till Tuesday.",
+      ],
+      choices: [
+        { text: 'No magic. Just something cold.', next: 'coldThing' },
+        { text: "He needs his ankle fixed, not his brain.", next: 'coldThing' },
+      ],
+    },
+    coldThing: {
+      say: [
+        "Your loss. Premium stuff. Locally sourced.",
+        "Something cold, then. Something you can wrap round an ankle. Nice and tight.",
+        "I can acquire something like that.",
+        "Don't ask where from. Ask how fast.",
+      ],
+      choices: [{ text: 'How fast?', next: 'top', then: () => setFlag('beanieCold') }],
+    },
+    top: {
+      say: [
+        'Fast. But not like this. No shirt in October, they spot you from the car park.',
+        'I need a top. Something with buttons. Respectable.',
+        'Get me one, and we talk.',
+      ],
       choices: beanieTopics,
     },
     bye: { say: ['Not if I see you first.'], choices: [] },

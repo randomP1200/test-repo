@@ -113,7 +113,7 @@ const tube: Room = {
     },
     {
       id: 'farEnd', name: 'towards Malmin Nova', area: [308, 104, 42, 24], stand: [318, 171],
-      exit: { to: 'novaHall', at: [20, 240] },
+      exit: { to: 'novaLobby', at: [70, 200] },
       look: 'The other end of the tube: down the stairs into Malmin Nova.',
     },
     {
@@ -665,8 +665,8 @@ const square: Room = {
     {
       // Into Malmin Nova: the corridor with the liquor store, and the stairs up to the station.
       id: 'novaDoors', name: 'Malmin Nova entrance', area: [234, 122, 49, 24], stand: [258, 164],
-      exit: { to: 'novaHall', at: [20, 240] },
-      look: 'Into Malmin Nova, and through it up the stairs to the station.',
+      exit: { to: 'novaLobby', at: [540, 182] },
+      look: 'Into Malmin Nova, up the escalator, and through it up the stairs to the station.',
     },
     {
       id: 'supermarket', name: 'supermarket', area: [315, 82, 75, 42], stand: [300, 168],
@@ -1562,6 +1562,85 @@ const scuffleAct = {
     },
   ],
 };
+// Malmin Nova's lobby on the first floor up, painted from a photo: the glass doors on the left go
+// up to the station (the tube), the escalator at the bottom right goes down to the main doors on
+// Ala-Malmintori, and the hallway straight ahead leads on to the liquor store, the restrooms and
+// the back stairwell (novaHall). The café on the right is the Amsterdam Coffee Shop (our name;
+// just coffee). Measured on the painting: the far end of the hallway is about 1.8 m tall people
+// 30 px high at y 121, and the left doors (about 2.1 m) 123 px high at y 185.
+const novaLobby: Room = {
+  id: 'novaLobby',
+  name: 'Malmin Nova',
+  background: 'nova-lobby',
+  walk: { left: 2, right: 636, top: 150, bottom: 266 },
+  // The shop windows' base runs off towards the hallway on the left; the café's front, then the glass
+  // round the escalator well, on the right.
+  bounds: (y) => [
+    y < 168 ? 112 + (168 - y) * 2.8 : y < 182 ? 112 - (y - 168) * 7.9 : 2,
+    y < 200 ? Math.min(636, 540 + (y - 150) * 1.7) : 636,
+  ],
+  perspective: { horizon: 95, scale: 1.17 },
+  spawn: [320, 162],
+  obstacles: [[494, 164, 12, 6]], // the pillar by the escalator
+  hotspots: [
+    {
+      id: 'shops', name: 'empty shops', area: [112, 64, 140, 104], stand: [200, 190],
+      look: 'Shops. Were shops. Dark glass, bare shelves, and a "coming soon" that went a long time ago.',
+      use: 'Locked. Nothing in there anyway, except the dark.',
+    },
+    {
+      id: 'stationSign', name: 'sign', area: [95, 0, 62, 28], stand: [140, 200],
+      look: 'Ylä-Malmi, Övre Malm: up to the station. In two languages, so nobody gets lost going up one flight of stairs.',
+    },
+    {
+      id: 'screen', name: 'advert screen', area: [306, 84, 24, 38], stand: [320, 156],
+      look: 'A screen glowing red at the end of the hallway, selling something to nobody.',
+      use: "It's not a touch screen. I checked. It's a red rectangle and it's winning.",
+    },
+    {
+      id: 'pictograms', name: 'signs', area: [528, 24, 112, 32], stand: [520, 200],
+      look: 'Toilets, parking, information. And then just colours, in case you need a colour.',
+    },
+    {
+      id: 'camera', name: 'security camera', area: [502, 0, 16, 12], stand: [480, 200],
+      look: 'A security camera. Somewhere a Securinator is watching me look at it.',
+      use: 'I wave. Somewhere a Securinator does not wave back.',
+    },
+    {
+      id: 'mats', name: 'doormats', area: [0, 186, 200, 84], stand: [120, 240],
+      look: 'Doormats, soaked through. Everyone from the station wipes their feet here, and then on the rest of the floor.',
+      use: 'I wipe my feet. Manners cost nothing. Nothing is what I can afford.',
+    },
+    {
+      id: 'floor', name: 'footprints', area: [220, 205, 200, 65], stand: [320, 250],
+      look: 'Wet footprints everywhere, in from the rain and out again. None of them stopped at the café.',
+    },
+    {
+      id: 'cafe', name: 'Amsterdam Coffee Shop', area: [398, 56, 242, 92], stand: [470, 168],
+      look: 'The Amsterdam Coffee Shop. Edison bulbs, plants, and a cinnamon bun the size of my head. Just coffee, despite the name. Everybody asks once.',
+      use: "A latte is five euros. That's two thirds of the bus fare to Kallio. I can smell it for free.",
+      useItem: {
+        cash: "Coffee or the bus to Kallio. The bus wins. Frank's buying the beers, not the coffee.",
+      },
+    },
+    {
+      id: 'toStation', name: 'doors to the station', area: [0, 56, 96, 128], stand: [70, 200],
+      exit: { to: 'tube', at: [318, 171] },
+      look: 'Glass doors, and the stairs up to the station on the other side: the tube, and the trains.',
+    },
+    {
+      id: 'hallway', name: 'hallway', area: [258, 74, 126, 70], stand: [320, 152],
+      exit: { to: 'novaHall', at: [20, 240] },
+      look: 'The hallway into the back of Nova: the liquor store, the restrooms and the back stairwell.',
+    },
+    {
+      id: 'escalator', name: 'escalator', area: [520, 120, 120, 92], stand: [530, 170],
+      exit: { to: 'square', at: [258, 164] },
+      look: 'The escalator down to the main doors, and out onto Ala-Malmintori.',
+    },
+  ],
+};
+
 const novaHall: Room = {
   id: 'novaHall',
   name: 'Malmin Nova',
@@ -1605,14 +1684,9 @@ const novaHall: Room = {
   ],
   hotspots: [
     {
-      id: 'toStation', name: 'stairs up to the station', area: [0, 60, 12, 140], stand: [8, 228],
-      exit: { to: 'tube', at: [318, 171] },
-      look: 'That way, round the corner: the stairs up to the tube and the station.',
-    },
-    {
-      id: 'outside', name: 'main doors', area: [0, 200, 30, 70], stand: [10, 250],
-      exit: { to: 'square', at: [258, 164] },
-      look: 'The main doors, out to Ala-Malmintori.',
+      id: 'toLobby', name: 'lobby', area: [0, 60, 30, 210], stand: [10, 240],
+      exit: { to: 'novaLobby', at: [320, 162] },
+      look: 'Back to the lobby: the café, the doors up to the station, and the escalator down to the main doors.',
     },
     {
       id: 'liquor', name: 'liquor store', area: [12, 65, 136, 127], stand: [100, 222],
@@ -2057,5 +2131,5 @@ const roof: Room = {
 };
 
 export const ROOMS: Record<string, Room> = {
-  tube, stairs, asema, passage, malmintori, square, novaHall, novaToilet, novaStairs, roof, makalu, piritori, vaasankatu, bouncer, iltakoulu,
+  tube, stairs, asema, passage, malmintori, square, novaLobby, novaHall, novaToilet, novaStairs, roof, makalu, piritori, vaasankatu, bouncer, iltakoulu,
 };

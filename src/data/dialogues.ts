@@ -555,8 +555,9 @@ const roadie: Dialogue = {
 };
 
 // The gopnik in the squat, the game's recurring statue character (story.md).
-// Polite, closed off, and he only speaks Russian: a word or two, in Cyrillic, and
-// the player is left to work out what. A Soviet army conscript once, then
+// Ukrainian. Polite, closed off, and he speaks a word or two of Russian, in Cyrillic,
+// and the player is left to work out what; but he says goodbye in Ukrainian, "Слава
+// Україні" (Glory to Ukraine), and the player says it back. A Soviet army conscript once, then
 // Chechnya, and maybe more than that. He doesn't talk about it.
 const gopnikTopics: DialogueChoice[] = [
   { text: 'Do you speak Finnish?', once: true, next: 'finnish' },
@@ -566,7 +567,7 @@ const gopnikTopics: DialogueChoice[] = [
   { text: 'Were you in the army?', once: true, next: 'army', then: () => setFlag('gopnikServed') },
   { text: 'Where did you serve?', once: true, show: () => flag('gopnikServed'), next: 'where' },
   { text: 'Um... spasibo?', once: true, next: 'spasibo' },
-  { text: 'Goodbye.', next: 'bye' },
+  { text: 'Goodbye.', next: 'bye', after: 'Slava Ukraini.' },
 ];
 
 const gopnik: Dialogue = {
@@ -587,7 +588,7 @@ const gopnik: Dialogue = {
     army: { say: ['Служил.'], choices: gopnikTopics }, // I served.
     where: { say: ['...', 'Не надо.'], choices: gopnikTopics }, // Don't.
     spasibo: { say: ['Пожалуйста.'], choices: gopnikTopics }, // You're welcome.
-    bye: { say: ['До свидания.'], choices: [] }, // Goodbye.
+    bye: { say: ['Слава Україні.'], choices: [] }, // Glory to Ukraine.
   },
 };
 

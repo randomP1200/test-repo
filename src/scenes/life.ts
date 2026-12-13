@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import type { Life, Prop } from '../types';
 import { makeFxTextures } from './weather';
+import { RENDER_SCALE } from '../config';
 
 /** Called every frame with the time and where the player stands. */
 export type Tick = (time: number, hero: { x: number; y: number }) => void;
@@ -20,6 +21,8 @@ export function lifePictures(life?: Life): string[] {
       return [...life.glances];
     case 'rock':
       return life.lean;
+    case 'loop':
+      return life.frames;
     default:
       return [];
   }
@@ -46,6 +49,8 @@ export function bringToLife(scene: Phaser.Scene, img: Phaser.GameObjects.Image, 
       return fidget(img, prop, life, show);
     case 'rock':
       return rock(prop, life, show);
+    case 'loop':
+      return loop(img, prop, life, show);
   }
 }
 
@@ -163,6 +168,26 @@ function sip(prop: Prop, life: Extract<Life, { kind: 'sip' }>, show: (k: string)
     sipping = !sipping;
     show(sipping ? life.sip : prop.key);
     nextAt = time + (sipping ? rand(1400, 2400) : rand(4500, 9000));
+  };
+}
+
+/** Round and round its pictures; with `jitter`, shaking about where it is. */
+function loop(
+  img: Phaser.GameObjects.Image,
+  prop: Prop,
+  life: Extract<Life, { kind: 'loop' }>,
+  show: (k: string) => void,
+): Tick {
+  const pictures = [prop.key, ...life.frames];
+  // The shake moves the picture round its corner, not the picture itself, so it can slide too.
+  const ox = img.originX;
+  const oy = img.originY;
+  return (time) => {
+    const beat = (time / 1000) * life.fps;
+    show(pictures[Math.floor(beat) % pictures.length]);
+    const j = (life.jitter ?? 0) * RENDER_SCALE;
+    const up = Math.abs(Math.sin(beat * Math.PI)) * (life.bob ?? 0) * RENDER_SCALE;
+    if (j || up) img.setOrigin(ox + rand(-j, j) / img.width, oy + (rand(-j, j) + up) / img.height);
   };
 }
 

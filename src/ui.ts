@@ -9,6 +9,8 @@ export const COLORS = {
   textOn: '#1b1726',
   sentence: '#9fd3ff',
   speech: '#ffd37a',
+  /** Someone else talking in the room. */
+  voice: '#d8ecff',
   label: '#e0a84a',
 };
 

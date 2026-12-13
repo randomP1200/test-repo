@@ -134,6 +134,8 @@ export class RoomScene extends Phaser.Scene {
   private sentence!: Phaser.GameObjects.Text;
   private speech!: Phaser.GameObjects.Text;
   private speechUntil = 0;
+  /** Who's talking, if not the player: a prop's key, or a point for someone out of sight. */
+  private speaker: string | Point | null = null;
   private invObjects: Phaser.GameObjects.GameObject[] = [];
   private restartLabel!: Phaser.GameObjects.Text;
   private panel!: Phaser.GameObjects.Container;
@@ -300,6 +302,8 @@ export class RoomScene extends Phaser.Scene {
       this.riding = { path: [...ride.path], since: this.time.now, stop: true, done: () => this.getOff(ride.getOff, ride.arrived) };
     }
 
+    const happening = this.room.onEnter;
+    if (happening?.when() && !this.initData.intro) this.time.delayedCall(700, () => this.play(happening));
     if (this.initData.intro) this.playIntro();
     else if (this.initData.message) this.say(this.initData.message);
     else if (this.room.intro && (this.initData.fresh || (!hadSave && !this.initData.spawn))) {
@@ -595,8 +599,14 @@ export class RoomScene extends Phaser.Scene {
         step.then?.();
         if (state.inventory.length !== before) this.refreshPanel();
         save();
-        if (step.line) this.say(step.line);
-        const wait = step.wait ?? (step.line ? 1800 + step.line.length * 55 : 0);
+        if (step.line) this.say(step.line, step.by);
+        if (step.shake) this.cameras.main.shake(step.shake, 0.006);
+        for (const m of step.move ?? []) {
+          const img = this.props.find((p) => p.prop.key === m.key)?.img;
+          if (img) this.tweens.add({ targets: img, x: m.to[0], y: m.to[1], duration: m.ms });
+        }
+        const moving = Math.max(0, ...(step.move ?? []).map((m) => m.ms));
+        const wait = step.wait ?? Math.max(moving, step.line ? 1800 + step.line.length * 55 : 0);
         this.time.delayedCall(wait, next);
       };
       arrived();
@@ -795,8 +805,9 @@ export class RoomScene extends Phaser.Scene {
     }
   }
 
-  private say(line: string): void {
-    this.speech.setText(line);
+  private say(line: string, by: string | Point | null = null): void {
+    this.speaker = by;
+    this.speech.setText(line).setColor(by ? COLORS.voice : COLORS.speech);
     // The game loop's time, not the scene clock: after a pause (an overlay) the clock only
     // catches up on the next frame, and a line said straight after would be gone at once.
     this.speechUntil = this.game.loop.time + 1800 + line.length * 55;
@@ -1159,13 +1170,15 @@ export class RoomScene extends Phaser.Scene {
     // The sentence line sits just above the inventory tab, wherever the drawer is.
     this.sentence.setY(this.panel.y - TAB.h - 3);
 
-    // Speech floats above the player's head and stays on screen.
-    const headY = this.pos.y - this.heroHeight();
+    // Speech floats above the head of whoever's talking and stays on screen.
+    let [sx, sy] = [this.pos.x, this.pos.y - this.heroHeight()];
+    if (Array.isArray(this.speaker)) [sx, sy] = this.speaker;
+    else if (this.speaker) {
+      const img = this.props.find((p) => p.prop.key === this.speaker)?.img;
+      if (img) [sx, sy] = [img.x + img.displayWidth / 2, img.y];
+    }
     this.speech.setVisible(this.time.now < this.speechUntil);
-    this.speech.setPosition(
-      Phaser.Math.Clamp(this.pos.x, 160, STAGE_W - 160),
-      Math.max(this.speech.height + 4, headY - 6),
-    );
+    this.speech.setPosition(Phaser.Math.Clamp(sx, 160, STAGE_W - 160), Math.max(this.speech.height + 4, sy - 6));
 
     if (this.debugG) {
       this.debugG.clear();

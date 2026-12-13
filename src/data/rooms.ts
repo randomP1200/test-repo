@@ -1250,11 +1250,182 @@ const iltakoulu: Room = {
   ],
 };
 
+// The corridor inside Malmin Nova where the liquor store, the public restrooms and the back
+// stairwell up to the roof all are. The painting is a stand-in, not from a photo: it gets
+// repainted from photos of the real place. Two Securinator guards keep watch: the man by the
+// stairwell door, who won't let anyone up, and the woman by the liquor store. When the roadie
+// storms the liquor store for his "royalties" (flag roadieStorms; the conversation that leads
+// there isn't built yet), there's a scuffle, and the two of them carry him off hogtied, which
+// leaves the stairwell door free (flag guardsGone). For now the way in is `?room=novaHall`.
+/** How far the scuffle has got: 0 before it, then each guard running, the fight, the carry-off. */
+let scuffle = 0;
+/** The man at the stairwell door holding his hand up to stop the player. */
+let stopping = false;
+const guardsHere = (): boolean => !flag('guardsGone');
+const store: Point = [198, 104];
+const scuffleAct = {
+  when: () => flag('roadieStorms') && guardsHere(),
+  steps: [
+    { then: () => (scuffle = 0), by: store, line: 'I want my crate! I was in the band!' },
+    { by: store, line: "Sir, I can't serve you. You've had enough." },
+    { by: store, line: "I've had enough? I'll tell you who's had enough!", shake: 350 },
+    { by: 'nova-guard-f', line: 'Not again.' },
+    { then: () => (scuffle = 1), move: [{ key: 'nova-guard-f-run', to: [160, 95.5] as Point, ms: 650 }] },
+    { then: () => (scuffle = 2), by: 'nova-guard-m', line: 'Two here. On my way.', shake: 250 },
+    { then: () => (scuffle = 3), move: [{ key: 'nova-guard-m-run', to: [175, 82.5] as Point, ms: 1300 }] },
+    {
+      then: () => (scuffle = 4),
+      move: [{ key: 'nova-cloud', to: [156, 68] as Point, ms: 1500 }],
+      by: 'nova-cloud',
+      line: 'Get off me! I was in the BAND!',
+      shake: 300,
+    },
+    { by: 'nova-cloud', line: 'Hands behind your back, sir.' },
+    { by: 'nova-cloud', line: 'Zip ties. The long ones.', shake: 200 },
+    { by: 'nova-cloud', line: 'ROYALTIES!' },
+    {
+      then: () => (scuffle = 5),
+      move: [{ key: 'nova-carry', to: [-30, 85] as Point, ms: 2800 }],
+      by: 'nova-carry',
+      line: 'This is police brutality!',
+    },
+    { move: [{ key: 'nova-carry', to: [-150, 85] as Point, ms: 2400 }], by: 'nova-carry', line: "We're not the police, sir." },
+    { move: [{ key: 'nova-carry', to: [-260, 85] as Point, ms: 2200 }], by: [40, 120] as Point, line: 'I want my CRATE!' },
+    {
+      then: () => {
+        scuffle = 6;
+        setFlag('guardsGone');
+      },
+      line: "And nobody's minding the stairwell door.",
+    },
+  ],
+};
+const novaHall: Room = {
+  id: 'novaHall',
+  name: 'Malmin Nova',
+  background: 'nova-hall',
+  walk: { left: 4, right: 630, top: 204, bottom: 266 },
+  // The wall by the stairwell door comes forward at the right.
+  bounds: (y) => [4, Math.min(630, 528 + (y - 200) * 3.2)],
+  perspective: { horizon: 115, scale: 1.25 },
+  spawn: [430, 242],
+  onEnter: scuffleAct,
+  props: [
+    {
+      key: 'nova-guard-m', x: 480, y: 76, baseline: 228,
+      visible: () => guardsHere() && scuffle < 3 && !stopping,
+      obstacle: [522, 222, 36, 10],
+      life: { kind: 'sip', sip: 'nova-guard-m-radio' },
+    },
+    { key: 'nova-guard-m-stop', x: 480, y: 76, baseline: 228, visible: () => guardsHere() && stopping, obstacle: [522, 222, 36, 10] },
+    { key: 'nova-guard-m-run', x: 500, y: 88.5, baseline: 228, visible: () => guardsHere() && scuffle === 3 },
+    {
+      key: 'nova-guard-f', x: 67.5, y: 93, baseline: 214,
+      visible: () => guardsHere() && scuffle < 1,
+      obstacle: [96, 209, 30, 9],
+      life: { kind: 'sip', sip: 'nova-guard-f-watch' },
+    },
+    { key: 'nova-guard-f-run', x: 80, y: 103.5, baseline: 214, visible: () => guardsHere() && scuffle === 1 },
+    {
+      key: 'nova-cloud', x: 124, y: 46, baseline: 236,
+      visible: () => scuffle === 4,
+      life: { kind: 'loop', frames: ['nova-cloud2', 'nova-cloud3'], fps: 7, jitter: 1.5 },
+    },
+    {
+      key: 'nova-carry', x: 108, y: 85, baseline: 232,
+      visible: () => scuffle === 5,
+      life: { kind: 'loop', frames: ['nova-carry2'], fps: 3, bob: 1.5 },
+    },
+  ],
+  hotspots: [
+    {
+      id: 'mall', name: 'towards the main doors', area: [0, 60, 12, 206], stand: [8, 238],
+      exit: { to: 'square', at: [258, 164] },
+      look: 'The rest of Nova, and the main doors out to Ala-Malmintori.',
+    },
+    {
+      id: 'liquor', name: 'liquor store', area: [12, 65, 136, 127], stand: [100, 222],
+      look: () =>
+        flag('guardsGone')
+          ? 'The cashier is sweeping up a broken bottle. Somebody else is buying the next one.'
+          : 'The liquor store. Wine on the left, the hard stuff further in, and a cashier who has seen it all.',
+      use: "I've got 7,50 and it's bus fare. Not tonight.",
+    },
+    {
+      id: 'liquorDoor', name: 'liquor store door', area: [148, 70, 100, 122], stand: [198, 214],
+      look: 'Sliding doors. They open for anyone. Getting served is another matter.',
+      use: "I've got no business in there. Not with bus fare.",
+    },
+    {
+      id: 'poster', name: 'poster frame', area: [258, 90, 32, 50], stand: [274, 214],
+      look: 'An empty poster frame. Somebody nicked the poster, or nobody bothered to put one up.',
+      use: "There's nothing in it.",
+    },
+    {
+      id: 'bench', name: 'bench', area: [307, 150, 98, 53], stand: [356, 216],
+      look: 'A bench, built so nobody sits on it for long.',
+      use: 'No time to sit.',
+    },
+    {
+      id: 'bin', name: 'bin', area: [407, 150, 30, 50], stand: [422, 214],
+      look: 'A bin. Receipts, a scratch card, a sandwich wrapper.',
+      use: 'The scratch card is scratched. Nothing on it, obviously.',
+    },
+    {
+      id: 'toilet', name: 'restroom door', area: [440, 85, 36, 97], stand: [458, 206],
+      exit: { to: 'novaToilet', at: [140, 250] },
+      look: 'The public restrooms. Free, which says a lot.',
+    },
+    {
+      // While the guard is there, the stairwell door is his.
+      id: 'stairsGuarded', name: 'stairwell door', area: [550, 45, 67, 175], stand: [445, 240],
+      visible: guardsHere,
+      look: 'A steel door to the back stairwell. A guard in front of it, and a warning sign beside it.',
+      act: {
+        when: guardsHere,
+        steps: [
+          {
+            then: () => (stopping = true),
+            face: 1 as const,
+            by: 'nova-guard-m',
+            line: "No entrance. There's nothing up there but the roof and the air-conditioning machinery room.",
+          },
+          {
+            then: () => {
+              stopping = false;
+              setFlag('guardStopped');
+            },
+            face: -1 as const,
+            line: 'The roof and the air conditioning. Big fans, then.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'stairs', name: 'stairwell door', area: [550, 45, 67, 175], stand: [525, 232],
+      visible: () => !guardsHere(),
+      exit: { to: 'novaStairs', at: [200, 256] },
+      look: 'The door to the back stairwell. Nobody minding it now.',
+    },
+    {
+      id: 'guardM', name: 'security guard', area: [505, 80, 70, 148], stand: [470, 236],
+      visible: () => guardsHere() && scuffle < 3,
+      look: 'SECURINATOR, it says on his chest. Arms folded, feet apart, guarding a door to nowhere.',
+      act: { when: guardsHere, steps: [{ by: 'nova-guard-m', line: 'Evening. Keep it moving, please.' }] },
+    },
+    {
+      id: 'guardF', name: 'security guard', area: [72, 93, 75, 121], stand: [160, 226],
+      visible: () => guardsHere() && scuffle < 1,
+      look: "SECURINATOR too. She watches the liquor store like it owes her money.",
+      act: { when: guardsHere, steps: [{ by: 'nova-guard-f', line: "Shop's open till nine. Behave, and we'll get along fine." }] },
+    },
+  ],
+};
+
 // The public restroom in Malmin Nova. Not painted from a photo: yellowish tiles, two sinks,
 // soap dispensers and a hand dryer somebody has beaten up and taped over. Washing the
 // cardigan (story.md, step 4): drag it onto a sink, and the player washes it and tries the
-// dryer by himself. The inside of Nova isn't built yet, so for now the door goes up the back
-// stairs (they are right by the restrooms), and the way in is `?room=novaToilet`.
+// dryer by himself. The door goes out to the corridor (novaHall).
 const washable = (): boolean => !flag('cardiganWet') && !flag('cardiganDry');
 const washCardigan = {
   when: washable,
@@ -1344,10 +1515,9 @@ const novaToilet: Room = {
       use: "I don't need to go that badly.",
     },
     {
-      // For now, out of here is straight up the back stairs (inside Nova isn't built).
       id: 'door', name: 'door', area: [80, 8, 65, 250], stand: [140, 250],
-      exit: { to: 'novaStairs', at: [200, 256] },
-      look: 'The way out, to the back stairs.',
+      exit: { to: 'novaHall', at: [458, 208] },
+      look: 'The way out, to the corridor.',
     },
   ],
 };
@@ -1356,8 +1526,7 @@ const novaToilet: Room = {
 // from a photo: white block walls, a grey concrete floor, the stairs going down on the left,
 // an electrical cabinet hanging open above a tool box somebody left behind, and the door out to
 // the roof. The zip ties, the wire cutters and the tape are separate pictures, so they can
-// be taken one at a time. The inside of Malmin Nova isn't built yet: for now the stairs
-// come out at the restroom, and the way up is `?room=novaStairs`.
+// be taken one at a time. The stairs come down by the restrooms (novaHall).
 const toolsLeft = (): string[] =>
   [['gotZipties', 'zip ties'], ['gotCutters', 'wire cutters'], ['gotTape', 'tape']].filter(([f]) => !flag(f)).map(([, n]) => n);
 const take = (item: string, got: string, line: string) => (): string => {
@@ -1446,8 +1615,8 @@ const novaStairs: Room = {
     {
       // For now, down the stairs comes out at the restroom (inside Nova isn't built).
       id: 'down', name: 'stairs down', area: [140, 196, 165, 52], stand: [200, 256],
-      exit: { to: 'novaToilet', at: [140, 250] },
-      look: 'The stairs back down, to the restrooms.',
+      exit: { to: 'novaHall', at: [525, 236] },
+      look: 'The stairs back down, to the corridor by the restrooms.',
     },
     {
       id: 'toRoof', name: 'door to the roof', area: [420, 62, 80, 146], stand: [460, 214],
@@ -1612,5 +1781,5 @@ const roof: Room = {
 };
 
 export const ROOMS: Record<string, Room> = {
-  tube, stairs, asema, passage, malmintori, square, novaToilet, novaStairs, roof, makalu, piritori, vaasankatu, bouncer, iltakoulu,
+  tube, stairs, asema, passage, malmintori, square, novaHall, novaToilet, novaStairs, roof, makalu, piritori, vaasankatu, bouncer, iltakoulu,
 };

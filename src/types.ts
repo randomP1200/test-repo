@@ -71,6 +71,22 @@ export interface Step {
   line?: string;
   /** How long to wait before the next step, in ms (instead of the line's reading time). */
   wait?: number;
+  /**
+   * Who says the line, if not the player: a prop (by its picture's key), which it floats above,
+   * or a point in the room, for someone out of sight.
+   */
+  by?: string | Point;
+  /** Props that slide somewhere at this step (their pictures' top-left corners), all at once. */
+  move?: Move[];
+  /** Shakes the screen for this many ms, e.g. at a crash. */
+  shake?: number;
+}
+
+/** A prop sliding to a new place, in a step of an `Act`. */
+export interface Move {
+  key: string;
+  to: Point;
+  ms: number;
 }
 
 /**
@@ -177,6 +193,8 @@ export interface Room {
   obstacles?: Rect[];
   /** Said when the game starts in this room. */
   intro?: string;
+  /** Plays when the player comes into the room, if `when` holds, e.g. something happening there. */
+  onEnter?: Act;
   /** Outdoors: animated rain over the room, and splashes on its wet ground. */
   rain?: Rain;
   /** Where the courier's e-bike stands in this room, while it's here. */
@@ -290,7 +308,13 @@ export type Life =
    * Rocks back and forth holding his ankle, with `lean` going from leaning back to leaning forward,
    * and every now and then leans back on the wall (the prop's own picture) for a breather.
    */
-  | { kind: 'rock'; lean: string[] };
+  | { kind: 'rock'; lean: string[] }
+  /**
+   * Plays the prop's picture and `frames` round and round, `fps` a second, e.g. a fight cloud
+   * or two guards carrying someone. With `jitter`, the picture also shakes by up to that many
+   * pixels of the room; with `bob`, it bobs up by that many with each picture, like walking.
+   */
+  | { kind: 'loop'; frames: string[]; fps: number; jitter?: number; bob?: number };
 
 /**
  * A conversation. The other person's lines are shown under their portrait;

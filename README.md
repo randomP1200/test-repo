@@ -10,6 +10,7 @@ Works with mouse and touch. Best played in landscape on phones.
 - A new game opens with the intro: the Earth from space, a dive down through Europe, the Nordics, southern Finland, Helsinki and Malmi, through the rain clouds and in through the roof of the tube at Malmi station, where a message comes in on the phone. **Skip ›** in the top-right corner (or Esc) jumps to the tube.
 - **Tap** the floor to walk. Tap something to walk over and look at it. Every way out has a faint arrow on the floor, like a shadow: tap anywhere on it to leave. **Triple-tap** a way out to skip the walk and go straight through.
 - **Double-tap** something to use it: pick it up, open it, whatever makes sense. Double-tap a person to talk: their portrait fills the left of the screen, what they say appears under it, and you pick your answers on the right. Tap to skip ahead.
+- On a phone or tablet the game plays sideways: held upright, it asks to be turned, and on Android the first tap also goes fullscreen and locks it sideways.
 - The inventory is hidden behind the **Inventory** tab at the bottom centre (or the I key). Tap it to slide the inventory up.
 - **Drag** an item from the inventory onto something in the room to use it there; the inventory slides away as you drag. Tap an item to look at it.
 - The **?** button in the top-right corner (or the space bar) lights up everything you can click, with names, for a few seconds.

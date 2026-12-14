@@ -9,6 +9,7 @@ import { ChatScene } from './scenes/ChatScene';
 import { TitleScene } from './scenes/TitleScene';
 import { ShopScene } from './scenes/ShopScene';
 import { BusScene } from './scenes/BusScene';
+import { preferLandscape } from './landscape';
 
 // A new game opens with the intro; a saved one carries on where it was (?intro plays it anyway).
 // ?room=piritori starts in that room, for trying out rooms the story doesn't reach yet.
@@ -36,6 +37,8 @@ const game = new Phaser.Game({
   // The first scene in the list starts.
   scene: intro ? [IntroScene, RoomScene, ...rest] : [RoomScene, IntroScene, ...rest],
 });
+
+preferLandscape();
 
 // ?debug: the game on window, for poking at it from the browser console.
 if (params.has('debug')) (window as unknown as { game: Phaser.Game }).game = game;

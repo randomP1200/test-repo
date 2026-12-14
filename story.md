@@ -20,6 +20,7 @@ The story starts in Malmi, moves around Helsinki and the surrounding areas, then
   - His job is why he knows about beer and wine, which comes in handy later (Trappist beers, Champagne, Burgundy). I worked at a liquor store for about ten years, so this part is true to life.
 - **Veijon Viini ja Kalja.** The liquor store in Malmi where he works. In the game's world, alcohol is sold on a free market, not by a state monopoly. **(suggestion)** The owner, Veijo, is a character too.
 - **The friend, Frank.** (Was "Jomppe", a placeholder from the start.) Plays in **Kiviröykkiö** ("the cairn", literally "the heap of stones"), a doom metal band (decided; our own invention). His band has landed a gig as the warm-up act for a bigger band, and record company people are supposed to be in the crowd.
+  - **His look (decided).** Long straight blond hair past his shoulders, a short scruffy goatee, a black button-down shirt with the sleeves rolled up, black jeans and black-and-white checkered slip-on skate shoes. About 175 cm, skinny-ish. A bit like Charlie Hunnam. He isn't at the bar when the hero walks into Iltakoulu: he turns up once the hero has cleared two spots at the packed bar (the puzzle is still open). Drawn as `concept-art/kallio-frank.png`, with a conversation portrait at Iltakoulu's bar.
 - **The Franks (decided).** A nod to Aki Kaurismäki's *Calamari Union* (1985), where fifteen men, all called Frank except one, set off from Kallio to reach the promised land of Eira on the other side of Helsinki. In our game, a Frank turns up wherever the hero goes, each in his or her own language:
   - **Frank**, the friend in Kallio, Kaurismäki's own turf. The roadie's line about Fränk 16 already sets it up: "Why sixteen? There were already fifteen Fränks in Kallio when he started." And the bouncer, told the hero's mate Frank is in there: "Which one? There's fifteen Franks in there."
   - **Frans**, the Norwegian professor (Act 4).
@@ -608,6 +609,7 @@ Partly replaced by the orb and the staff: the pendant is now the first of three 
   - `malmintori-beanie-guy.jpg`: sketch of the beanie guy outside Malmintori in the rain: skeleton-thin, pale and scabby, shirtless, a sly gap-toothed grin over sport sunglasses slid down his nose, flame beanie.
   - `malmintori-gopnik.jpg`: sketch of the gopnik in his squat: blue three-stripe tracksuit, buzz cut, a cigarette cupped in his hand, a face like a quarry wall and ice-cold eyes.
   - `malmintori-roadie.jpg`: sketch of the roadie: greasy hair, scuffed face, scar on the forehead, green bomber with the Motörhead and Nuclear Assault patches, a can in his hand.
+  - `kallio-frank.png`: Frank, full body, waving hello: long blond hair, goatee, black shirt with rolled-up sleeves, black jeans, checkered slip-ons.
 
 ## Design notes
 

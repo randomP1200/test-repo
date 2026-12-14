@@ -30,6 +30,39 @@ const PANEL_H = 74; // the inventory drawer
 const TAB = { w: 96, h: 18 }; // the "Inventory" tab at the bottom centre
 const DOUBLE_TAP_MS = 320;
 const HINT_MS = 3000;
+/** A way out's shadow arrow on the floor: its middle, direction (radians, on the floor) and length. */
+interface ExitArrow {
+  h: Hotspot;
+  g: Phaser.GameObjects.Graphics;
+  x: number;
+  y: number;
+  a: number;
+  len: number;
+}
+/** The arrows lie flat on the floor: seen from eye level, they're squashed to about half their height. */
+const ARROW_SQUASH = 0.55;
+/** The arrow's outline, `grow` times its size, laid on the floor. */
+const arrowPoints = (a: ExitArrow, grow: number): Phaser.Math.Vector2[] => {
+  const l = a.len * grow;
+  const shaft = l * 0.16;
+  const head = l * 0.42;
+  const neck = l / 2 - l * 0.46;
+  const shape: [number, number][] = [
+    [-l / 2, -shaft], [neck, -shaft], [neck, -head], [l / 2, 0], [neck, head], [neck, shaft], [-l / 2, shaft],
+  ];
+  const [c, s] = [Math.cos(a.a), Math.sin(a.a)];
+  return shape.map(([u, v]) => new Phaser.Math.Vector2(a.x + u * c - v * s, a.y + (u * s + v * c) * ARROW_SQUASH));
+};
+/** Whether a tap is on the arrow: anywhere in the box round it, and a few pixels more, for thumbs. */
+const onArrow = (a: ExitArrow, x: number, y: number): boolean => {
+  const dx = x - a.x;
+  const dy = (y - a.y) / ARROW_SQUASH;
+  const [c, s] = [Math.cos(a.a), Math.sin(a.a)];
+  const u = dx * c + dy * s;
+  const v = -dx * s + dy * c;
+  return Math.abs(u) <= a.len * 0.5 + 6 && Math.abs(v) <= a.len * 0.42 + 6;
+};
+
 const HELP = { x: STAGE_W - 17, y: 17, r: 12 }; // the "?" button in the room's top-right corner
 
 interface Pending {
@@ -131,6 +164,8 @@ export class RoomScene extends Phaser.Scene {
   private dragItem: string | null = null;
   private ghost: Phaser.GameObjects.Text | null = null;
   private hintUntil = 0;
+  /** The shadow arrows on the floor at the ways out (see `Exit.arrow`). */
+  private exitArrows: ExitArrow[] = [];
   private hintG!: Phaser.GameObjects.Graphics;
   private hintLabels: Phaser.GameObjects.Text[] = [];
 
@@ -264,6 +299,7 @@ export class RoomScene extends Phaser.Scene {
       },
     );
 
+    this.buildExitArrows();
     this.buildPanel();
     this.buildHelpButton();
     this.speech = this.text(0, 0, '', 15, COLORS.speech)
@@ -363,6 +399,10 @@ export class RoomScene extends Phaser.Scene {
     for (const h of people) {
       const [hx, hy, hw, hh] = h.area;
       if (x >= hx && x <= hx + hw && y >= hy && y <= hy + hh) return h;
+    }
+    // The arrows at the ways out are on top of everything else in the room.
+    for (const a of this.exitArrows) {
+      if (a.g.visible && onArrow(a, x, y)) return a.h;
     }
     // Later hotspots sit on top of earlier ones.
     for (let i = this.room.hotspots.length - 1; i >= 0; i--) {
@@ -1161,11 +1201,49 @@ export class RoomScene extends Phaser.Scene {
     this.hintLabels.forEach((l) => l.setAlpha(fade));
   }
 
+  // ---------------------------------------------------------------- exit arrows
+
+  /**
+   * A faint arrow on the floor at every way out, like a shadow, so the exits can be found
+   * without the "?" (and hit with a thumb): the whole arrow is part of the exit.
+   */
+  private buildExitArrows(): void {
+    this.exitArrows = [];
+    const walk = this.room.walk;
+    for (const h of this.room.hotspots) {
+      const opts = h.exit?.arrow;
+      if (!h.exit || opts === false) continue;
+      const [x, y, w, hh] = h.area;
+      // Out through the left or right edge, down off the bottom, or else away into the picture.
+      const dir = opts?.dir ?? (x <= 6 ? 180 : x + w >= STAGE_W - 6 ? 0 : y + hh >= ROOM_H - 10 ? 90 : 270);
+      let [ax, ay] = opts?.at ?? [h.stand[0], Phaser.Math.Clamp(h.stand[1], walk.top, walk.bottom)];
+      const len = (opts?.size ?? 1) * Phaser.Math.Clamp(0.36 * this.heightAt(ay), 30, 44);
+      if (!opts?.at) {
+        // Keep the whole arrow on the screen.
+        ax = Phaser.Math.Clamp(ax, len * 0.6 + 4, STAGE_W - len * 0.6 - 4);
+        ay = Math.min(ay, ROOM_H - len * ARROW_SQUASH * 0.6 - 3);
+      }
+      const a: ExitArrow = { h, g: this.add.graphics().setDepth(9.9), x: ax, y: ay, a: Phaser.Math.DegToRad(dir), len };
+      // A soft edge: a couple of fainter, slightly bigger copies under the arrow itself.
+      for (const [grow, alpha] of [[1.3, 0.1], [1.15, 0.14], [1, 0.4]]) {
+        a.g.fillStyle(0x000000, alpha).fillPoints(arrowPoints(a, grow), true);
+      }
+      this.exitArrows.push(a);
+    }
+    this.showExitArrows();
+  }
+
+  private showExitArrows(): void {
+    for (const a of this.exitArrows) a.g.setVisible(!a.h.visible || a.h.visible());
+  }
+
   private visibleHotspots(): Hotspot[] {
     return [...this.room.hotspots.filter((h) => !h.visible || h.visible()), ...this.wanderers.map((w) => w.hotspot)];
   }
 
   private hotspotCenter(h: Hotspot): [number, number] {
+    const arrow = this.exitArrows.find((a) => a.h === h);
+    if (arrow) return [arrow.x, arrow.y];
     const [x, y, w, hh] = h.area;
     return [Phaser.Math.Clamp(x + w / 2, 10, STAGE_W - 10), Phaser.Math.Clamp(y + hh / 2, 10, ROOM_H - 10)];
   }
@@ -1189,6 +1267,7 @@ export class RoomScene extends Phaser.Scene {
   // ---------------------------------------------------------------- frame
 
   update(time: number, delta: number): void {
+    this.showExitArrows();
     const dt = Math.min(delta, 50) / 1000;
     // Reached a waypoint: head for the next one.
     while (this.route.length && Math.hypot(this.target.x - this.pos.x, this.target.y - this.pos.y) <= 1) {

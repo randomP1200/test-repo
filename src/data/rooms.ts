@@ -209,7 +209,7 @@ const stairs: Room = {
     },
     {
       id: 'stairsUp', name: 'tube', area: [478, 20, 162, 188], stand: [580, 240],
-      exit: { to: 'tube', at: [245, 172] },
+      exit: { to: 'tube', at: [245, 172], arrow: { at: [575, 236], dir: 315 } }, // up the stairs
       look: 'Back up to the tube.',
     },
   ],
@@ -311,13 +311,13 @@ const asema: Room = {
     {
       // Behind the end of the white wall, the walkway goes left past the kiosk.
       id: 'toTube', name: 'towards Malmin Nova', area: [36, 88, 24, 88], stand: [26, 205],
-      exit: { to: 'tube', at: [70, 226] },
+      exit: { to: 'tube', at: [70, 226], arrow: { at: [152, 184], dir: 185 } }, // clear of the trolley and the pillar
       look: 'That way: the tube, and Malmin Nova at the far end.',
     },
     {
       // Between King Kong and the corner of the stall.
       id: 'toPassage', name: 'towards Malmintori', area: [440, 100, 26, 76], stand: [456, 178],
-      exit: { to: 'passage', at: [40, 256] },
+      exit: { to: 'passage', at: [40, 256], arrow: { at: [432, 180], dir: 280 } }, // beside the crate
       look: 'Round the corner: the passage down to Malmintori.',
     },
   ],
@@ -1773,7 +1773,7 @@ const novaHallway: Room = {
     },
     {
       id: 'toLobby', name: 'lobby', area: [160, 256, 300, 14], stand: [300, 266],
-      exit: { to: 'novaLobby', at: [320, 162] },
+      exit: { to: 'novaLobby', at: [320, 162], arrow: { at: [300, 244] } }, // above the inventory tab
       look: 'Back to the lobby, behind me.',
     },
   ],
@@ -1905,7 +1905,7 @@ const novaHall: Room = {
     {
       id: 'stairs', name: 'stairwell door', area: [538, 76, 92, 164], stand: [580, 248],
       visible: () => !guardsHere(),
-      exit: { to: 'novaStairs', at: [200, 256] },
+      exit: { to: 'novaStairs', at: [200, 256], arrow: { dir: 330 } }, // into the door on the right wall
       look: 'The door to the back stairwell. Nobody minding it now, and somebody left it on the latch.',
     },
     {
@@ -2022,7 +2022,7 @@ const novaToilet: Room = {
     },
     {
       id: 'door', name: 'door', area: [80, 8, 65, 250], stand: [140, 250],
-      exit: { to: 'novaHallway', at: [172, 200] },
+      exit: { to: 'novaHallway', at: [172, 200], arrow: { at: [172, 252], dir: 180 } }, // into the door on the left wall
       look: 'The way out, to the hallway.',
     },
   ],
@@ -2120,7 +2120,7 @@ const novaStairs: Room = {
     },
     {
       id: 'down', name: 'stairs down', area: [140, 196, 165, 52], stand: [200, 256],
-      exit: { to: 'novaHall', at: [585, 252] },
+      exit: { to: 'novaHall', at: [585, 252], arrow: { at: [252, 244], dir: 180 } }, // down the stairs, to the left
       look: 'The stairs back down, to the hallway by the liquor store.',
     },
     {

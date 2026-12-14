@@ -146,6 +146,13 @@ export interface Exit {
   zoomIn?: Rect;
   /** This room is a close-up of this part of the next one: that one starts zoomed in on it and zooms out. */
   zoomOut?: Rect;
+  /**
+   * The faint shadow arrow on the floor that marks this way out; a tap anywhere on it takes the
+   * exit. Placed and pointed from where the exit is, unless `at` (its middle, on the floor) or
+   * `dir` (degrees on the floor: 0 right, 90 towards the viewer, 180 left, 270 away) say
+   * otherwise. `size` scales it; `false` leaves it out.
+   */
+  arrow?: { at?: Point; dir?: number; size?: number } | false;
 }
 
 /**

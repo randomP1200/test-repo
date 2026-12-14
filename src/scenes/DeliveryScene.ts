@@ -281,14 +281,10 @@ export class DeliveryScene extends Phaser.Scene {
     const vh = 118;
     const frame = this.add.graphics();
     frame.fillStyle(0x2b3340, 1).fillRect(vx, vy, vw, vh);
-    const crop = { x: 46, y: 0, w: 70, h: 82 };
-    const s = Math.min(vw / crop.w, vh / crop.h);
-    const face = this.add
-      .image(0, 0, 'hero', 8)
-      .setOrigin(0)
-      .setCrop(crop.x, crop.y, crop.w, crop.h)
-      .setScale(s);
-    face.setPosition(vx + (vw - crop.w * s) / 2 - crop.x * s, vy + (vh - crop.h * s) / 2 - crop.y * s);
+    // His head and shoulders in profile (hero-face.jpg, cut from his character sheet), fitted to the view.
+    const face = this.add.image(vx + vw / 2, vy + vh / 2, 'hero-face');
+    face.setScale(Math.min(vw / face.width, vh / face.height));
+    face.x -= face.displayWidth * 0.16; // his face, not his beanie, in the guide
     const guide = this.add.graphics();
     guide.lineStyle(1.5, 0xffffff, 0.8).strokeEllipse(vx + vw / 2, vy + vh / 2, 62, 84);
     const status = this.text(vx + vw / 2, vy + vh + 12, 'Hold still…', 9, '#f2efe6').setOrigin(0.5, 0);

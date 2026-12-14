@@ -94,12 +94,13 @@ interface SceneData {
 
 /** Everything the rooms show. The intro queues it too, so it loads while the intro plays. */
 export function queueGameAssets(load: Phaser.Loader.LoaderPlugin): void {
-  load.spritesheet('hero', asset('hero.png'), { frameWidth: 146, frameHeight: 306 });
+  load.spritesheet('hero', asset('hero.png'), { frameWidth: 164, frameHeight: 306 });
   load.spritesheet('hero-ebike', asset('hero-ebike.png'), { frameWidth: BIKE_SIZE, frameHeight: BIKE_SIZE });
   load.image('ebike', asset('ebike.png'));
   // Looking at his phone: one picture at twice hero.png's resolution, for the close-up.
   load.image('hero-phone', asset('hero-phone.png'));
   load.image('hero-shrug', asset('hero-shrug.png'));
+  load.image('hero-face', asset('hero-face.jpg')); // the selfie in the Mol7 app (DeliveryScene)
   for (const r of Object.values(ROOMS)) {
     if (r.background) load.image(`bg-${r.background}`, asset(`${r.background}.jpg`));
     for (const p of r.props ?? []) {
@@ -902,8 +903,8 @@ export class RoomScene extends Phaser.Scene {
     const apply = () => cam.setZoom(view.zoom).centerOn(view.x, view.y);
     apply();
     const s = this.heroHeight() / HERO_FIGURE_H;
-    // Where the phone is in hero-phone.png, in hero.png's units: (131.5, 82.5), feet at (73, 303).
-    const phone = { x: this.pos.x + (131.5 - 73) * s * this.facing, y: this.pos.y - (303 - 82.5) * s };
+    // Where the phone is in hero-phone.png, in hero.png's units: (96, 79.5), feet at (52, 303).
+    const phone = { x: this.pos.x + (96 - 52) * s * this.facing, y: this.pos.y - (303 - 79.5) * s };
 
     this.tweens.add({ targets: view, zoom: RENDER_SCALE, x: STAGE_W / 2, y: STAGE_H / 2, duration: 2600, ease: 'Sine.InOut', onUpdate: apply });
     const bzz = this.text(this.pos.x + 12 * this.facing, this.pos.y - this.heroHeight() * 0.5, 'bzzz', 10, '#cfd6e6')

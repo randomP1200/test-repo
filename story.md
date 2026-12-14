@@ -15,6 +15,7 @@ The story starts in Malmi, moves around Helsinki and the surrounding areas, then
 ## Characters
 
 - **The main character.** Loosely me. 20 years old, lives in Malmi, works at a liquor store and lives from paycheck to paycheck. Payday is Friday. Rides a mountain bike.
+  - **His look (decided).** A bit of a skater / hip-hop / streetwear guy: black knitted beanie, ginger beard, black hoodie, rings on his fingers, slim navy-grey selvedge jeans stacked into loosely laced Timberland-style 6-inch boots: black nubuck, black croc-embossed ankle panels, and padded collars the colour of melted vanilla ice cream with a swirl of strawberry, the black tongues sticking out over the denim. Wider shoulders, slim, with a cyclist's strong legs. Painted in the same realistic hand-painted style as the people he meets (character sheet: `concept-art/malmi-eero.jpg`). He could dress differently later in the game.
   - **His name is Eero** (decided), after me. Eero is the Finnish form of Erik (Old Norse *Eiríkr*, "sole ruler" or "ever ruler"), a Viking name, which suits a Finn who turns out to descend from Rollo.
   - **(suggestion)** The names aren't actually related (Rollo is Old Norse *Hrólfr*, "famous wolf"), but Frans, the Norwegian professor, could make the joke on the cruise when he sees something of Rollo in him: "Eero. Erik. And Rollo. You see? E-RO. It's all in the name." It isn't, and Eero says so.
   - His job is why he knows about beer and wine, which comes in handy later (Trappist beers, Champagne, Burgundy). I worked at a liquor store for about ten years, so this part is true to life.
@@ -610,6 +611,7 @@ Partly replaced by the orb and the staff: the pendant is now the first of three 
   - `malmintori-gopnik.jpg`: sketch of the gopnik in his squat: blue three-stripe tracksuit, buzz cut, a cigarette cupped in his hand, a face like a quarry wall and ice-cold eyes.
   - `malmintori-roadie.jpg`: sketch of the roadie: greasy hair, scuffed face, scar on the forehead, green bomber with the Motörhead and Nuclear Assault patches, a can in his hand.
   - `kallio-frank.png`: Frank, full body, waving hello: long blond hair, goatee, black shirt buttoned up with rolled-up sleeves, tattooed arms, the silver iron-mask pendant, skin-tight ripped black jeans, a wallet chain, scuffed checkered slip-ons.
+  - `malmi-eero.jpg`: the hero's character sheet, front, three-quarter, side and back, the reference for all his game pictures.
 
 ## Design notes
 

@@ -136,8 +136,6 @@ export class RoomScene extends Phaser.Scene {
   private riding: Riding | null = null;
   /** Unlocking or riding the bike: taps and drags are ignored. */
   private busy = false;
-  /** While riding an escalator with a `glide` that sets his height: how tall he is right now. */
-  private glideHeight: (() => number) | null = null;
   /** Playing a hotspot's `act`: the player walks, but taps and drags are ignored. */
   private acting = false;
   private nextSpray = 0;
@@ -208,7 +206,6 @@ export class RoomScene extends Phaser.Scene {
     this.mounted = false;
     this.riding = null;
     this.busy = false;
-    this.glideHeight = null;
     this.acting = false;
     this.nextSpray = 0;
     this.pose = null;
@@ -667,28 +664,6 @@ export class RoomScene extends Phaser.Scene {
           this.openOverlay(step.cutscene.key, {}, step.cutscene.then);
           return;
         }
-        if (step.glide) {
-          // Standing still on the escalator: busy keeps him from walking (or being sent anywhere) meanwhile.
-          this.busy = true;
-          const ease = step.glide.ease ?? 'Quad.easeOut';
-          if (step.glide.height !== undefined) {
-            // His size follows the slope, not the floor, until the room changes.
-            const size = { h: this.heroHeight() };
-            this.glideHeight = () => size.h;
-            this.tweens.add({ targets: size, h: step.glide.height, duration: step.glide.ms, ease });
-          }
-          this.tweens.add({
-            targets: this.pos,
-            x: step.glide.to[0],
-            y: step.glide.to[1],
-            duration: step.glide.ms,
-            ease,
-            onComplete: () => {
-              this.target = { ...this.pos };
-              this.busy = false;
-            },
-          });
-        }
         if (step.line) this.say(step.line, step.by);
         if (step.shake) this.cameras.main.shake(step.shake, 0.006);
         for (const m of step.move ?? []) {
@@ -700,7 +675,7 @@ export class RoomScene extends Phaser.Scene {
           if (m.scale !== undefined) to.scale = m.scale / RENDER_SCALE;
           this.tweens.add({ targets: img, ...to, duration: m.ms });
         }
-        const moving = Math.max(step.glide?.ms ?? 0, ...(step.move ?? []).map((m) => m.ms));
+        const moving = Math.max(0, ...(step.move ?? []).map((m) => m.ms));
         const wait = step.wait ?? Math.max(moving, step.line ? 1800 + step.line.length * 55 : 0);
         this.time.delayedCall(wait, next);
       };
@@ -1359,7 +1334,7 @@ export class RoomScene extends Phaser.Scene {
 
   /** How tall the hero is drawn where he stands: further away (higher up the floor) is smaller. */
   private heroHeight(): number {
-    return this.glideHeight?.() ?? this.heightAt(this.pos.y);
+    return this.heightAt(this.pos.y);
   }
 
   private heightAt(y: number): number {

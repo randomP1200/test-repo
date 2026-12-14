@@ -603,8 +603,8 @@ const gopnik: Dialogue = {
 // pavement (story.md, act 1). She does the talking; he types in the plate. They don't say much:
 // they sigh about the cars, until the player has asked the bouncer about the BMW on the crossing
 // on Vaasankatu (the bouncer dialogue, below). Then she'll talk, and he can tell her about it: the
-// second way into Iltakoulu. She walks up there once she's done with the Saab (the ticket scene
-// on Vaasankatu, src/data/rooms.ts).
+// second way into Iltakoulu. She goes straight up there, and is gone from Piritori until the BMW
+// is ticketed (the ticket scene on Vaasankatu, src/data/rooms.ts).
 const SIGHS = [
   ['Haaah...', 'Too many cars.'],
   ['Too many bad drivers...'],
@@ -652,8 +652,9 @@ const warden: Dialogue = {
       say: ['On the crossing, you say.', 'Wheels on the stripes?'],
       choices: [{ text: 'Front wheels. Right outside Iltakoulu.', next: 'tip2', then: () => setFlag('wardensTipped') }],
     },
-    tip2: { say: ['Now that is a crossing that needs keeping clear.', "Let me finish this one first. Then I'll go and have a look."], choices: [] },
-    tipped: { say: ["The BMW's next. Right after this one."], choices: [] },
+    tip2: { say: ['Now that is a crossing that needs keeping clear.', "This one's in the system. I'll go and have a look."], choices: [] },
+    // Only if the player got into Iltakoulu some other way, and she's back.
+    tipped: { say: ["I'll get to that BMW. It's not going anywhere."], choices: [] },
     done: { say: ['Crossings are for walking.', 'Thank you for the tip.'], choices: [] },
     bye: { say: ['Mm-hm.'], choices: [] },
   },

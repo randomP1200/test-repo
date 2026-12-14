@@ -397,7 +397,7 @@ const passage: Room = {
       id: 'farEnd', name: 'Malmintori', area: [336, 92, 62, 30], stand: [370, 152],
       visible: () => !courierInPassageTrolley(),
       // Down the escalator inside (toriAtrium), and out the front.
-      exit: { to: 'toriAtrium', at: [330, 335] },
+      exit: { to: 'toriAtrium', at: [384, 206] },
       look: 'Down there: Malmintori. Shops, buses, and the kebab place.',
     },
     {
@@ -463,28 +463,26 @@ const passage: Room = {
   ],
 };
 
-// Inside Malmintori, at the end of the passage: the top of the down escalator (on the right of the
-// atrium; the up one is on the left, past the lift: toriUp) into the shopping centre's two-storey atrium, painted from a photo (concept-art/malmintori-atrium.jpg): the café on
-// the far balcony, the flower stall, the main doors at the far end, and in the middle of the floor,
-// mostly seen through the escalator's glass side, the fountain that hasn't had water in years, with
-// the clock on its pole and people sitting round it (painted in). A cutscene, not a room to walk about in: the player walks in from behind the camera, rides the
-// escalator down, and the game cuts to the front of Malmintori, outside those doors. The escalator
-// runs down between its handrails to where they meet, about (240, 160); the right one is cut out
-// (tori-rail) so it passes in front of his legs on the way down. Measured on the painting: someone
-// standing a few steps down is about 118 px tall with their feet at y 168.
+// Inside Malmintori, at the end of the passage: the shopping centre's two-storey atrium seen from the
+// top of the down escalator (on the right of the atrium; the up one is on the left, past the lift:
+// toriUp), painted from a photo (concept-art/malmintori-atrium.jpg): the café on the far balcony, the
+// flower stall, the main doors at the far end, and in the middle of the floor, mostly seen through the
+// escalator's glass side, the fountain that hasn't had water in years, with the clock on its pole and
+// people sitting round it (painted in). A short cutscene, not a room to walk about in: the player is
+// already down on the ground floor, right of the escalator, walks to the main doors, and the game cuts
+// to the front of Malmintori, outside them. Measured on the painting: the doors (about 2.3 m) are about
+// 42 px high at y 92, and someone sitting on the fountain at y 172 would stand about 65 px tall.
 const toriAtrium: Room = {
   id: 'toriAtrium',
   name: 'Malmintori',
   background: 'tori-atrium',
-  walk: { left: 120, right: 300, top: 110, bottom: 268 },
-  perspective: { horizon: -22, scale: 0.621 },
-  spawn: [330, 335],
-  props: [{ key: 'tori-rail', x: 226, y: 75, baseline: 400 }],
+  walk: { left: 340, right: 420, top: 92, bottom: 210 },
+  perspective: { horizon: -1, scale: 0.375 },
+  spawn: [384, 206],
   onEnter: {
     when: () => true,
     steps: [
-      { offTo: [200, 300], face: -1 },
-      { glide: { to: [238, 168], ms: 3600 } },
+      { offTo: [354, 97] }, // the right-hand doors
       { fade: { when: () => true, to: 'malmintori', at: [370, 210] } },
     ],
   },
@@ -496,23 +494,20 @@ const toriAtrium: Room = {
 // right (toriAtrium), the lift in the middle (its glass shaft at the right edge here), and the up one
 // on the left, with the stairs beside it. The fountain is in clear view from here, under its clock in
 // front of the doors, right of the middle. The cutscene the other way: coming in through the main
-// doors from the front, the player walks to the bottom of the escalator, just left of the fountain,
-// rides up towards the camera and out of the bottom of the picture, and the game cuts to the passage.
-// Measured on the painting: the doors (about 2.3 m) are 48 px high at y 92, and the people sitting on
-// the fountain agree; on the escalator, someone near the top is about 92 px tall with their feet at
-// y 266 (as in the photo).
+// doors from the front, the player walks to the foot of the escalator, just left of the fountain,
+// and the game cuts to the passage. Measured on the painting: the doors (about 2.3 m) are 48 px high
+// at y 92, and the people sitting on the fountain agree.
 const toriUp: Room = {
   id: 'toriUp',
   name: 'Malmintori',
   background: 'tori-up',
-  walk: { left: 150, right: 450, top: 90, bottom: 268 },
+  walk: { left: 270, right: 340, top: 90, bottom: 130 },
   perspective: { horizon: -46, scale: 0.27 },
   spawn: [288, 94],
   onEnter: {
     when: () => true,
     steps: [
-      { offTo: [316, 118] },
-      { glide: { to: [318, 400], height: 135, ease: 'Quad.easeIn', ms: 3400 } },
+      { offTo: [318, 124] }, // the foot of the escalator
       { fade: { when: () => true, to: 'passage', at: [370, 156] } },
     ],
   },
@@ -1005,7 +1000,8 @@ const piritori: Room = {
     { key: 'piri-crossing', x: 405, y: 118, baseline: 270 },
     { key: 'piri-paypost', x: 528, y: 164, baseline: 235 },
     { key: 'piri-warden2', x: 436.2, y: 176, baseline: 244 },
-    { key: 'piri-warden', x: 457.2, y: 188, baseline: 262 },
+    // Away on Vaasankatu, ticketing the BMW, from when she's told about it until it's done.
+    { key: 'piri-warden', x: 457.2, y: 188, baseline: 262, visible: () => wardenOnPiritori() },
     // Closer than anything else in the room, so always in front.
     { key: 'piri-saab', x: 496.5, y: 193.5, baseline: 272 },
   ],
@@ -1085,6 +1081,7 @@ const piritori: Room = {
     },
     {
       id: 'warden', name: 'parking warden', area: [460, 188, 28, 74], stand: [500, 238],
+      visible: () => wardenOnPiritori(),
       look: "A parking warden in navy blue and reflective stripes, photographing the Saab from every angle like it's a crime scene. To her, it is. A ticket's already curling out of the printer on her hip.",
       talk: 'warden',
     },
@@ -1099,25 +1096,23 @@ const piritori: Room = {
 // crossing. The people from Piritori wander up here too.
 /** Iltakoulu's door on Vaasankatu, as much of it as the close-up of it (the bouncer room) shows. */
 const DOORWAY: Rect = [361, 108, 160, 67.5];
+/** The warden on Piritori leaves for the BMW as soon as she's told about it, and is back once it's ticketed. */
+const wardenOnPiritori = (): boolean => !flag('wardensTipped') || flag('bouncerTicketed') || flag('bouncerUmbrella');
 
 // The BMW on the crossing (story.md, act 1), once the player has told the warden on Piritori about
-// it: she walks up from Piritori and photographs it, the bouncer storms down from the door to argue,
-// gets his ticket all the same, and cries. Nobody's minding the door. `ticket` is where that's got
-// to: 1 she's walking up, 2 photographing the car, 3 he's storming down, 4 yelling at her, 5 she
-// hands him the ticket, 6 she walks off, and he cries by his car from then on. The pictures are
-// painted at their size by the car; walking up, they start smaller (`scale`), further off.
+// it: she's gone from Piritori, and here she is already, by the car, when the player comes up the
+// street. She photographs it, the bouncer storms down from the door to argue, gets his ticket all
+// the same, and cries. Nobody's minding the door. `ticket` is where that's got to: 0 not started,
+// 2 she's photographing the car, 3 he's storming down, 4 yelling at her, 5 she hands him the ticket,
+// 6 he cries by his car (from then on), with her still standing there until the player goes in.
+// The bouncer's pictures are painted at their size by the car; storming down, he starts smaller
+// (`scale`), further off.
 let ticket = 0;
 const ticketAct = {
   when: () => flag('wardensTipped') && !flag('bouncerTicketed') && !flag('bouncerUmbrella'),
   steps: [
-    {
-      walk: [300, 252] as Point,
-      face: -1 as const,
-      then: () => (ticket = 1),
-      move: [{ key: 'vaasa-warden-walk', to: [449, 144] as Point, scale: 1, ms: 6000 }],
-      line: 'Here she comes.',
-    },
-    { then: () => (ticket = 2), face: 1 as const, by: 'vaasa-warden', line: 'Front wheels on the crossing.' },
+    { walk: [300, 252] as Point, face: 1 as const, then: () => (ticket = 2), line: 'She beat me to it.' },
+    { by: 'vaasa-warden', line: 'Front wheels on the crossing.' },
     { by: 'vaasa-warden', line: 'Tsk. Tsk. Tsk.' },
     { by: 'vaasa-bouncer', line: 'HEY!', shake: 150 },
     {
@@ -1141,7 +1136,6 @@ const ticketAct = {
         ticket = 6;
         setFlag('bouncerTicketed');
       },
-      move: [{ key: 'vaasa-warden-walkl', to: [-69, 145.4] as Point, scale: 1.175, ms: 6500 }],
       by: 'vaasa-bouncer-cry',
       line: 'Eighty... euros...',
     },
@@ -1182,17 +1176,10 @@ const vaasankatu: Room = {
     },
     // Under the fixed umbrella, smoking at last.
     { key: 'vaasa-bouncer-umbrella', x: 430.8, y: 129.5, baseline: 160, visible: () => flag('bouncerUmbrella') },
-    // The ticket scene (ticketAct): the warden, and the bouncer by his car.
-    {
-      key: 'vaasa-warden-walk', x: -60.9, y: 146, baseline: 240, scale: 1.236, visible: () => ticket === 1,
-      life: { kind: 'loop', frames: ['vaasa-warden-walk2'], fps: 3.5, bob: 1 },
-    },
-    { key: 'vaasa-warden', x: 456.25, y: 144, baseline: 233, visible: () => ticket >= 2 && ticket <= 4 },
+    // The ticket scene (ticketAct): the warden, there by the car from the moment the player arrives,
+    // and the bouncer by his car.
+    { key: 'vaasa-warden', x: 456.25, y: 144, baseline: 233, visible: () => (ticketAct.when() || ticket === 6) && ticket !== 5 },
     { key: 'vaasa-warden-ticket', x: 452, y: 144, baseline: 233, visible: () => ticket === 5 },
-    {
-      key: 'vaasa-warden-walkl', x: 449, y: 144, baseline: 245, visible: () => ticket === 6,
-      life: { kind: 'loop', frames: ['vaasa-warden-walkl2'], fps: 3.5, bob: 1 },
-    },
     {
       key: 'vaasa-bouncer-storm', x: 431, y: 131.8, baseline: 234, scale: 0.258, visible: () => ticket === 3,
       life: { kind: 'loop', frames: ['vaasa-bouncer-storm2'], fps: 4, bob: 1.5 },
@@ -1593,7 +1580,7 @@ const scuffleAct = {
     { by: 'nova-guard-f', line: 'Not again.' },
     { then: () => (scuffle = 1), move: [{ key: 'nova-guard-f-runl', to: [54, 117] as Point, scale: 0.857, ms: 750 }] },
     { then: () => (scuffle = 2), by: 'nova-guard-m', line: 'Two here. On my way.', shake: 250 },
-    { then: () => (scuffle = 3), move: [{ key: 'nova-guard-m-runl', to: [77, 106] as Point, scale: 0.814, ms: 1800 }] },
+    { then: () => (scuffle = 3), move: [{ key: 'nova-guard-m-runl', to: [77, 106] as Point, scale: 0.814, ms: 1500 }] },
     {
       then: () => (scuffle = 4),
       move: [{ key: 'nova-cloud', to: [66, 95] as Point, ms: 1500 }],
@@ -1731,6 +1718,18 @@ const novaHallway: Room = {
   perspective: { horizon: 115, scale: 1.05 },
   spawn: [300, 262],
   obstacles: [[376, 205, 56, 9]], // the advert screen
+  // The two security guards from the back hallway (novaHall), seen from here until the scuffle takes
+  // them away: she's by Holi Market's door, watching it, and he's far off at the end, where the
+  // hallway turns towards the stairwell door. Sized to the perspective (1.05 x (y - 115) high).
+  props: [
+    {
+      key: 'nova-guard-f', x: 319.9, y: 112.3, baseline: 170, scale: 0.477,
+      visible: guardsHere,
+      obstacle: [328, 167, 20, 5],
+      life: { kind: 'sip', sip: 'nova-guard-f-watch' },
+    },
+    { key: 'nova-guard-m', x: 213.7, y: 113.3, baseline: 149, scale: 0.235, visible: guardsHere },
+  ],
   hotspots: [
     {
       id: 'average', name: 'Average', area: [0, 70, 118, 190], stand: [130, 250],
@@ -1767,7 +1766,7 @@ const novaHallway: Room = {
     {
       // Up to its door, which is close up in the view from the far end (novaHall).
       id: 'holi', name: 'Holi Market', area: [328, 62, 92, 108], stand: [345, 172],
-      exit: { to: 'novaHall', at: [140, 230] },
+      exit: { to: 'novaHall', at: [140, 230], arrow: { at: [362, 182] } }, // clear of the guard's feet
       look: 'Holi Market, the liquor store. Open till nine, lit up like a church. Holy, holy, holy.',
     },
     {
@@ -1779,6 +1778,18 @@ const novaHallway: Room = {
       id: 'toLobby', name: 'lobby', area: [160, 256, 300, 14], stand: [300, 266],
       exit: { to: 'novaLobby', at: [320, 162], arrow: { at: [300, 244] } }, // above the inventory tab
       look: 'Back to the lobby, behind me.',
+    },
+    {
+      id: 'guardF', name: 'security guard', area: [326, 112, 24, 58], stand: [310, 186],
+      visible: guardsHere,
+      look: 'A security guard by Holi Market\'s door. SECURINATOR, it says on her jacket. She watches everyone who goes in like they owe her money.',
+      use: "She's busy watching the liquor store. I'd rather not be the next thing she watches.",
+    },
+    {
+      id: 'guardM', name: 'security guard', area: [220, 113, 16, 36], stand: [262, 156],
+      visible: guardsHere,
+      look: 'Another guard, right down at the end where the hallway turns. Arms folded. Guarding something round that corner.',
+      use: "He's a long way off. I'd have to go down there.",
     },
   ],
 };
@@ -1800,18 +1811,21 @@ const novaHall: Room = {
     [260, 163, 16, 5], // the bin
   ],
   props: [
+    // The man stands in front of the estate agent's window, keeping an eye on the stairwell door
+    // beside it: he lets the player try it, then stops him, turned towards the door (the stop picture
+    // faces right).
     {
-      key: 'nova-guard-m', x: 516.6, y: 89.3, baseline: 250, scale: 1.057,
+      key: 'nova-guard-m', x: 423.5, y: 102.8, baseline: 236, scale: 0.876,
       visible: () => guardsHere() && scuffle < 3 && !stopping,
-      obstacle: [556, 246, 48, 8],
+      obstacle: [458, 232, 44, 8],
       life: { kind: 'sip', sip: 'nova-guard-m-radio' },
     },
     {
-      key: 'nova-guard-m-stop', x: 516.6, y: 89.3, baseline: 250, scale: 1.057,
+      key: 'nova-guard-m-stop', x: 424.4, y: 102.8, baseline: 236, scale: 0.876,
       visible: () => guardsHere() && stopping,
-      obstacle: [556, 246, 48, 8],
+      obstacle: [458, 232, 44, 8],
     },
-    { key: 'nova-guard-m-runl', x: 537.7, y: 102.6, baseline: 250, scale: 1.057, visible: () => guardsHere() && scuffle === 3 },
+    { key: 'nova-guard-m-runl', x: 441, y: 113.8, baseline: 236, scale: 0.876, visible: () => guardsHere() && scuffle === 3 },
     {
       key: 'nova-guard-f', x: 133.3, y: 109.7, baseline: 200, scale: 0.746,
       visible: () => guardsHere() && scuffle < 1,
@@ -1882,16 +1896,16 @@ const novaHall: Room = {
       look: 'The doorway to the restrooms. Free, which says a lot.',
     },
     {
-      // While the guard is there, the stairwell door is his.
-      id: 'stairsGuarded', name: 'stairwell door', area: [538, 76, 92, 164], stand: [520, 245],
+      // While the guard is there, the stairwell door is his: trying it, he stops the player.
+      id: 'stairsGuarded', name: 'stairwell door', area: [538, 76, 92, 164], stand: [580, 248],
       visible: guardsHere,
-      look: 'A steel door with a window onto the back stairwell. A card reader beside it, and a guard in front of it.',
+      look: 'A steel door with a window onto the back stairwell. A card reader beside it, and a guard keeping an eye on it.',
       act: {
         when: guardsHere,
         steps: [
           {
             then: () => (stopping = true),
-            face: 1 as const,
+            face: -1 as const,
             by: 'nova-guard-m',
             line: "No entrance. There's nothing up there but the roof and the air-conditioning machinery room.",
           },
@@ -1900,7 +1914,7 @@ const novaHall: Room = {
               stopping = false;
               setFlag('guardStopped');
             },
-            face: -1 as const,
+            face: 1 as const,
             line: 'The roof and the air conditioning. Big fans, then.',
           },
         ],
@@ -1913,9 +1927,9 @@ const novaHall: Room = {
       look: 'The door to the back stairwell. Nobody minding it now, and somebody left it on the latch.',
     },
     {
-      id: 'guardM', name: 'security guard', area: [530, 92, 100, 156], stand: [520, 245],
+      id: 'guardM', name: 'security guard', area: [440, 104, 84, 132], stand: [540, 246],
       visible: () => guardsHere() && scuffle < 3,
-      look: 'SECURINATOR, it says on his chest. Arms folded, feet apart, guarding a door to nowhere.',
+      look: 'SECURINATOR, it says on his chest. Arms folded, feet apart, by the estate agent\'s window, with one eye on the stairwell door.',
       act: { when: guardsHere, steps: [{ by: 'nova-guard-m', line: 'Evening. Keep it moving, please.' }] },
     },
     {

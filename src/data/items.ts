@@ -40,6 +40,10 @@ export const ITEMS: Record<string, Item> = {
             ? "The cardigan. It needs a wash: soap, water, and somewhere out of the rain. Not a puddle."
             : 'A beige knitted cardigan off the hooks in the passage. Buttons and all. It smells of the station: wet concrete, old smoke, and something worse.',
   },
+  cardiganTied: {
+    name: 'zip-tied cardigan',
+    look: 'The wet cardigan, a zip tie through every other buttonhole, loops left open. Ready to hang on something that blows warm air.',
+  },
   zipties: {
     name: 'zip ties',
     look: 'A bundle of black zip ties. Pull one tight, and it never lets go.',
@@ -73,6 +77,17 @@ export const COMBINE: Combine[] = [
       remove('umbrella');
       give('umbrellaFixed');
       return 'A zip tie on every bent spoke, splinted straight, and a row of them stitching the torn panel shut. Ugly. But it holds.';
+    },
+  },
+  {
+    // Another way to dry the cardigan on the roof (rooms.ts, `dryOnFan`): tied first, then onto a fan.
+    items: ['cardigan', 'zipties'],
+    use: () => {
+      if (flag('cardiganDry')) return "It's dry. It doesn't need tying to anything.";
+      if (!flag('cardiganWet')) return "Tie it to what? It needs a wash first anyway.";
+      remove('cardigan');
+      give('cardiganTied');
+      return 'A zip tie through every other buttonhole, loops left open. Ready to tie onto something.';
     },
   },
   // The sirloin goes on the courier's ankle, not together in the inventory: a pointer to him.

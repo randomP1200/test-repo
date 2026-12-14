@@ -108,14 +108,17 @@ export interface Move {
  */
 export interface Fade {
   when: () => boolean;
-  /** Dragging this item onto the hotspot also does it. */
-  item?: string;
+  /** Dragging this item (or one of these) onto the hotspot also does it. */
+  item?: string | string[];
   /** Only by dragging `item` onto it, not by a double tap. */
   dragOnly?: boolean;
-  /** Runs straight away, before the fade, e.g. something appears that the player watches for a moment. */
-  start?: () => void;
-  /** Said straight away, before the fade. */
-  startLine?: string;
+  /**
+   * Runs straight away, before the fade, e.g. something appears that the player watches for a
+   * moment. Gets the item dragged on, if any.
+   */
+  start?: (item?: string) => void;
+  /** Said straight away, before the fade; a function gets the item dragged on, if any. */
+  startLine?: string | ((item?: string) => string);
   /** How long to watch before the fade, in ms. */
   wait?: number;
   /** Shown on the black screen, e.g. "Five minutes later". */

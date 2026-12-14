@@ -548,8 +548,9 @@ export class RoomScene extends Phaser.Scene {
       return;
     }
 
-    if (h.fade?.when() && ((action === 'use' && !h.fade.dragOnly) || (action === 'item' && item === h.fade.item))) {
-      this.fadeTo(h.fade);
+    const fadeItems = [h.fade?.item ?? []].flat();
+    if (h.fade?.when() && ((action === 'use' && !h.fade.dragOnly) || (action === 'item' && !!item && fadeItems.includes(item)))) {
+      this.fadeTo(h.fade, action === 'item' ? item : undefined);
       return;
     }
 
@@ -686,15 +687,16 @@ export class RoomScene extends Phaser.Scene {
   }
 
   /** Fade to black, do something off screen, and fade back in (see `Fade`). */
-  private fadeTo(f: Fade): void {
+  private fadeTo(f: Fade, item?: string): void {
     this.leaving = true;
     this.hideHints();
     this.setInventory(false);
     this.speechUntil = 0;
-    f.start?.();
+    f.start?.(item);
     this.refreshPanel();
     this.updateSentence();
-    if (f.startLine) this.say(f.startLine);
+    const startLine = typeof f.startLine === 'function' ? f.startLine(item) : f.startLine;
+    if (startLine) this.say(startLine);
     const done = () => {
       f.then?.();
       state.room = f.to ?? this.room.id;

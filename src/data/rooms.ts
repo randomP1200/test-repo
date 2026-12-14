@@ -1,4 +1,4 @@
-import type { Act, Hotspot, Point, Rect, Room, Walker } from '../types';
+import type { Act, Fade, Hotspot, Point, Rect, Room, Walker } from '../types';
 import { flag, setFlag, clearFlag, give, has, remove } from '../state';
 import { rect, rainThrough } from './paint';
 
@@ -662,6 +662,7 @@ const malmintori: Room = {
       itemTalk: {
         cardigan: () =>
           flag('cardiganDry') ? 'dryCardigan' : flag('cardiganWet') ? 'dripping' : flag('cardiganStinks') ? 'washIt' : 'cardigan',
+        cardiganTied: 'dripping',
       },
     },
   ],
@@ -2027,14 +2028,14 @@ const novaToilet: Room = {
       id: 'sink1', name: 'sink', area: [181, 140, 68, 26], stand: [215, 212],
       look: () => (washable() && has('cardigan') ? 'A sink. Hot water, cold water, and soap right there.' : 'A sink with a crack in it. Hot water, though.'),
       use: 'I wash my hands. Old habit from work.',
-      useItem: { cardigan: sinkCardigan },
+      useItem: { cardigan: sinkCardigan, cardiganTied: sinkCardigan },
       act: washCardigan,
     },
     {
       id: 'sink2', name: 'sink', area: [262, 140, 61, 26], stand: [292, 212],
       look: 'A sink. Somebody has left a ring of something round the plughole.',
       use: 'Cold water on the face. Better. Slightly.',
-      useItem: { cardigan: sinkCardigan },
+      useItem: { cardigan: sinkCardigan, cardiganTied: sinkCardigan },
       act: washCardigan,
     },
     {
@@ -2170,8 +2171,10 @@ const novaStairs: Room = {
 };
 
 // Drying the cardigan on the roof (story.md, step 7): held up to a fan, it blows off across
-// the roof. Zip ties through the fan's guard first, then the cardigan onto them, and it goes
-// round with the fan for five minutes. The zip ties stay in the inventory: it's a big bundle.
+// the roof. Tied on with zip ties, it goes round with the fan for five minutes. Two ways to tie
+// it: zip ties through the fan's guard first, then the cardigan onto them; or zip ties through
+// the cardigan's buttonholes in the inventory, then that onto the fan (bare or zip-tied). The
+// zip ties stay in the inventory: it's a big bundle.
 const FAN_SPIN: Record<number, number> = { 1: 0.6, 2: 0.55 };
 const cardiganOnFan = (n: number): string => {
   if (flag('cardiganDry')) return "It's dry already. Any drier and it'd be toast.";
@@ -2186,6 +2189,42 @@ const zipTheFan = (n: number): string => {
   setFlag(`zipFan${n}`);
   return "A couple of zip ties through the guard's rings, loops ready. Plenty more where those came from.";
 };
+// The wet cardigan, tied on, goes round with the fan, and five minutes later it's dry. On the
+// bare fan only the tied cardigan holds; on the zip-tied fan either does.
+const dryOnFan = (n: number, stand: Point, items: string[]): Fade => {
+  // Whether the fan had zip ties on it before this, for the line (`start` runs first and adds them).
+  let zippedBefore = false;
+  return {
+    when: () => flag('cardiganWet') && !flag('cardiganDry'),
+    item: items,
+    dragOnly: true,
+    start: () => {
+      zippedBefore = flag(`zipFan${n}`);
+      remove('cardigan');
+      remove('cardiganTied');
+      // Whichever way it was tied, the zip ties end up on the guard.
+      setFlag(`zipFan${n}`);
+      setFlag(`cardiganOnFan${n}`);
+    },
+    startLine: (item) =>
+      item === 'cardiganTied'
+        ? zippedBefore
+          ? "Its zip ties through the ones on the guard, pulled tight. It isn't going anywhere. Well, round and round."
+          : "The loops round the fan guard, pulled tight. It isn't going anywhere. Well, round and round."
+        : "Zip ties through the buttonholes, pulled tight. It isn't going anywhere. Well, round and round.",
+    wait: 3500,
+    card: 'Five minutes later',
+    then: () => {
+      clearFlag(`cardiganOnFan${n}`);
+      clearFlag('cardiganWet');
+      setFlag('cardiganDry');
+      give('cardigan');
+    },
+    at: stand,
+    face: 1,
+    line: 'Off the fan it comes. Warm, dry, and it smells of doughnuts instead of the tube.',
+  };
+};
 // The player stands beside a fan, not in front of it, so the cardigan can be seen going round.
 const zipTiesOnFan = (n: number, area: Rect, stand: Point): Hotspot => ({
   id: `zipFan${n}`, name: 'zip ties on the fan', area, stand,
@@ -2199,28 +2238,7 @@ const zipTiesOnFan = (n: number, area: Rect, stand: Point): Hotspot => ({
     zipties: 'There are zip ties on it already.',
     cardigan: () => (flag('cardiganDry') ? "It's dry already. Any drier and it'd be toast." : 'It would dry, but it would still stink. Wash first, then dry.'),
   },
-  // The wet cardigan onto the zip ties: it goes round with the fan, and five minutes later it's dry.
-  fade: {
-    when: () => flag('cardiganWet') && !flag('cardiganDry'),
-    item: 'cardigan',
-    dragOnly: true,
-    start: () => {
-      remove('cardigan');
-      setFlag(`cardiganOnFan${n}`);
-    },
-    startLine: "Zip ties through the buttonholes, pulled tight. It isn't going anywhere. Well, round and round.",
-    wait: 3500,
-    card: 'Five minutes later',
-    then: () => {
-      clearFlag(`cardiganOnFan${n}`);
-      clearFlag('cardiganWet');
-      setFlag('cardiganDry');
-      give('cardigan');
-    },
-    at: stand,
-    face: 1,
-    line: 'Off the fan it comes. Warm, dry, and it smells of doughnuts instead of the tube.',
-  },
+  fade: dryOnFan(n, stand, ['cardigan', 'cardiganTied']),
 });
 const blownCardigan = (n: number, area: Rect, stand: Point): Hotspot => ({
   id: `cardigan${n}`, name: 'cardigan', area, stand,
@@ -2304,12 +2322,14 @@ const roof: Room = {
       look: "A huge exhaust fan, blowing the shopping centre's stale air out into the rain. It smells of doughnuts and floor polish.",
       use: 'I hold my hands up to it. Warm. Properly warm. First time all day.',
       useItem: { cardigan: () => cardiganOnFan(1), zipties: () => zipTheFan(1) },
+      fade: dryOnFan(1, [206, 198], ['cardiganTied']),
     },
     {
       id: 'fan2', name: 'exhaust fan', area: [344, 90, 80, 80], stand: [330, 198],
       look: 'The other fan. Same warm air, same smell of doughnuts. Kept dry under the awning.',
       use: 'Warm air, straight in the face. I could stand here all night.',
       useItem: { cardigan: () => cardiganOnFan(2), zipties: () => zipTheFan(2) },
+      fade: dryOnFan(2, [330, 198], ['cardiganTied']),
     },
     zipTiesOnFan(1, [221, 90, 80, 80], [206, 198]),
     zipTiesOnFan(2, [344, 90, 80, 80], [330, 198]),

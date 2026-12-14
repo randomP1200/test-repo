@@ -321,7 +321,7 @@ const beanieTopics: DialogueChoice[] = [
   { text: 'My friend in the trolley needs something for his ankle.', once: true, show: () => flag('needCold'), next: 'magic' },
   { text: "I've got you a top.", show: () => has('cardigan') && !flag('cardiganStinks'), next: 'cardigan' },
   { text: 'About the cardigan.', show: () => has('cardigan') && flag('cardiganStinks') && !flag('cardiganWet') && !flag('cardiganDry'), next: 'washIt' },
-  { text: "It's washed.", show: () => has('cardigan') && flag('cardiganWet'), next: 'dripping' },
+  { text: "It's washed.", show: () => (has('cardigan') || has('cardiganTied')) && flag('cardiganWet'), next: 'dripping' },
   { text: "Washed and dried. Here.", show: () => has('cardigan') && flag('cardiganDry'), next: 'dryCardigan' },
   // If the shop run was left half way (the game closed during it), he goes back in.
   { text: 'How did the shopping go?', show: () => flag('cardiganGiven') && !flag('shopRunDone'), next: 'notYet', scene: 'shop' },

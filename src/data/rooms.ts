@@ -1919,7 +1919,7 @@ const novaHall: Room = {
       // While the guard is there, the stairwell door is his: trying it, he stops the player.
       id: 'stairsGuarded', name: 'stairwell door', area: [538, 76, 92, 164], stand: [580, 248],
       visible: guardsHere,
-      look: 'A steel door with a window onto the back stairwell. A card reader beside it, and a guard keeping an eye on it.',
+      look: '"IV-konehuone. Air conditioning machine room. No entry." Big fans up there, then. A card reader beside the door, and a guard keeping an eye on it.',
       act: {
         when: guardsHere,
         steps: [
@@ -1944,7 +1944,7 @@ const novaHall: Room = {
       id: 'stairs', name: 'stairwell door', area: [538, 76, 92, 164], stand: [580, 248],
       visible: () => !guardsHere(),
       exit: { to: 'novaStairs', at: [200, 256], arrow: { dir: 330 } }, // into the door on the right wall
-      look: 'The door to the back stairwell. Nobody minding it now, and somebody left it on the latch.',
+      look: 'The door up to the air conditioning machine room. Nobody minding it now, and somebody left it on the latch.',
     },
     {
       id: 'guardM', name: 'security guard', area: [440, 104, 84, 132], stand: [540, 246],

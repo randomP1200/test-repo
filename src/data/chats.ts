@@ -16,7 +16,7 @@ export const CHATS: Record<string, Chat> = {
   frank: {
     from: 'Frank',
     time: '18:47',
-    day: 'Wednesday',
+    day: 'Wednesday 14 October',
     messages: ['come down to vaasankatu', "i'll buy you a few beers", 'i need to talk'],
   },
 };

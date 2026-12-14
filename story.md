@@ -103,7 +103,7 @@ The opening runs over one week: Wednesday to Friday, then the following Monday.
 ### Act 1, Wednesday: Malmi, two days before payday
 
 - The main character works at Veijon Viini ja Kalja and lives from paycheck to paycheck. Payday is Friday, so on Wednesday his money is gone.
-- Frank calls him out for a beer on Vaasankatu in Kallio. This is how the game opens: the intro dives from the Earth in space down through Europe, the Nordics, southern Finland, Helsinki and Malmi, through the rain clouds, into Malmi station's tube through its roof. His phone buzzes. It's Frank, on Wussup: "come down to vaasankatu", "i'll buy you a few beers", "i need to talk". Then the game begins with him saying: "I need to get to Kallio, but where am I supposed to get the bus fare? Can't ride my bike in this weather."
+- Frank calls him out for a beer on Vaasankatu in Kallio. This is how the game opens: the intro dives from the Earth in space down through Europe, the Nordics, southern Finland, Helsinki and Malmi, through the rain clouds, into Malmi station's tube through its roof. From southern Finland on, a title at the bottom of the screen says where and when: Helsinki, Malmi Station, Wednesday 14 October, 18:47. It stays until he takes out his phone. His phone buzzes. It's Frank, on Wussup: "come down to vaasankatu", "i'll buy you a few beers", "i need to talk". Then the game begins with him saying: "I need to get to Kallio, but where am I supposed to get the bus fare? Can't ride my bike in this weather."
 - It's raining heavily, so he can't cycle there as usual. He needs a bus ticket, and he needs a little money for it.
 
 Puzzle ideas for getting the bus fare (suggestions):

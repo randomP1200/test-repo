@@ -6,6 +6,7 @@ import { RoomScene } from './scenes/RoomScene';
 import { DialogueScene } from './scenes/DialogueScene';
 import { DeliveryScene } from './scenes/DeliveryScene';
 import { ChatScene } from './scenes/ChatScene';
+import { TitleScene } from './scenes/TitleScene';
 import { ShopScene } from './scenes/ShopScene';
 import { BusScene } from './scenes/BusScene';
 
@@ -19,7 +20,7 @@ for (const item of params.get('give')?.split(',') ?? []) give(item);
 for (const f of params.get('flags')?.split(',') ?? []) setFlag(f);
 if (params.has('give') || params.has('flags')) save();
 const intro = (!hadSave && !jump) || params.has('intro');
-const rest = [DialogueScene, DeliveryScene, ChatScene, ShopScene, BusScene];
+const rest = [DialogueScene, DeliveryScene, ChatScene, ShopScene, BusScene, TitleScene];
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,

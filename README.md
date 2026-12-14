@@ -40,6 +40,7 @@ Add `?room=piritori` (or any room's id) to start in that room. Add `?intro` to p
 | `src/state.ts` | Everything that changes during play (current room, flags, inventory), saved to the browser. |
 | `src/scenes/RoomScene.ts` | The engine: walking, taps and double-taps, drag-and-drop inventory, hints, speech, room changes (zooming in and out of close-ups), and riding the courier's e-bike from room to room. |
 | `src/scenes/IntroScene.ts` | The intro: the globe (a WebGL shader with day, night and city lights), then the painted zoom levels, the rain clouds and the dive through the tube's roof. |
+| `src/scenes/TitleScene.ts` | Where and when the game starts ("Helsinki, Malmi Station", the day and the time), at the bottom of the screen from halfway down the intro's dive until the player takes out his phone in the tube. |
 | `src/scenes/ChatScene.ts`, `src/data/chats.ts` | Messages on the player's phone, in the Wussup app: the lock screen, then the chat. |
 | `src/scenes/DialogueScene.ts` | The conversation screen. |
 | `src/scenes/DeliveryScene.ts` | The delivery run on the courier's phone, in the Mol7 app. |

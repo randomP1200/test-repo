@@ -69,15 +69,8 @@ const LEVELS: Level[] = [
 ];
 const PAINT_W = 2048; // the paintings' width in pixels
 
-/** Captions, shown while the view is between `from` and `to` km across. */
-const CAPTIONS = [
-  { text: 'Europe', from: 20000, to: 4200 },
-  { text: 'The Nordics', from: 4200, to: 1000 },
-  { text: 'Southern Finland', from: 1000, to: 230 },
-  { text: 'Helsinki', from: 70, to: 14 },
-  { text: 'Malmi', from: 11, to: 2.6 },
-  { text: 'Malmi station', sub: 'Wednesday, 18:47', from: 0.24, to: 0.07 },
-];
+/** Where and when (TitleScene) comes up once the view is this many km across: southern Finland. */
+const TITLE_AT = 1500;
 
 const FOG = 0x262a31;
 /** The camera's height, in view widths: sets how fast the clouds come up at it. */
@@ -217,8 +210,7 @@ export class IntroScene extends Phaser.Scene {
   private rain!: Phaser.GameObjects.Graphics;
   private drops: Drop[] = [];
   private black!: Phaser.GameObjects.Rectangle;
-  private caption!: Phaser.GameObjects.Text;
-  private sub!: Phaser.GameObjects.Text;
+  private titled = false;
 
   constructor() {
     super('intro');
@@ -231,6 +223,7 @@ export class IntroScene extends Phaser.Scene {
     this.levels = LEVELS.map(() => null);
     this.clouds = [];
     this.drops = [];
+    this.titled = false;
     const at = Number(new URLSearchParams(location.search).get('intro'));
     this.hold = at > 0 ? at : null;
   }
@@ -298,23 +291,9 @@ export class IntroScene extends Phaser.Scene {
     this.drops = Array.from({ length: 110 }, () => this.newDrop(true));
     this.black = this.add.rectangle(0, 0, STAGE_W, STAGE_H, 0x000000).setOrigin(0).setDepth(12).setAlpha(0);
 
-    const style = { fontFamily: FONT, color: COLORS.text };
-    const res = RENDER_SCALE * Math.max(1, window.devicePixelRatio || 1);
-    this.caption = this.add
-      .text(20, STAGE_H - 34, '', { ...style, fontSize: '20px' })
-      .setResolution(res)
-      .setShadow(0, 1, '#000000', 6, false, true)
-      .setOrigin(0, 1)
-      .setDepth(20);
-    this.sub = this.add
-      .text(21, STAGE_H - 16, '', { ...style, fontSize: '11px', color: COLORS.label })
-      .setResolution(res)
-      .setShadow(0, 1, '#000000', 4, false, true)
-      .setOrigin(0, 1)
-      .setDepth(20);
     const skip = this.add
-      .text(STAGE_W - 12, 10, 'Skip  ›', { ...style, fontSize: '12px' })
-      .setResolution(res)
+      .text(STAGE_W - 12, 10, 'Skip  ›', { fontFamily: FONT, fontSize: '12px', color: COLORS.text })
+      .setResolution(RENDER_SCALE * Math.max(1, window.devicePixelRatio || 1))
       .setOrigin(1, 0)
       .setAlpha(0.55)
       .setDepth(21)
@@ -433,19 +412,15 @@ export class IntroScene extends Phaser.Scene {
     // Through the roof.
     this.black.setAlpha(below(v, 0.028, 0.017));
 
-    // Where we are.
-    let shown = false;
-    for (const c of CAPTIONS) {
-      const a = below(v, c.from, c.from * 0.75) * (1 - below(v, c.to * 1.35, c.to));
-      if (a <= 0) continue;
-      this.caption.setText(c.text).setAlpha(a);
-      this.sub.setText(c.sub ?? '').setAlpha(a);
-      shown = true;
-    }
-    if (!shown) {
-      this.caption.setAlpha(0);
-      this.sub.setAlpha(0);
-    }
+    if (v < TITLE_AT) this.showTitle();
+  }
+
+  /** Where and when, at the bottom of the screen until he takes out his phone in the tube. */
+  private showTitle(): void {
+    if (this.titled) return;
+    this.titled = true;
+    this.scene.launch('title');
+    this.scene.bringToTop('title');
   }
 
   private newDrop(anywhere: boolean): Drop {
@@ -509,6 +484,7 @@ export class IntroScene extends Phaser.Scene {
   private skip(): void {
     if (this.done) return;
     this.done = true;
+    this.showTitle();
     this.cameras.main.fadeOut(300, 0, 0, 0);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.handOver());
   }

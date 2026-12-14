@@ -9,6 +9,7 @@ import { asset } from '../assets';
 import { Weather } from './weather';
 import { bringToLife, lifePictures, type Tick } from './life';
 import { Wanderer, loadWalker, walkersIn } from './walkers';
+import type { TitleScene } from './TitleScene';
 
 const DEFAULT_LOOK = ['Nothing special about it.', "It's exactly what it looks like."];
 const DEFAULT_USE = ["I can't think of anything to do with that.", 'Nothing happens.', "I'd rather not."];
@@ -922,6 +923,8 @@ export class RoomScene extends Phaser.Scene {
     buzz(3700);
     this.time.delayedCall(4500, () => {
       bzz.destroy();
+      // Phone out: the place and time at the bottom of the screen (TitleScene) can go.
+      if (this.scene.isActive('title')) (this.scene.get('title') as TitleScene).hide();
       this.pose = this.add.image(0, 0, 'hero-phone').setOrigin(0.5, 1 - (HERO_FOOT_PAD * 2) / 612);
       this.drawPlayer();
     });

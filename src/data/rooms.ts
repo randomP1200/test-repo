@@ -607,6 +607,10 @@ const malmintori: Room = {
       useItem: {
         cash: "He's broke too. Let him keep his own half.",
         zipties: "Zip-tie him into the trolley? He isn't going anywhere anyway.",
+        tape: () =>
+          has('sirloin')
+            ? "Tape round a wet, frozen sirloin, in the rain? It won't stick. Something that pulls tight and never lets go, then."
+            : "Tape him up? He's held together badly enough as it is.",
       },
     },
     {

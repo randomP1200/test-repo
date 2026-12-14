@@ -75,4 +75,13 @@ export const COMBINE: Combine[] = [
       return 'A zip tie on every bent spoke, splinted straight, and a row of them stitching the torn panel shut. Ugly. But it holds.';
     },
   },
+  // The sirloin goes on the courier's ankle, not together in the inventory: a pointer to him.
+  {
+    items: ['sirloin', 'zipties'],
+    use: () => "Strapping a steak to nothing? It's his ankle it wants to go round. I'll do it on him.",
+  },
+  {
+    items: ['sirloin', 'tape'],
+    use: () => "Tape won't stick to a wet, frozen steak. Something that pulls tight would hold it, round his ankle.",
+  },
 ];

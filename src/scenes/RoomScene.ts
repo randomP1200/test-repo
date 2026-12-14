@@ -1128,7 +1128,17 @@ export class RoomScene extends Phaser.Scene {
           const y = sy + this.panel.y;
           return p.worldX >= x && p.worldX <= x + w && p.worldY >= y && p.worldY <= y + h;
         });
-        if (other && other !== id) {
+        if (!other) {
+          // Dropped on the open drawer but not on another item: it's meant for what's
+          // underneath, in the room.
+          const h = this.hit(p.worldX, p.worldY);
+          if (h) {
+            this.setInventory(false);
+            this.pending = { hotspot: h, action: 'item', item: id, readyAt: 0 };
+            this.lastTap = null;
+            this.walkTo(h.stand[0], h.stand[1]);
+          }
+        } else if (other !== id) {
           const c = COMBINE.find((c) => c.items.includes(id) && c.items.includes(other));
           if (!c) this.say("Those two don't go together.");
           else {

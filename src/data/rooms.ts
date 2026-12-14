@@ -1,4 +1,4 @@
-import type { Hotspot, Point, Rect, Room, Walker } from '../types';
+import type { Act, Hotspot, Point, Rect, Room, Walker } from '../types';
 import { flag, setFlag, clearFlag, give, has, remove } from '../state';
 import { rect, rainThrough } from './paint';
 
@@ -1570,6 +1570,23 @@ const readFrankAd = (lead = ''): string => {
     ? `${lead}"Fränk 16 & Ratapäälliköt, 30: reunion lager." That's the bomber guy's band! Four old rockers and a can, and no roadie in sight.`
     : `${lead}"Fränk 16 & Ratapäälliköt, 30: reunion lager." Four grey metalheads with their arms folded, and a beer can. Never heard of them.`;
 };
+// The woman guard, double-tapped, in either hallway: grumbling about the rush for the band's beer
+// tells the player about it as well as the ad does (sawPoster), for the roadie's beer run. Once.
+const guardGrumble: Act = {
+  when: () => guardsHere() && !flag('guardGrumbled'),
+  steps: [
+    { by: 'nova-guard-f', line: 'A damn rush hour. Some never-heard-of band just released a beer.' },
+    {
+      then: () => {
+        setFlag('guardGrumbled');
+        setFlag('sawPoster');
+      },
+      by: 'nova-guard-f',
+      line: 'Fränk-something. Looks like ZZ Bottoms Up to me...',
+    },
+  ],
+};
+const guardAfter = '"Shop\'s open till nine," she says, without taking her eyes off the door. "Behave, and we\'ll get along fine."';
 const store: Point = [70, 110];
 const scuffleAct = {
   when: () => flag('roadieStorms') && guardsHere(),
@@ -1749,9 +1766,10 @@ const novaHallway: Room = {
       look: "Arrows and pictograms. Up, down, left, right, and a wheelchair. Everything's somewhere else.",
     },
     {
+      // The Fränk 16 ad, as in the back hallway (readFrankAd: it counts as seeing it).
       id: 'screen', name: 'advert screen', area: [378, 100, 52, 112], stand: [360, 225],
-      look: 'An advert screen, swirling green and blue. Selling something. Calm, probably.',
-      use: "It's not a touch screen. I'm getting a feeling about Nova's screens.",
+      look: () => readFrankAd(),
+      use: () => readFrankAd("Not a touch screen. I'm getting a feeling about Nova's screens. "),
     },
     {
       id: 'discount', name: 'discount shop', area: [432, 40, 208, 205], stand: [440, 240],
@@ -1783,7 +1801,8 @@ const novaHallway: Room = {
       id: 'guardF', name: 'security guard', area: [326, 112, 24, 58], stand: [310, 186],
       visible: guardsHere,
       look: 'A security guard by Holi Market\'s door. SECURINATOR, it says on her jacket. She watches everyone who goes in like they owe her money.',
-      use: "She's busy watching the liquor store. I'd rather not be the next thing she watches.",
+      act: guardGrumble,
+      use: guardAfter,
     },
     {
       id: 'guardM', name: 'security guard', area: [220, 113, 16, 36], stand: [262, 156],
@@ -1936,7 +1955,8 @@ const novaHall: Room = {
       id: 'guardF', name: 'security guard', area: [137, 110, 56, 90], stand: [200, 210],
       visible: () => guardsHere() && scuffle < 1,
       look: "SECURINATOR too. She watches the liquor store like it owes her money.",
-      act: { when: guardsHere, steps: [{ by: 'nova-guard-f', line: "Shop's open till nine. Behave, and we'll get along fine." }] },
+      act: guardGrumble,
+      use: guardAfter,
     },
     {
       id: 'toHallway', name: 'hallway', area: [146, 96, 92, 66], stand: [200, 160],

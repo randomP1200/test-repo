@@ -18,6 +18,16 @@ const HINT = 'Tap to walk or look  ·  double-tap to use  ·  drag items onto th
 const HERO_FIGURE_H = 300; // figure height inside a hero.png frame
 const HERO_FOOT_PAD = 3; // empty pixels under the feet in each frame
 const HERO_IDLE = 8;
+// hero.png also walks towards the camera (frames 9-16, standing 17) and away from it (18-25, standing 26).
+const HERO_VIEWS = {
+  side: { walk: 'walk', idle: HERO_IDLE },
+  front: { walk: 'walk-front', idle: 17 },
+  back: { walk: 'walk-back', idle: 26 },
+} as const;
+type HeroView = keyof typeof HERO_VIEWS;
+// Walking more up or down the screen than across it shows him from the front or the back. The
+// margin keeps him from flipping between views on a diagonal.
+const VIEW_SWITCH = 1.25;
 const STRIDE = 1.15; // body heights walked per second
 // The e-bike pictures (hero-ebike.png, 8 frames of pedalling, and ebike.png, parked) are
 // 302x302 in the same units as hero.png, so they scale with the room like the hero does.
@@ -94,7 +104,7 @@ interface SceneData {
 
 /** Everything the rooms show. The intro queues it too, so it loads while the intro plays. */
 export function queueGameAssets(load: Phaser.Loader.LoaderPlugin): void {
-  load.spritesheet('hero', asset('hero.png'), { frameWidth: 164, frameHeight: 306 });
+  load.spritesheet('hero', asset('hero.png'), { frameWidth: 166, frameHeight: 306 });
   load.spritesheet('hero-ebike', asset('hero-ebike.png'), { frameWidth: BIKE_SIZE, frameHeight: BIKE_SIZE });
   load.image('ebike', asset('ebike.png'));
   // Looking at his phone: one picture at twice hero.png's resolution, for the close-up.
@@ -154,6 +164,8 @@ export class RoomScene extends Phaser.Scene {
   private lives: Tick[] = [];
   private weather: Weather | null = null;
   private facing = 1;
+  /** Seen from the side, or walking (or standing, after walking) towards the camera or away from it. */
+  private view: HeroView = 'side';
   private moving = false;
   private pending: Pending | null = null;
   private leaving = false;
@@ -242,13 +254,9 @@ export class RoomScene extends Phaser.Scene {
       return { prop, img };
     });
 
-    if (!this.anims.exists('walk')) {
-      this.anims.create({
-        key: 'walk',
-        frames: this.anims.generateFrameNumbers('hero', { start: 0, end: 7 }),
-        frameRate: 10,
-        repeat: -1,
-      });
+    for (const [key, start] of [['walk', 0], ['walk-front', 9], ['walk-back', 18]] as const) {
+      if (this.anims.exists(key)) continue;
+      this.anims.create({ key, frames: this.anims.generateFrameNumbers('hero', { start, end: start + 7 }), frameRate: 10, repeat: -1 });
     }
     if (!this.anims.exists('pedal')) {
       this.anims.create({
@@ -282,6 +290,7 @@ export class RoomScene extends Phaser.Scene {
     this.target = { x: sx, y: sy };
     this.route = [];
     this.facing = this.initData.face ?? (sx > STAGE_W / 2 ? -1 : 1);
+    this.view = 'side';
 
     this.lives = this.props.flatMap(({ prop, img }) => bringToLife(this, img, prop) ?? []);
     this.weather = this.room.rain ? new Weather(this, this.room.rain, this.room.perspective) : null;
@@ -537,6 +546,8 @@ export class RoomScene extends Phaser.Scene {
 
   private perform({ hotspot: h, action, item }: Pending): void {
     this.facing = h.area[0] + h.area[2] / 2 >= this.pos.x ? 1 : -1;
+    // Turned to the thing, side on; out through a door he keeps walking the way he was.
+    if (!h.exit) this.view = 'side';
     let reaction: Reaction | undefined;
 
     if (h.ride?.when() && (action === 'use' || (action === 'item' && item === h.ride.key))) {
@@ -647,7 +658,10 @@ export class RoomScene extends Phaser.Scene {
           this.time.delayedCall(80, arrived);
           return;
         }
-        if (step.face) this.facing = step.face;
+        if (step.face) {
+          this.facing = step.face;
+          this.view = 'side';
+        }
         const before = state.inventory.length;
         step.then?.();
         if (state.inventory.length !== before) this.refreshPanel();
@@ -834,6 +848,7 @@ export class RoomScene extends Phaser.Scene {
     this.target = { x, y };
     this.route = [];
     this.facing = facing;
+    this.view = 'side';
   }
 
   /** The bike has stopped: park it (the room's `bike` shows it) and step off beside it. */
@@ -1277,6 +1292,11 @@ export class RoomScene extends Phaser.Scene {
       this.pos.x += (dx / d) * step;
       this.pos.y += (dy / d) * step;
       if (Math.abs(dx) > 1) this.facing = dx > 0 ? 1 : -1;
+      if (this.view === 'side' ? Math.abs(dy) > Math.abs(dx) * VIEW_SWITCH : Math.abs(dx) > Math.abs(dy) * VIEW_SWITCH) {
+        this.view = this.view === 'side' ? (dy > 0 ? 'front' : 'back') : 'side';
+      } else if (this.view !== 'side') {
+        this.view = dy > 0 ? 'front' : 'back';
+      }
       this.moving = true;
     } else {
       this.moving = false;
@@ -1368,14 +1388,15 @@ export class RoomScene extends Phaser.Scene {
     }
     // A buzzing phone in his pocket shakes him a little.
     const jx = this.buzzing ? (Math.random() - 0.5) * 1.2 : 0;
-    this.hero.setPosition(x + jx, y).setScale(h / HERO_FIGURE_H).setFlipX(this.facing < 0).setDepth(depth);
+    this.hero.setPosition(x + jx, y).setScale(h / HERO_FIGURE_H).setFlipX(this.view === 'side' && this.facing < 0).setDepth(depth);
     this.pose?.setPosition(x, y).setScale(h / HERO_FIGURE_H / 2).setFlipX(this.facing < 0).setDepth(depth);
     this.shadow.setPosition(x, y).setSize(h * 0.42, h * 0.07).setDepth(depth - 0.0001);
+    const v = HERO_VIEWS[this.view];
     if (this.moving) {
-      if (!this.hero.anims.isPlaying) this.hero.play('walk');
-    } else if (this.hero.anims.isPlaying || String(this.hero.frame.name) !== String(HERO_IDLE)) {
+      if (!this.hero.anims.isPlaying || this.hero.anims.currentAnim?.key !== v.walk) this.hero.play(v.walk);
+    } else if (this.hero.anims.isPlaying || String(this.hero.frame.name) !== String(v.idle)) {
       this.hero.stop();
-      this.hero.setFrame(HERO_IDLE);
+      this.hero.setFrame(v.idle);
     }
   }
 }
